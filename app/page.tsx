@@ -279,6 +279,7 @@ export default async function Home() {
           <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
             <a href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Poznaj Fidens</a>
             <a href="/leasing" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Leasing</a>
+            <a href="/pomoc" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Pomoc</a>
             <a href="/kontakt" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Kontakt</a>
             <a href="/regulamin" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Regulamin</a>
             <a href="/polityka" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Polityka prywatności</a>

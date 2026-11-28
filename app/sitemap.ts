@@ -8,6 +8,7 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/ogloszenia", priority: 0.9 },
   { path: "/pawilony", priority: 0.8 },
   { path: "/leasing", priority: 0.6 },
+  { path: "/pomoc", priority: 0.6 },
   { path: "/o-nas", priority: 0.5 },
   { path: "/kontakt", priority: 0.6 },
   { path: "/regulamin", priority: 0.2 },

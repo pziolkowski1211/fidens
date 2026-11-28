@@ -42,11 +42,12 @@ test.describe("Strona glowna - hero", () => {
     await expect(strip.getByRole("link").filter({ hasNotText: /Wszystkie/ })).toHaveCount(5)
   })
 
-  test("sekcja FAQ rozwija odpowiedz", async ({ page }) => {
+  test("sekcja FAQ rozwija odpowiedz i prowadzi do /pomoc", async ({ page }) => {
     await page.goto("/")
     const faq = page.getByRole("region", { name: /Najcz.stsze pytania/ })
-    await expect(faq.locator("details")).toHaveCount(7)
-    await faq.getByText(/Czy kalkulacja jest bezp.atna/).click()
-    await expect(faq.getByText(/nie wi.*koszta/)).toBeVisible()
+    await expect(faq.locator("details")).toHaveCount(6)
+    await faq.getByText(/Czy rata podana w og.oszeniu jest ostateczna/).click()
+    await expect(faq.getByText(/orientacyjny/)).toBeVisible()
+    await expect(faq.getByRole("link", { name: /Zobacz wszystkie pytania/ })).toHaveAttribute("href", "/pomoc")
   })
 })
