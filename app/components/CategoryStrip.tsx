@@ -44,27 +44,22 @@ export default function CategoryStrip() {
               key={item.href}
               href={item.href}
               className={
-                "group relative block overflow-hidden rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg " +
-                (idx === 0
-                  ? "col-span-2 aspect-[16/9] lg:col-span-1 lg:aspect-[3/4]"
-                  : "aspect-[4/3] lg:aspect-[3/4]")
+                "group flex flex-col overflow-hidden rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[#F0A500] " +
+                (idx === 0 ? "col-span-2 lg:col-span-1" : "")
               }
-              style={{ backgroundColor: NAVY }}
+              style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}
             >
-              <Image
-                src={item.image}
-                alt=""
-                fill
-                sizes={idx === 0 ? "(min-width: 1024px) 210px, 100vw" : "(min-width: 1024px) 210px, 50vw"}
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div
-                className="absolute inset-0"
-                style={{ background: "linear-gradient(to top, rgba(27,42,74,0.9) 0%, rgba(27,42,74,0.25) 55%, transparent 100%)" }}
-                aria-hidden="true"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
-                <div className="text-white font-bold text-[15px] sm:text-base leading-snug">{item.name}</div>
+              <div className="relative aspect-[16/10] overflow-hidden" style={{ backgroundColor: NAVY }}>
+                <Image
+                  src={item.image}
+                  alt=""
+                  fill
+                  sizes={idx === 0 ? "(min-width: 1024px) 210px, 100vw" : "(min-width: 1024px) 210px, 50vw"}
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="px-3 py-3 sm:px-4 sm:py-4">
+                <div className="font-bold text-[15px] sm:text-base leading-snug" style={{ color: NAVY }}>{item.name}</div>
                 <div className="mt-1 text-[13px] font-semibold" style={{ color: GOLD }}>
                   Zobacz oferty{" "}
                   <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>

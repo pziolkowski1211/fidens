@@ -1,3 +1,5 @@
+import { formatBrand, formatModel } from "@/lib/vehicles/format"
+import type { CSSProperties } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import type { Metadata } from "next"
@@ -27,6 +29,8 @@ interface CategoryInfo {
   isMachine: boolean
   icon: IconName
   image: string
+  banner?: string
+  bannerShade?: "strong"
 }
 
 interface ListingCard {
@@ -68,6 +72,7 @@ const CATEGORIES: CategoryInfo[] = [
     isMachine: false,
     icon: "car",
     image: "/kategorie/osobowe.jpg",
+    banner: "/kategorie/banner-osobowe.jpg",
   },
   {
     key: "ciezki_transport",
@@ -77,6 +82,7 @@ const CATEGORIES: CategoryInfo[] = [
     isMachine: false,
     icon: "truck",
     image: "/kategorie/transport-ciezki.jpg",
+    banner: "/kategorie/banner-transport-ciezki.jpg",
   },
   {
     key: "maszyna",
@@ -86,6 +92,7 @@ const CATEGORIES: CategoryInfo[] = [
     isMachine: true,
     icon: "excavator",
     image: "/kategorie/maszyny-budowlane.jpg",
+    banner: "/kategorie/banner-maszyny-budowlane.jpg",
   },
   {
     key: "maszyna_przemyslowa",
@@ -95,6 +102,8 @@ const CATEGORIES: CategoryInfo[] = [
     isMachine: true,
     icon: "cog",
     image: "/kategorie/maszyny-przemyslowe.jpg",
+    banner: "/kategorie/banner-maszyny-przemyslowe.jpg",
+    bannerShade: "strong",
   },
 ]
 
@@ -124,12 +133,12 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   let canonical: string | undefined = "https://fidens.pl/ogloszenia"
 
   if (marka && model) {
-    title = `Oferty: ${capitalize(marka)} ${capitalize(model)} \u2014 Fidens`
-    description = `Sprawd\u017a dost\u0119pne oferty ${capitalize(marka)} ${capitalize(model)} w leasingu i finansowaniu na Fidens.pl.`
+    title = `Oferty: ${formatBrand(marka)} ${formatModel(model)} \u2014 Fidens`
+    description = `Sprawd\u017a dost\u0119pne oferty ${formatBrand(marka)} ${formatModel(model)} w leasingu i finansowaniu na Fidens.pl.`
     canonical = undefined
   } else if (marka) {
-    title = `Oferty: ${capitalize(marka)} \u2014 Fidens`
-    description = `Sprawd\u017a dost\u0119pne oferty ${capitalize(marka)} w leasingu i finansowaniu na Fidens.pl.`
+    title = `Oferty: ${formatBrand(marka)} \u2014 Fidens`
+    description = `Sprawd\u017a dost\u0119pne oferty ${formatBrand(marka)} w leasingu i finansowaniu na Fidens.pl.`
     canonical = undefined
   } else if (q) {
     title = `Wyniki wyszukiwania: "${q}" \u2014 Fidens`
@@ -230,10 +239,10 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
   let title = kategoria ? kategoria.name : "Og\u0142oszenia"
   let filterText = ""
   if (marka && model) {
-    filterText = capitalize(marka) + " " + capitalize(model)
+    filterText = formatBrand(marka) + " " + formatModel(model)
     title = "Oferty: " + filterText
   } else if (marka) {
-    filterText = capitalize(marka)
+    filterText = formatBrand(marka)
     title = "Oferty: " + filterText
   } else if (q) {
     filterText = q
@@ -242,40 +251,101 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
 
   const hasSearch = Boolean(marka || model || q)
   const noResults = listingsArr.length === 0
+  const showBanner = Boolean(kategoria) && !hasSearch
+  const muted = showBanner ? "rgba(255,255,255,0.7)" : "#888"
 
   return (
     <main className="min-h-screen flex flex-col" style={{ backgroundColor: "#f8f9fb" }}>
       <Navbar />
 
-      <section className="px-4 sm:px-6 py-10 sm:py-12" style={{ backgroundColor: "#ffffff", borderBottom: "1px solid #e8eaed" }}>
-        <div className="max-w-[1100px] mx-auto">
-          <Link href="/ogloszenia" className="text-[13px] inline-block mb-3 hover:underline" style={{ color: "#888" }}>
+      <section
+        className={"relative overflow-hidden px-4 sm:px-6 " + (showBanner ? "py-12 sm:py-16 lg:py-20" : "py-10 sm:py-12")}
+        style={{ backgroundColor: showBanner ? "#1B2A4A" : "#ffffff", borderBottom: "1px solid #e8eaed" }}
+      >
+        {showBanner && kategoria && kategoria.banner && (
+          <>
+            {/* Szeroki baner (zdjecie ~3:1): obiekt po prawej, miejsce na tekst po lewej.
+                Na duzych ekranach zdjecie ma max 1400 px szerokosci, zeby auta nie byly przesadnie powiekszone. */}
+            <div className="absolute inset-0 lg:left-auto lg:w-[1400px] lg:max-w-full" aria-hidden="true">
+              <Image
+                src={kategoria.banner}
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 1024px) 1400px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: "80% 40%" }}
+              />
+              <div className="absolute inset-0 lg:hidden" style={{ backgroundColor: "rgba(27,42,74,0.7)" }} />
+              <div
+                className="absolute inset-0 hidden lg:block"
+                style={{
+                  background:
+                    kategoria.bannerShade === "strong"
+                      ? "linear-gradient(to right, #1B2A4A 0%, rgba(27,42,74,0.88) 30%, rgba(27,42,74,0.4) 50%, rgba(27,42,74,0) 70%)"
+                      : "linear-gradient(to right, #1B2A4A 0%, rgba(27,42,74,0.6) 18%, rgba(27,42,74,0) 45%)",
+                }}
+              />
+            </div>
+          </>
+        )}
+        {showBanner && kategoria && !kategoria.banner && (
+          <>
+            {/* Telefon: zdjecie na calym tle. Komputer: rozmyta kopia zdjecia na cala szerokosc + ostre zdjecie w calosci po prawej. */}
+            <div className="absolute inset-0 hidden lg:block overflow-hidden" aria-hidden="true">
+              <Image src={kategoria.image} alt="" fill sizes="100vw" className="object-cover scale-125 blur-2xl" />
+              <div className="absolute inset-0" style={{ backgroundColor: "rgba(27,42,74,0.72)" }} />
+            </div>
+            <div
+              className="absolute inset-0 lg:left-auto lg:[aspect-ratio:var(--ar)]"
+              style={{ "--ar": kategoria.key === "osobowe_dostawcze" ? "3 / 2" : "16 / 9" } as CSSProperties}
+              aria-hidden="true"
+            >
+              <Image src={kategoria.image} alt="" fill priority sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+              <div
+                className="absolute inset-0 lg:hidden"
+                style={{ background: "linear-gradient(to right, rgba(27,42,74,0.88), rgba(27,42,74,0.55))" }}
+              />
+              <div
+                className="absolute inset-0 hidden lg:block"
+                style={{ background: "linear-gradient(to right, rgba(27,42,74,0.9) 0%, rgba(27,42,74,0.35) 22%, rgba(27,42,74,0) 50%)" }}
+              />
+            </div>
+          </>
+        )}
+        <div className="relative max-w-[1100px] mx-auto">
+          <Link href="/ogloszenia" className="text-[13px] inline-block mb-3 hover:underline" style={{ color: muted }}>
             &larr; Kategorie
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: "#1B2A4A" }}>
+          <h1 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: showBanner ? "#ffffff" : "#1B2A4A" }}>
             {title}
           </h1>
+          {showBanner && kategoria && (
+            <p className="text-[15px] sm:text-base max-w-[620px] mb-3" style={{ color: "rgba(255,255,255,0.88)" }}>
+              {kategoria.desc}
+            </p>
+          )}
           {hasSearch && kategoria && (
-            <p className="text-sm mb-1" style={{ color: "#888" }}>
+            <p className="text-sm mb-1" style={{ color: muted }}>
               {"Kategoria: " + kategoria.name}
             </p>
           )}
           {rataMax && (
-            <p className="text-sm mb-1" style={{ color: "#888" }}>
+            <p className="text-sm mb-1" style={{ color: muted }}>
               Maksymalna rata: {formatNumber(rataMax)} z&#322;/msc
             </p>
           )}
           {wplata && (
-            <p className="text-sm mb-1" style={{ color: "#888" }}>
+            <p className="text-sm mb-1" style={{ color: muted }}>
               Wp&#322;ata w&#322;asna: {formatNumber(wplata)} z&#322;
             </p>
           )}          {!noResults && (
-            <p className="text-sm" style={{ color: "#888" }}>
+            <p className="text-sm" style={{ color: muted }}>
               Znaleziono <strong>{listingsArr.length}</strong> {pluralizeOferty(listingsArr.length)}
             </p>
           )}
           <div className="mt-5">
-            <CategoryPills active={kategoria?.key} marka={marka} model={model} q={q} />
+            <CategoryPills active={kategoria?.key} marka={marka} model={model} q={q} onDark={showBanner} />
           </div>
         </div>
       </section>
@@ -344,6 +414,7 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
               ))}
             </div>
           )}
+          {!noResults && <ZamowienieBand />}
         </div>
       </section>
 
@@ -501,11 +572,13 @@ function CategoryPills({
   marka,
   model,
   q,
+  onDark = false,
 }: {
   active?: CategoryKey
   marka?: string
   model?: string
   q?: string
+  onDark?: boolean
 }) {
   const base = "inline-flex items-center whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium transition-colors"
 
@@ -519,9 +592,9 @@ function CategoryPills({
             href={buildCategoryHref(c.key, marka, model, q)}
             className={base + (isActive ? "" : " hover:border-[#F0A500]")}
             style={{
-              backgroundColor: isActive ? "#1B2A4A" : "#ffffff",
-              color: isActive ? "#ffffff" : "#1B2A4A",
-              border: "1px solid " + (isActive ? "#1B2A4A" : "#e8eaed"),
+              backgroundColor: isActive ? (onDark ? "#F0A500" : "#1B2A4A") : "#ffffff",
+              color: isActive ? (onDark ? "#1B2A4A" : "#ffffff") : "#1B2A4A",
+              border: "1px solid " + (isActive ? (onDark ? "#F0A500" : "#1B2A4A") : "#e8eaed"),
             }}
           >
             {c.name}
@@ -547,6 +620,7 @@ function SiteFooter() {
         <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
           <a href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Poznaj Fidens</a>
           <a href="/leasing" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Leasing</a>
+          <a href="/pomoc" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Pomoc</a>
           <a href="/kontakt" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Kontakt</a>
           <a href="/regulamin" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Regulamin</a>
           <a href="/polityka" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>{"Polityka prywatno\u015bci"}</a>
@@ -556,6 +630,38 @@ function SiteFooter() {
         </div>
       </div>
     </footer>
+  )
+}
+
+function ZamowienieBand() {
+  return (
+    <div
+      className="mt-10 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5"
+      style={{ backgroundColor: "#1B2A4A" }}
+    >
+      <div className="text-center sm:text-left">
+        <div className="text-lg font-bold text-white mb-1">{"Nie widzisz tego, czego szukasz?"}</div>
+        <p className="text-sm" style={{ color: "rgba(255,255,255,0.75)" }}>
+          {"Sprowadzimy sprz\u0119t na zam\u00f3wienie. Napisz, czego potrzebujesz, a wr\u00f3cimy z propozycj\u0105 finansowania."}
+        </p>
+      </div>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Link
+          href="/kontakt"
+          className="rounded-lg px-6 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5"
+          style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}
+        >
+          Napisz do nas
+        </Link>
+        <Link
+          href="/pomoc"
+          className="rounded-lg px-6 py-3 text-sm font-bold transition-colors hover:bg-white/10"
+          style={{ color: "#ffffff", border: "1px solid rgba(255,255,255,0.4)" }}
+        >
+          {"Najcz\u0119stsze pytania"}
+        </Link>
+      </div>
+    </div>
   )
 }
 
@@ -607,6 +713,33 @@ function BrakOfert({
           {"Wr\u00f3\u0107 do kategorii"}
         </Link>
       </div>
+      <div className="mt-8 pt-6" style={{ borderTop: "1px solid #e8eaed" }}>
+        <div className="text-[13px] mb-3" style={{ color: "#888" }}>Zobacz inne kategorie</div>
+        <div className="flex flex-wrap justify-center gap-2">
+          {CATEGORIES.filter((c) => c.key !== kategoria?.key).map((c) => (
+            <Link
+              key={c.key}
+              href={"/ogloszenia?kategoria=" + c.key}
+              className="rounded-full px-4 py-2 text-[13px] font-medium transition-colors hover:border-[#F0A500]"
+              style={{ backgroundColor: "#ffffff", color: "#1B2A4A", border: "1px solid #e8eaed" }}
+            >
+              {c.name}
+            </Link>
+          ))}
+          <Link
+            href="/pawilony"
+            className="rounded-full px-4 py-2 text-[13px] font-medium transition-colors hover:border-[#F0A500]"
+            style={{ backgroundColor: "#ffffff", color: "#1B2A4A", border: "1px solid #e8eaed" }}
+          >
+            {"Domy modu\u0142owe i pawilony"}
+          </Link>
+        </div>
+        <div className="mt-4">
+          <Link href="/pomoc" className="text-[13px] underline" style={{ color: "#888" }}>
+            {"Najcz\u0119stsze pytania o finansowanie"}
+          </Link>
+        </div>
+      </div>
     </div>
   )
 }
@@ -618,10 +751,6 @@ function buildCategoryHref(key: CategoryKey, marka?: string, model?: string, q?:
   if (q) p.set("q", q)
   p.set("kategoria", key)
   return "/ogloszenia?" + p.toString()
-}
-
-function capitalize(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
 function pluralizeOferty(n: number): string {

@@ -55,7 +55,7 @@ export default function KontaktForm() {
     }
   }
 
-  const inputClass = "w-full rounded-lg border px-3 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2"
+  const inputClass = "w-full rounded-lg border px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2"
   const labelClass = "block text-sm font-semibold mb-1.5"
 
   function borderStyle(field: FormField) {
@@ -133,27 +133,30 @@ export default function KontaktForm() {
 
             <div>
               <label className={labelClass} style={{ color: "#1B2A4A" }}>Imię i nazwisko *</label>
-              <input type="text" name="name" required value={name} onChange={(e) => setName(e.target.value)} className={inputClass} style={borderStyle("name")} />
+              <input type="text" name="name" required autoComplete="name" placeholder="np. Anna Nowak lub Nowak Transport" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} style={borderStyle("name")} />
             </div>
 
             <div>
               <label className={labelClass} style={{ color: "#1B2A4A" }}>Telefon *</label>
-              <input type="tel" name="phone" required value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} style={borderStyle("phone")} />
+              <input type="tel" name="phone" required autoComplete="tel" inputMode="tel" placeholder="np. 600 100 200" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} style={borderStyle("phone")} />
             </div>
 
             <div>
               <label className={labelClass} style={{ color: "#1B2A4A" }}>Email *</label>
-              <input type="email" name="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} style={borderStyle("email")} />
+              <input type="email" name="email" required autoComplete="email" placeholder="np. biuro@twojafirma.pl" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} style={borderStyle("email")} />
             </div>
 
             <div>
               <label className={labelClass} style={{ color: "#1B2A4A" }}>NIP{nipRequired ? " *" : " (opcjonalnie)"}</label>
-              <input type="text" name="nip" required={nipRequired} value={nip} onChange={(e) => setNip(e.target.value)} className={inputClass} style={borderStyle("nip")} />
+              <input type="text" name="nip" required={nipRequired} inputMode="numeric" placeholder="10 cyfr, np. 5252001234" value={nip} onChange={(e) => setNip(e.target.value)} className={inputClass} style={borderStyle("nip")} />
             </div>
 
             <div>
               <label className={labelClass} style={{ color: "#1B2A4A" }}>Wiadomość (opcjonalnie)</label>
-              <textarea name="message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} className={inputClass} style={borderStyle("message")} />
+              <textarea name="message" rows={4} placeholder="Napisz, co chcesz sfinansować, w jakim budżecie i na jaki okres. Możesz wkleić link do ogłoszenia lub podać model." value={message} onChange={(e) => setMessage(e.target.value)} className={inputClass} style={borderStyle("message")} />
+              <p className="text-xs mt-1.5" style={{ color: "#aaa" }}>
+                Nie wpisuj tu numeru PESEL ani danych z dowodu osobistego.
+              </p>
             </div>
 
             <label

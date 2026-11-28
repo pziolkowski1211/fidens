@@ -15,7 +15,7 @@ test.describe("/ogloszenia - ekran kategorii", () => {
     await expect(kafelki.getByRole("link", { name: /Transport ci/ })).toBeVisible();
     await expect(kafelki.getByRole("link", { name: /Maszyny budowlane/ })).toBeVisible();
     await expect(kafelki.getByRole("link", { name: /Maszyny przemys/ })).toBeVisible();
-    await expect(kafelki.getByRole("link", { name: /Domy modu.owe i pawilony/ })).toBeVisible();
+    await expect(kafelki.getByRole("link", { name: /Pawilony/ })).toBeVisible();
   });
 
   test("klikniecie kafelka otwiera liste kategorii", async ({ page }) => {
@@ -27,7 +27,7 @@ test.describe("/ogloszenia - ekran kategorii", () => {
 
   test("kafelek Pawilony prowadzi do /pawilony", async ({ page }) => {
     await page.goto("/ogloszenia");
-    await page.locator("section").getByRole("link", { name: /Domy modu.owe i pawilony/ }).click();
+    await page.locator("section").getByRole("link", { name: /Pawilony/ }).click();
     await expect(page).toHaveURL(/\/pawilony/);
   });
 
@@ -50,6 +50,12 @@ test.describe("/ogloszenia - lista kategorii", () => {
       }
     });
   }
+
+  test("naglowek kategorii pokazuje opis kategorii", async ({ page }) => {
+    await page.goto("/ogloszenia?kategoria=maszyna");
+    await expect(page.getByRole("heading", { name: "Maszyny budowlane" })).toBeVisible();
+    await expect(page.getByText(/Koparki, .adowarki i inne maszyny budowlane/)).toBeVisible();
+  });
 
   test("pasek kategorii nie ma opcji Wszystkie", async ({ page }) => {
     await page.goto("/ogloszenia?kategoria=maszyna");

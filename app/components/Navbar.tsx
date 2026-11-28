@@ -78,25 +78,26 @@ export default function Navbar() {
 
         {/* DESKTOP: Menu prawa strona */}
         <div className="hidden lg:flex items-center gap-6 shrink-0">
-          <Link
-            href="/ogloszenia"
-            aria-current={onListings ? "page" : undefined}
-            className={
-              "nav-shine relative overflow-hidden text-[14px] font-semibold border border-[#F0A500] rounded-md px-4 py-[7px] transition-colors hover:bg-[#F0A500] hover:text-[#1B2A4A] " +
-              (onListings ? "bg-[#F0A500] text-[#1B2A4A]" : "text-[#F0A500]")
-            }
-          >
-            Wszystkie og&#322;oszenia
-          </Link>
           <Link href="/o-nas" className="nav-link" aria-current={onAbout ? "page" : undefined}>Poznaj Fidens</Link>
           <a href="/kontakt" className="nav-link" aria-current={onContact ? "page" : undefined}>Kontakt</a>
-          <a
-            href="/kontakt"
-            className="nav-cta"
-            style={{ backgroundColor: "#F0A500", color: "#1B2A4A", padding: "8px 20px", borderRadius: "6px", fontWeight: "600", fontSize: "14px" }}
-          >
-            Zamów bezpłatną kalkulację
-          </a>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/ogloszenia"
+              aria-current={onListings ? "page" : undefined}
+              className={
+                "nav-shine relative overflow-hidden text-[14px] font-semibold rounded-md px-4 py-2 bg-white text-[#1B2A4A] border border-white transition-colors hover:bg-gray-100"
+              }
+            >
+              Wszystkie og&#322;oszenia
+            </Link>
+            <a
+              href="/kontakt"
+              className="nav-cta"
+              style={{ backgroundColor: "#F0A500", color: "#1B2A4A", padding: "8px 20px", borderRadius: "6px", fontWeight: "600", fontSize: "14px" }}
+            >
+              Zamów bezpłatną kalkulację
+            </a>
+          </div>
         </div>
 
         {/* MOBILE: Lupa + Hamburger po prawej */}
@@ -174,18 +175,18 @@ export default function Navbar() {
             {/* Linki */}
             <nav className="drawer-links flex flex-col p-5 gap-1 flex-1">
               <Link
+                href="/ogloszenia"
+                onClick={() => setIsMenuOpen(false)}
+                className="bg-white text-[#1B2A4A] font-semibold hover:bg-gray-100 rounded-lg px-4 py-3 text-base text-center transition-colors mb-2"
+              >
+                Wszystkie og&#322;oszenia
+              </Link>
+              <Link
                 href="/"
                 onClick={() => setIsMenuOpen(false)}
                 className="text-white/80 hover:text-white hover:bg-white/10 rounded-lg px-4 py-3 text-base transition-colors"
               >
                 Strona główna
-              </Link>
-              <Link
-                href="/ogloszenia"
-                onClick={() => setIsMenuOpen(false)}
-                className="text-white/80 hover:text-white hover:bg-white/10 rounded-lg px-4 py-3 text-base transition-colors"
-              >
-                Wszystkie og&#322;oszenia
               </Link>
 
               <Link
@@ -275,7 +276,7 @@ export default function Navbar() {
           left: -60%;
           width: 40%;
           height: 100%;
-          background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+          background: linear-gradient(100deg, transparent, rgba(240, 165, 0, 0.45), transparent);
           transform: skewX(-20deg);
           animation: shine 6s ease-in-out infinite;
           pointer-events: none;

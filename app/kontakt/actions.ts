@@ -2,6 +2,7 @@
 import { createClient } from "@/lib/supabase/server"
 import { Resend } from "resend"
 import { validateContactForm } from "@/lib/kontakt/validate"
+import { getNettoPrice } from "@/lib/leasing/calculator"
 import { headers } from "next/headers"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
@@ -61,16 +62,23 @@ export async function submitContactForm(formData: FormData) {
   }
 
   let listingId: string | null = null
+  let listingTitle: string | null = null
+  let listingPrice: number | null = null
+  let listingVat: string | null = null
 
   if (slug) {
+    // Cena i typ VAT pochodza z bazy (nie z formularza), wiec nie da sie ich podmienic po stronie klienta.
     const { data: listing } = await supabase
       .from("listings")
-      .select("id")
+      .select("id, title, price_pln, vat_type")
       .eq("slug", slug)
       .single()
 
     if (listing) {
       listingId = listing.id
+      listingTitle = listing.title
+      listingPrice = listing.price_pln
+      listingVat = listing.vat_type
     }
   }
 
@@ -108,6 +116,30 @@ export async function submitContactForm(formData: FormData) {
       console.error("Blad dodawania kontaktu do segmentu Resend:", contactError)
     }
   }
+  const formatPln = (n: number) => Math.round(n).toLocaleString("pl-PL").replace(/[\u00a0\u202f]/g, " ") + " zl"
+  let listingInfo = "Ogloszenie: brak (zapytanie ogolne)"
+  if (slug) {
+    const isMarza = listingVat === "marza"
+    const priceLines: string[] = []
+    if (listingPrice) {
+      priceLines.push(
+        isMarza
+          ? `Cena: ${formatPln(listingPrice)} (VAT-marza, bez odliczenia VAT)`
+          : `Cena brutto: ${formatPln(listingPrice)} (faktura VAT 23%)`
+      )
+      if (!isMarza) {
+        priceLines.push(`Cena netto: ${formatPln(getNettoPrice(listingPrice))}`)
+      }
+    } else {
+      priceLines.push("Cena: brak w ogloszeniu")
+    }
+    listingInfo = [
+      `Ogloszenie: ${listingTitle || slug}`,
+      `Link: https://fidens.pl/ogloszenia/${slug}`,
+      ...priceLines,
+    ].join("\n")
+  }
+
   try {
     await resend.emails.send({
       from: "Fidens <kontakt@fidens.pl>",
@@ -121,8 +153,9 @@ Email: ${email}
 NIP: ${nip || "brak"}
 Wiadomosc: ${message || "brak"}
 
+${listingInfo}
+
 Parametry leasingu:
-Slug ogloszenia: ${slug || "brak"}
 Wplata wstepna: ${wstepna || "brak"}%
 Okres: ${msc || "brak"} msc
 Wykup: ${wykup || "brak"}%`,

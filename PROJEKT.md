@@ -746,3 +746,9 @@ scraper.ts: any) - do osobnego sprzatania; build ich nie sprawdza.
 - lib/config/hero-slides.ts: uzupelnic warunki promocji (slajd 1) albo enabled: false.
 - Wizytowka Google (adres ukryty lub prawdziwy coworking), potem slajd z opiniami.
 - Social media (Facebook, Instagram): dopiero po powyzszym.
+- FAQ (lib/content/faq.ts, strona /pomoc): tresc robocza, do przejrzenia przez prawnika: nazwa roli Fidens (posrednik leasingowy; unikac "niezalezny doradca finansowy", nie uzywac "broker ubezpieczeniowy"), prezentacja raty "od" w ogloszeniach, ubezpieczenia i rejestracja pojazdu, obietnice dot. czasu decyzji.
+- RODO: polityka prywatnosci i cookies, klauzule informacyjne, regulamin uslug drogą elektroniczną, rejestr czynnosci przetwarzania, procedury retencji i naruszen, umowy powierzenia, analiza ryzyka CRM, zarzadzanie zgodami marketingowymi, weryfikacja niezbednosci kopii dowodow. Szczegoly: dokument w Projekcie Fidens (claude/fidens-rodo-i-standard-seo.md).
+- Marketing telefoniczny i e-mailowy: osobna zgoda takze w B2B (Prawo komunikacji elektronicznej, art. 398); odpowiedz na zapytanie klienta to nie zgoda na marketing; formularz ma rozdzielac te dwie sytuacje.
+- Baner cookies i analityka dopiero po zgodzie; nie zbierac kopii dowodow/PESEL przez formularz na stronie.
+- Mapa fraz SEO z FAQ wstepna: zweryfikowac w Keyword Planner / Senuto / Ahrefs przed startem; "najem dlugoterminowy" uzyc tylko jesli Fidens to oferuje.
+- Przed startem: pelny zestaw testow Playwright (npx playwright test) i PageSpeed.

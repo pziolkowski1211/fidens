@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointer
 import Link from "next/link"
 import Image from "next/image"
 import { HERO_INTERVAL_MS, type HeroSlide } from "@/lib/config/hero-slides"
+import HeroSelect from "./HeroSelect"
+import { formatBrand, formatModel } from "@/lib/vehicles/format"
 import { calculateRateWithDownPayment, calculateShowcaseRate } from "@/lib/leasing/calculator"
 
 // Jedna oferta osobowa/dostawcza: marka, model, cena brutto, czy VAT-marza
@@ -55,16 +57,24 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
   }, [paused, dragging, count, index])
 
   const brands = useMemo(
-    () => Array.from(new Set(listings.map((l) => l.b))).sort((a, b) => a.localeCompare(b, "pl")),
+    () => {
+      const byKey = new Map<string, string>()
+      for (const l of listings) if (!byKey.has(l.b.toLowerCase())) byKey.set(l.b.toLowerCase(), l.b)
+      return Array.from(byKey.values()).sort((a, b) => formatBrand(a).localeCompare(formatBrand(b), "pl"))
+    },
     [listings]
   )
 
   const models = useMemo(
     () =>
       brand
-        ? Array.from(new Set(listings.filter((l) => l.b === brand).map((l) => l.m))).sort((a, b) =>
-            a.localeCompare(b, "pl")
-          )
+        ? (() => {
+            const byKey = new Map<string, string>()
+            for (const l of listings) {
+              if (l.b.toLowerCase() === brand.toLowerCase() && !byKey.has(l.m.toLowerCase())) byKey.set(l.m.toLowerCase(), l.m)
+            }
+            return Array.from(byKey.values()).sort((a, b) => formatModel(a).localeCompare(formatModel(b), "pl"))
+          })()
         : [],
     [listings, brand]
   )
@@ -170,26 +180,7 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
     transition: dragging ? "none" : SLIDE_EASE,
   }
 
-  const selectClass =
-    "w-full appearance-none rounded-xl border bg-gray-50 pl-4 pr-10 py-3 text-[15px] font-medium font-[inherit] outline-none transition-colors hover:border-[#F0A500] focus:border-[#F0A500] focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
   const labelClass = "block text-[11px] font-bold uppercase tracking-wider mb-1.5"
-
-  const chevron = (
-    <svg
-      className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke={NAVY}
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M6 9l6 6 6-6" />
-    </svg>
-  )
 
   return (
     <section
@@ -329,22 +320,14 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
               Marka
             </label>
             <div className="relative">
-              <select
+              <HeroSelect
                 id="hero-marka"
-                className={selectClass}
-                style={{ borderColor: "#e5e7eb", color: NAVY }}
                 value={brand}
-                onChange={(e) => changeBrand(e.target.value)}
+                onChange={changeBrand}
                 disabled={brands.length === 0}
-              >
-                <option value="">{brands.length === 0 ? "Brak ofert w tej kategorii" : "Wszystkie marki"}</option>
-                {brands.map((b) => (
-                  <option key={b} value={b}>
-                    {b}
-                  </option>
-                ))}
-              </select>
-              {chevron}
+                placeholder={brands.length === 0 ? "Brak ofert w tej kategorii" : "Wszystkie marki"}
+                options={brands.map((x) => ({ value: x, label: formatBrand(x) }))}
+              />
             </div>
           </div>
 
@@ -353,22 +336,14 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
               Model
             </label>
             <div className="relative">
-              <select
+              <HeroSelect
                 id="hero-model"
-                className={selectClass}
-                style={{ borderColor: "#e5e7eb", color: NAVY }}
                 value={model}
-                onChange={(e) => setModel(e.target.value)}
+                onChange={setModel}
                 disabled={!brand}
-              >
-                <option value="">{brand ? "Wszystkie modele" : "Najpierw wybierz markę"}</option>
-                {models.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
-                ))}
-              </select>
-              {chevron}
+                placeholder={brand ? "Wszystkie modele" : "Najpierw wybierz markę"}
+                options={models.map((x) => ({ value: x, label: formatModel(x) }))}
+              />
             </div>
           </div>
 

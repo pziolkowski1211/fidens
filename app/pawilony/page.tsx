@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Navbar from "../components/Navbar";
+import CategoryPills from "../components/CategoryPills";
 
 export const metadata = {
   title: "Pawilony i kontenery na zamówienie z płyty warstwowej | Fidens.pl",
@@ -76,6 +77,10 @@ export default function PawilonyPage() {
           realizacje wraz z orientacyjną wyceną.
         </p>
       </section>
+
+      <div className="max-w-5xl mx-auto px-4 pb-8">
+        <CategoryPills active="pawilony" />
+      </div>
 
       <section className="max-w-5xl mx-auto px-4 pb-20">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
