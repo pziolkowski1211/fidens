@@ -672,6 +672,7 @@ function ListingCards({ items, wplata }: { items: ListingCard[]; wplata: number 
                   <span className="block text-[11px] font-normal" style={{ color: "#5f6b7a" }}>przy wp&#322;acie {formatNumber(wplata)} z&#322;</span>
                 )}
                   </div>
+                  <div className="text-[11px] leading-snug mt-1.5" style={{ color: "#5f6b7a" }}>Rata podglądowa, nie stanowi oferty.</div>
                   </>
                 ) : (
                   <div className="text-[13px]" style={{ color: "#5f6b7a" }}>Cena na zapytanie</div>

@@ -308,6 +308,26 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
             </div>
           )}
 
+          {/* Stale elementy (nie zmieniaja sie ze slajdami) */}
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              href="/kontakt"
+              draggable={false}
+              className="inline-block font-bold rounded-lg py-3 px-6 text-[15px] text-white transition-colors hover:bg-white/10"
+              style={{ border: "2px solid rgba(255,255,255,0.55)" }}
+            >
+              Wyceń finansowanie
+            </Link>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 list-none m-0 p-0 text-[13px]" style={{ color: "rgba(255,255,255,0.88)" }}>
+              {["Także dla nowych firm", "Cały proces w jednym miejscu"].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: GOLD }} aria-hidden="true" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+
         </div>
 
         {/* Prawa strona: wyszukiwarka (stoi w miejscu, nie przesuwa sie ze slajdami) */}

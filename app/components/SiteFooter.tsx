@@ -23,7 +23,7 @@ export default function SiteFooter() {
           <div>
             <div className="text-xl font-bold tracking-widest" style={{ color: "#F0A500" }}>FIDENS</div>
             <p className="mt-3 text-[13px] leading-relaxed max-w-[320px]" style={{ color: MUTED }}>
-              Pośrednik leasingowy dla firm: pojazdy, maszyny, pawilony, sprzęt i wyposażenie.
+              Leasing i finansowanie dla firm: pojazdy, maszyny, pawilony, sprzęt i wyposażenie.
             </p>
           </div>
 

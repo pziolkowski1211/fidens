@@ -8,6 +8,8 @@ import HeroSearch, { type HeroListing } from "./components/HeroSearch";
 import CategoryStrip from "./components/CategoryStrip";
 import FaqSection from "./components/FaqSection";
 import Reveal from "./components/Reveal";
+import ThreeWays from "./components/ThreeWays";
+import CtaBand from "./components/CtaBand";
 import WhyFidens from "./components/WhyFidens";
 import Reviews from "./components/Reviews";
 import SiteFooter from "./components/SiteFooter";
@@ -150,6 +152,7 @@ export default async function Home() {
           </li>
         ))}
       </ul>
+      <ThreeWays />
       <CategoryStrip counts={categoryCounts} />
 
       {/* OGŁOSZENIE TYGODNIA */}
@@ -213,7 +216,7 @@ export default async function Home() {
           <Reveal>
 <div className="max-w-[1100px] mx-auto">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl sm:text-2xl font-bold" style={{ color: "#1B2A4A" }}>Najnowsze oferty</h2>
+              <h2 className="text-xl sm:text-2xl font-bold" style={{ color: "#1B2A4A" }}>Dostępne od ręki</h2>
               <Link href="/ogloszenia" className="text-sm font-semibold hover:underline" style={{ color: "#8F5F00" }}>
                 Zobacz wszystkie &rarr;
               </Link>
@@ -274,6 +277,7 @@ export default async function Home() {
                       <div className="text-[30px] font-bold leading-none" style={{ color: "#1B2A4A" }}>
                             {formatNumber(Math.round(auto.rate))} zł <span className="text-[12px] font-normal" style={{ color: "#5f6b7a" }}>/msc{!auto.is_marza && " netto"}</span>
                           </div>
+                          <div className="text-[11px] leading-snug mt-1.5" style={{ color: "#5f6b7a" }}>Rata podglądowa, nie stanowi oferty.</div>
                           </>
                         ) : (
                           <div className="text-[13px]" style={{ color: "#5f6b7a" }}>Cena na zapytanie</div>
@@ -303,7 +307,7 @@ export default async function Home() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-4">
             {[
               { nr: "1", tekst: "Złóż zapytanie online" },
-              { nr: "2", tekst: "Decyzja w 60 minut" },
+              { nr: "2", tekst: "Przygotowujemy propozycję finansowania" },
               { nr: "3", tekst: "Podpisz umowę" },
               { nr: "4", tekst: "Wpłać opłatę wstępną" },
               { nr: "5", tekst: "Rejestrujemy i ubezpieczamy" },
@@ -329,6 +333,8 @@ export default async function Home() {
 
       {/* FAQ */}
       <FaqSection />
+
+      <CtaBand />
 
       {/* STOPKA */}
       <SiteFooter />

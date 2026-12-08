@@ -32,7 +32,7 @@ export default function CategoryStrip({ counts = {} }: { counts?: Record<string,
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold" style={{ color: NAVY }}>
-              Czego szukasz?
+              Sprzęt dostępny do sfinansowania
             </h2>
             <p className="text-sm mt-1" style={{ color: "#666" }}>
               Wybierz kategorię i sprawdź dostępne oferty leasingu.
