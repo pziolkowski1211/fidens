@@ -106,6 +106,7 @@ export default function HeroSelect({ id, value, onChange, options, placeholder, 
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
+        aria-label={isFilter && label ? label + ": " + currentLabel : undefined}
         disabled={disabled}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onKeyDown}
@@ -119,7 +120,7 @@ export default function HeroSelect({ id, value, onChange, options, placeholder, 
       >
         {isFilter ? (
           <>
-            <span className="block text-[11px] leading-none mb-1 font-medium" style={{ color: "#8a94a6" }}>{label}</span>
+            <span className="block text-[11px] leading-none mb-1 font-medium" style={{ color: "#5f6b7a" }}>{label}</span>
             <span className="block truncate text-[14px] leading-tight" style={{ fontWeight: value ? 700 : 500, color: value ? NAVY : "#5b6475" }}>{currentLabel}</span>
           </>
         ) : (

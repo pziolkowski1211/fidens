@@ -181,7 +181,7 @@ export default async function Home() {
                 <h3 className="text-xl sm:text-2xl lg:text-[28px] font-bold mb-2 [overflow-wrap:anywhere]" style={{ color: "#1B2A4A" }}>
                   {featured.title}
                 </h3>
-                <p className="text-sm mb-5" style={{ color: "#888" }}>
+                <p className="text-sm mb-5" style={{ color: "#5f6b7a" }}>
                   {[
                     featured.year,
                     featured.mileage_km ? formatNumber(featured.mileage_km) + " km" : null,
@@ -191,7 +191,7 @@ export default async function Home() {
                 </p>
                 {featured.rate && (
                   <div className="text-[28px] sm:text-3xl lg:text-[36px] font-bold mb-5" style={{ color: "#1B2A4A" }}>
-                    od {formatNumber(Math.round(featured.rate))} zł <span className="text-base font-normal" style={{ color: "#888" }}>/miesiąc{!featured.is_marza && " netto"}</span>
+                    od {formatNumber(Math.round(featured.rate))} zł <span className="text-base font-normal" style={{ color: "#5f6b7a" }}>/miesiąc{!featured.is_marza && " netto"}</span>
                   </div>
                 )}
                 <span className="font-bold rounded-lg py-3.5 px-6 sm:px-8 text-sm sm:text-[15px] self-start" style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}>
@@ -236,13 +236,13 @@ export default async function Home() {
                       <div className="text-[10px] py-0.5 px-2 rounded-[3px] inline-block self-start mb-2"
                         style={{
                           backgroundColor: auto.badge === "Promocja" ? "#fff3e0" : "#e8f4e8",
-                          color: auto.badge === "Promocja" ? "#e65100" : "#2a7a2a"
+                          color: auto.badge === "Promocja" ? "#b34700" : "#2a7a2a"
                         }}>
                         {auto.badge}
                       </div>
                     )}
                     <div className="text-base font-bold mb-1 line-clamp-2 [overflow-wrap:anywhere]" style={{ color: "#1B2A4A" }} title={auto.title}>{auto.title}</div>
-                    <div className="flex items-center gap-3 text-[13px] mb-3" style={{ color: "#888" }}>
+                    <div className="flex items-center gap-3 text-[13px] mb-3" style={{ color: "#5f6b7a" }}>
                       {auto.year && (
                         <span className="flex items-center gap-1">
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -267,13 +267,13 @@ export default async function Home() {
                       <div className="min-w-0">
                         {auto.rate ? (
                           <>
-                          <div className="text-[12px] leading-none mb-1.5" style={{ color: "#888" }}>Rata od</div>
+                          <div className="text-[12px] leading-none mb-1.5" style={{ color: "#5f6b7a" }}>Rata od</div>
                       <div className="text-[30px] font-bold leading-none" style={{ color: "#1B2A4A" }}>
-                            {formatNumber(Math.round(auto.rate))} zł <span className="text-[12px] font-normal" style={{ color: "#888" }}>/msc{!auto.is_marza && " netto"}</span>
+                            {formatNumber(Math.round(auto.rate))} zł <span className="text-[12px] font-normal" style={{ color: "#5f6b7a" }}>/msc{!auto.is_marza && " netto"}</span>
                           </div>
                           </>
                         ) : (
-                          <div className="text-[13px]" style={{ color: "#888" }}>Cena na zapytanie</div>
+                          <div className="text-[13px]" style={{ color: "#5f6b7a" }}>Cena na zapytanie</div>
                         )}
                       </div>
                       <span className="shrink-0 rounded-lg px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors duration-300 group-hover:bg-[#1B2A4A] group-hover:text-white" style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}>Zobacz ofert&#281;</span>

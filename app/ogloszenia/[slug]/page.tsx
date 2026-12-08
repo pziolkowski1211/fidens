@@ -277,9 +277,9 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
 
       <div className="px-4 sm:px-6 pt-5 pb-3" style={{ backgroundColor: "#ffffff", borderBottom: "1px solid #e8eaed" }}>
         <div role="navigation" aria-label="Ścieżka" className="max-w-[1100px] mx-auto flex items-center flex-wrap gap-2 text-sm">
-          <Link href="/" className="transition-colors hover:text-[#F0A500]" style={{ color: "#888" }}>Strona główna</Link>
+          <Link href="/" className="transition-colors hover:text-[#F0A500]" style={{ color: "#5f6b7a" }}>Strona główna</Link>
           <span style={{ color: "#ccc" }}>&rsaquo;</span>
-          <Link href="/ogloszenia" className="transition-colors hover:text-[#F0A500]" style={{ color: "#888" }}>Ogłoszenia</Link>
+          <Link href="/ogloszenia" className="transition-colors hover:text-[#F0A500]" style={{ color: "#5f6b7a" }}>Ogłoszenia</Link>
           <span style={{ color: "#ccc" }}>&rsaquo;</span>
           <span className="font-semibold truncate" style={{ color: "#1B2A4A" }}>{listing.title}</span>
           <BackLink fallbackHref={backHref} />
@@ -293,7 +293,7 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
             <div className="w-14 h-1 rounded-full mb-3" style={{ backgroundColor: "#F0A500" }} />
             <div className="flex items-start gap-3 mb-3 flex-wrap">
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight" style={{ color: "#1B2A4A" }}>{listing.title}</h1>
-              {listing.badge && (<span className="text-[11px] font-bold py-[3px] px-[10px] rounded-full mt-3" style={{ backgroundColor: listing.badge === "Promocja" ? "#fff3e0" : "#e8f4e8", color: listing.badge === "Promocja" ? "#e65100" : "#2a7a2a" }}>{listing.badge}</span>)}
+              {listing.badge && (<span className="text-[11px] font-bold py-[3px] px-[10px] rounded-full mt-3" style={{ backgroundColor: listing.badge === "Promocja" ? "#fff3e0" : "#e8f4e8", color: listing.badge === "Promocja" ? "#b34700" : "#2a7a2a" }}>{listing.badge}</span>)}
             </div>
             {quickSpecs.length > 0 && (
               <ul className="flex flex-wrap gap-2 mb-5">
@@ -314,7 +314,7 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
                   {params_list.map((p) => (
                     <div key={p.label} className="flex justify-between border-b pb-2" style={{ borderColor: "#f0f0f0" }}>
-                      <dt className="text-sm" style={{ color: "#888" }}>{p.label}</dt>
+                      <dt className="text-sm" style={{ color: "#5f6b7a" }}>{p.label}</dt>
                       <dd className="text-sm font-semibold" style={{ color: "#1B2A4A" }}>{p.value}</dd>
                     </div>
                   ))}

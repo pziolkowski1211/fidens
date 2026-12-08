@@ -631,7 +631,7 @@ function ListingCards({ items, wplata }: { items: ListingCard[]; wplata: number 
               <div className="absolute top-2.5 left-2.5 z-10 text-[11px] font-semibold py-0.5 px-2 rounded-md shadow-sm"
                 style={{
                   backgroundColor: auto.badge === "Promocja" ? "#fff3e0" : "#e8f4e8",
-                  color: auto.badge === "Promocja" ? "#e65100" : "#2a7a2a"
+                  color: auto.badge === "Promocja" ? "#b34700" : "#2a7a2a"
                 }}>
                 {auto.badge}
               </div>
@@ -639,7 +639,7 @@ function ListingCards({ items, wplata }: { items: ListingCard[]; wplata: number 
           </div>
           <div className="p-4 flex flex-col flex-1">
             <div className="text-base font-bold mb-1 line-clamp-2 min-h-[3rem] [overflow-wrap:anywhere]" style={{ color: "#1B2A4A" }} title={auto.title}>{auto.title}</div>
-            <div className="flex items-center gap-3 text-[13px] mb-3" style={{ color: "#888" }}>
+            <div className="flex items-center gap-3 text-[13px] mb-3" style={{ color: "#5f6b7a" }}>
               {auto.year && (
                 <span className="flex items-center gap-1">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -664,16 +664,16 @@ function ListingCards({ items, wplata }: { items: ListingCard[]; wplata: number 
               <div className="min-w-0">
                 {auto.rate ? (
                   <>
-                  <div className="text-[12px] leading-none mb-1.5" style={{ color: "#888" }}>Rata od</div>
+                  <div className="text-[12px] leading-none mb-1.5" style={{ color: "#5f6b7a" }}>Rata od</div>
                   <div className="text-[30px] font-bold leading-none" style={{ color: "#1B2A4A" }}>
-                    {formatNumber(Math.round(auto.rate))} {"z\u0142"} <span className="text-[12px] font-normal" style={{ color: "#888" }}>/msc{!auto.is_marza && " netto"}</span>
+                    {formatNumber(Math.round(auto.rate))} {"z\u0142"} <span className="text-[12px] font-normal" style={{ color: "#5f6b7a" }}>/msc{!auto.is_marza && " netto"}</span>
                 {wplata && (
-                  <span className="block text-[11px] font-normal" style={{ color: "#888" }}>przy wp&#322;acie {formatNumber(wplata)} z&#322;</span>
+                  <span className="block text-[11px] font-normal" style={{ color: "#5f6b7a" }}>przy wp&#322;acie {formatNumber(wplata)} z&#322;</span>
                 )}
                   </div>
                   </>
                 ) : (
-                  <div className="text-[13px]" style={{ color: "#888" }}>Cena na zapytanie</div>
+                  <div className="text-[13px]" style={{ color: "#5f6b7a" }}>Cena na zapytanie</div>
                 )}
               </div>
               <span className="shrink-0 rounded-lg px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors duration-300 group-hover:bg-[#1B2A4A] group-hover:text-white" style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}>Zobacz ofert&#281;</span>
@@ -981,12 +981,12 @@ function BrakOfert({
         {ctaLabel} &rarr;
       </Link>
       <div className="mt-6">
-        <Link href="/ogloszenia" className="text-[13px] underline" style={{ color: "#888" }}>
+        <Link href="/ogloszenia" className="text-[13px] underline" style={{ color: "#5f6b7a" }}>
           {"Wr\u00f3\u0107 do kategorii"}
         </Link>
       </div>
       <div className="mt-8 pt-6" style={{ borderTop: "1px solid #e8eaed" }}>
-        <div className="text-[13px] mb-3" style={{ color: "#888" }}>Zobacz inne kategorie</div>
+        <div className="text-[13px] mb-3" style={{ color: "#5f6b7a" }}>Zobacz inne kategorie</div>
         <div className="flex flex-wrap justify-center gap-2">
           {CATEGORIES.filter((c) => c.key !== kategoria?.key).map((c) => (
             <Link
@@ -1007,7 +1007,7 @@ function BrakOfert({
           </Link>
         </div>
         <div className="mt-4">
-          <Link href="/pomoc" className="text-[13px] underline" style={{ color: "#888" }}>
+          <Link href="/pomoc" className="text-[13px] underline" style={{ color: "#5f6b7a" }}>
             {"Najcz\u0119stsze pytania o finansowanie"}
           </Link>
         </div>

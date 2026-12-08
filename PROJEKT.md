@@ -811,3 +811,12 @@ Zrobione: /pomoc + FAQ na stronie glownej (lib/content/faq.ts), banery kategorii
 - `/ogloszenia`: przelacznik typu w Transporcie ciezkim (`?typ=ciagniki|naczepy`), filtr "Stan" (`?stan=nowy|uzywany`), plakietki Nowe/Promocja na zdjeciu kafelka + "Nowy", tytul kafelka min. 2 linie (rowne kafelki), ikona przebiegu = polokrag z wskazowka (tez na stronie glownej).
 - Formularze admina: pola "Rodzaj (transport ciezki)" i "Stan".
 - Do ujednolicenia: hasla zaufania na stronie glownej i /ogloszenia nadal "Finansowanie dla firm i JDG" / "Pomagamy w calym procesie" (do prawnika).
+
+### PageSpeed (mobile, 8.12.2026 22:46, przed poprawkami kontrastu) - do porownania po wdrozeniu
+| Strona | Wydajnosc | Dostepnosc | Najlepsze praktyki | SEO |
+|---|---|---|---|---|
+| / | 99 | 96 | 100 | 66 |
+| /ogloszenia?kategoria=osobowe_dostawcze | 99 | 90 | 100 | 69 |
+| /ogloszenia/bmw-seria-3-330i-... | 100 | 88 | 100 | 66 |
+- LCP 1,3-1,9 s, CLS 0, TBT do 20 ms. SEO 66-69 tylko przez zablokowane indeksowanie (ALLOW_INDEXING=false) - wzrosnie po starcie produkcji.
+- Do poprawy: kontrast szarych tekstow (#888/#aaa -> #5f6b7a/#6b7686, zrobione), nazwy suwakow kalkulatora i przyciskow filtrow (aria-label, zrobione), male elementy dotykowe (miniatury/kropki karuzeli, do zrobienia), zdjecia kategorii (oszczednosc 99-224 KiB).
