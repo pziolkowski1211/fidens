@@ -820,3 +820,12 @@ Zrobione: /pomoc + FAQ na stronie glownej (lib/content/faq.ts), banery kategorii
 | /ogloszenia/bmw-seria-3-330i-... | 100 | 88 | 100 | 66 |
 - LCP 1,3-1,9 s, CLS 0, TBT do 20 ms. SEO 66-69 tylko przez zablokowane indeksowanie (ALLOW_INDEXING=false) - wzrosnie po starcie produkcji.
 - Do poprawy: kontrast szarych tekstow (#888/#aaa -> #5f6b7a/#6b7686, zrobione), nazwy suwakow kalkulatora i przyciskow filtrow (aria-label, zrobione), male elementy dotykowe (miniatury/kropki karuzeli, do zrobienia), zdjecia kategorii (oszczednosc 99-224 KiB).
+
+### PageSpeed - wyniki po poprawkach (mobile, 8.12.2026 ok. 23:15)
+| Strona | Wydajnosc | Dostepnosc | Najlepsze praktyki | SEO |
+|---|---|---|---|---|
+| / | 99 | 100 | 100 | 66 |
+| /ogloszenia?kategoria=osobowe_dostawcze | 100 | 100 | 100 | 69 |
+| /ogloszenia/bmw-seria-3-... | 100 | 100 | 100 | 66 |
+- Co zalatwilo dostepnosc: ciemniejsze szare teksty (#888/#8a94a6/#9ca3af/#aaa -> #5f6b7a/#6b7280/#6b7686), jasniejsze teksty w stopkach (0.3/0.5 -> 0.65/0.7), link "Zobacz wszystkie" (#8F5F00), aria-label suwakow i filtrow, cele dotykowe min. 24 px (suwaki h-6, linki okruszkow/stopki py-1, kropki karuzeli 24x24).
+- Metoda: pagespeed.web.dev w przegladarce Claude; elementy z kontrastem znajdowane skryptem liczacym kontrast na zywej stronie (bez zewnetrznych bibliotek). SEO 66-69 = tylko zablokowane indeksowanie.
