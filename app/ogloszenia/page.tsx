@@ -4,6 +4,9 @@ import Link from "next/link"
 import Image from "next/image"
 import type { Metadata } from "next"
 import Navbar from "../components/Navbar"
+import type { FuelType, TransmissionType } from "@/lib/supabase/types"
+import { visibleBadge } from "@/lib/listings/badge"
+import ListingFilters, { type FilterOption } from "./ListingFilters"
 import { createClient } from "@/lib/supabase/server"
 import { calculateShowcaseRate, calculateRateWithDownPayment } from "@/lib/leasing/calculator"
 
@@ -18,6 +21,11 @@ interface PageProps {
     kategoria?: string
     rata_max?: string
     wplata?: string
+    sort?: string
+    paliwo?: string
+    skrzynia?: string
+    rok_od?: string
+    rok_do?: string
   }>
 }
 
@@ -41,6 +49,10 @@ interface ListingCard {
   model: string | null
   year: number | null
   mileage_km: number | null
+  fuel: string | null
+  power_hp: number | null
+  engine_cc: number | null
+  transmission: string | null
   rate: number | null
   badge: string | null
   vehicle_type: string | null
@@ -56,9 +68,14 @@ interface RawListingRow {
   model: string | null
   year: number | null
   mileage_km: number | null
+  fuel: string | null
+  power_hp: number | null
+  engine_cc: number | null
+  transmission: string | null
   price_pln: number | null
   vat_type: string | null
   badge: string | null
+  created_at: string
   vehicle_type: string | null
   listing_images: { url: string; is_cover: boolean }[] | null
 }
@@ -174,7 +191,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 }
 
 const LISTING_SELECT =
-  "id, slug, title, brand, model, year, mileage_km, price_pln, vat_type, badge, vehicle_type, listing_images(url, is_cover)"
+  "id, slug, title, brand, model, year, mileage_km, fuel, engine_cc, power_hp, transmission, price_pln, vat_type, badge, created_at, vehicle_type, listing_images(url, is_cover)"
 
 export default async function OgloszeniaPage({ searchParams }: PageProps) {
   const params = await searchParams
@@ -184,6 +201,11 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
   const kategoria = findCategory(params.kategoria)
   const rataMax = Number(params.rata_max) > 0 ? Number(params.rata_max) : null
   const wplata = Number(params.wplata) > 0 ? Number(params.wplata) : null
+  const paliwo = params.paliwo && FUEL_LABELS[params.paliwo] ? params.paliwo : undefined
+  const skrzynia = params.skrzynia && TRANSMISSION_LABELS[params.skrzynia] ? params.skrzynia : undefined
+  const rokOd = Number(params.rok_od) > 1900 ? Number(params.rok_od) : null
+  const rokDo = Number(params.rok_do) > 1900 ? Number(params.rok_do) : null
+  const sort = params.sort && SORTS.includes(params.sort) ? params.sort : ""
 
   const isLanding = !marka && !model && !q && !kategoria
 
@@ -205,6 +227,18 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
   }
   if (marka) {
     query = query.ilike("brand", marka)
+  }
+  if (paliwo) {
+    query = query.eq("fuel", paliwo as FuelType)
+  }
+  if (skrzynia) {
+    query = query.eq("transmission", skrzynia as TransmissionType)
+  }
+  if (rokOd) {
+    query = query.gte("year", rokOd)
+  }
+  if (rokDo) {
+    query = query.lte("year", rokDo)
   }
   if (q) {
     query = query.textSearch("search_vector", q, { type: "websearch", config: "simple" })
@@ -229,18 +263,69 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
     model: row.model,
     year: row.year,
     mileage_km: row.mileage_km,
+    fuel: row.fuel,
+    power_hp: row.power_hp,
+    engine_cc: row.engine_cc,
+    transmission: row.transmission,
     rate: row.price_pln
       ? wplata
         ? calculateRateWithDownPayment(row.price_pln, row.vat_type === "marza", wplata)
         : calculateShowcaseRate(row.price_pln, row.vat_type === "marza")
       : null,
-    badge: row.badge,
+    badge: visibleBadge(row.badge, row.created_at),
     vehicle_type: row.vehicle_type,
     cover_url: extractCoverUrl(row.listing_images),
     is_marza: row.vat_type === "marza",
   })
   const allListings: ListingCard[] = rows.map(toCard)
-  const listingsArr = rataMax ? allListings.filter((l) => l.rate !== null && l.rate <= rataMax) : allListings
+  const filteredListings = rataMax ? allListings.filter((l) => l.rate !== null && l.rate <= rataMax) : allListings
+  const listingsArr = sortListings(filteredListings, sort)
+
+  // Opcje filtrow: z aktualnie dostepnych ofert w kategorii (bez zawezania marka/paliwem itd.), z liczba ofert
+  let scopeQuery = supabase.from("listings").select("brand, model, fuel, transmission, year").eq("status", "active")
+  if (kategoria) scopeQuery = scopeQuery.eq("vehicle_type", kategoria.key)
+  const { data: scopeData } = await scopeQuery
+  const scopeRows =
+    (scopeData as { brand: string | null; model: string | null; fuel: string | null; transmission: string | null; year: number | null }[] | null) || []
+  const brandCount = new Map<string, { value: string; count: number }>()
+  const modelCount = new Map<string, Map<string, number>>()
+  for (const r of scopeRows) {
+    if (!r.brand) continue
+    const key = r.brand.toLowerCase()
+    const entry = brandCount.get(key)
+    if (entry) entry.count += 1
+    else brandCount.set(key, { value: r.brand, count: 1 })
+    if (r.model) {
+      const group = modelGroup(r.brand, r.model)
+      const m = modelCount.get(key) || new Map<string, number>()
+      m.set(group, (m.get(group) || 0) + 1)
+      modelCount.set(key, m)
+    }
+  }
+  const byLabel = (a: FilterOption, b: FilterOption) => a.label.localeCompare(b.label, "pl", { numeric: true })
+  const brandOptions: FilterOption[] = Array.from(brandCount.values())
+    .map((b) => ({ value: b.value, label: formatBrand(b.value), count: b.count }))
+    .sort(byLabel)
+  const modelsByBrand: Record<string, FilterOption[]> = {}
+  for (const [key, m] of modelCount) {
+    modelsByBrand[key] = Array.from(m.entries())
+      .map(([name, count]) => ({ value: name, label: name, count }))
+      .sort(byLabel)
+  }
+  const fuelOptions: FilterOption[] = Object.keys(FUEL_LABELS)
+    .map((k) => ({ value: k, label: FUEL_LABELS[k], count: scopeRows.filter((r) => r.fuel === k).length }))
+    .filter((o) => o.count > 0)
+  const transmissionOptions: FilterOption[] = Object.keys(TRANSMISSION_LABELS)
+    .map((k) => ({ value: k, label: TRANSMISSION_LABELS[k], count: scopeRows.filter((r) => r.transmission === k).length }))
+    .filter((o) => o.count > 0)
+  const yearList = scopeRows.map((r) => r.year).filter((y): y is number => typeof y === "number")
+  const filterYears: number[] = []
+  if (yearList.length > 0) {
+    const maxY = Math.max(...yearList)
+    const minY = Math.max(Math.min(...yearList), maxY - 40)
+    for (let y = maxY; y >= minY; y--) filterYears.push(y)
+  }
+  const hasFilters = Boolean(paliwo || skrzynia || rokOd || rokDo || rataMax)
 
   let title = kategoria ? kategoria.name : "Og\u0142oszenia"
   let filterText = ""
@@ -276,17 +361,24 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
       .sort((a, b) => rank(a) - rank(b))
       .slice(0, 6)
   }
-  const showBanner = Boolean(kategoria) && !hasSearch
-  const muted = showBanner ? "rgba(255,255,255,0.7)" : "#888"
+  const showBanner = Boolean(kategoria) && !q
+  const muted = "rgba(255,255,255,0.75)"
 
   return (
-    <main className="min-h-screen flex flex-col" style={{ backgroundColor: "#f8f9fb" }}>
+    <main className="min-h-screen flex flex-col" style={{ backgroundColor: "#f8f9fb", backgroundImage: "linear-gradient(180deg, #e9eef6 0px, #f8f9fb 520px)" }}>
       <Navbar />
 
       <section
         className={"relative overflow-hidden px-4 sm:px-6 " + (showBanner ? "py-12 sm:py-16 lg:py-20" : "py-10 sm:py-12")}
-        style={{ backgroundColor: showBanner ? "#1B2A4A" : "#ffffff", borderBottom: "1px solid #e8eaed" }}
+        style={{ backgroundColor: "#1B2A4A", borderBottom: "1px solid #e8eaed" }}
       >
+        {!showBanner && (
+          <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <div className="absolute inset-0" style={{ background: "linear-gradient(120deg, #1B2A4A 0%, #22365f 55%, #1B2A4A 100%)" }} />
+            <div className="absolute -top-24 -right-16 w-[420px] h-[420px] rounded-full" style={{ background: "radial-gradient(circle, rgba(240,165,0,0.30) 0%, rgba(240,165,0,0) 65%)" }} />
+            <div className="absolute -bottom-32 -left-20 w-[360px] h-[360px] rounded-full" style={{ background: "radial-gradient(circle, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 65%)" }} />
+          </div>
+        )}
         {showBanner && kategoria && kategoria.banner && (
           <>
             {/* Szeroki baner (zdjecie ~3:1): obiekt po prawej, miejsce na tekst po lewej.
@@ -339,10 +431,19 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
           </>
         )}
         <div className="relative max-w-[1100px] mx-auto">
-          <Link href="/ogloszenia" className="text-[13px] inline-block mb-3 hover:underline" style={{ color: muted }}>
-            &larr; Kategorie
+          <Link
+            href="/ogloszenia"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold mb-4 transition-colors bg-white/15 text-white border border-white/50 hover:bg-white hover:text-[#1B2A4A]"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            Wszystkie kategorie
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: showBanner ? "#ffffff" : "#1B2A4A" }}>
+          <h1 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: "#ffffff" }}>
             {title}
           </h1>
           {showBanner && kategoria && (
@@ -350,7 +451,7 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
               {kategoria.desc}
             </p>
           )}
-          {hasSearch && kategoria && (
+          {hasSearch && kategoria && !showBanner && (
             <p className="text-sm mb-1" style={{ color: muted }}>
               {"Kategoria: " + kategoria.name}
             </p>
@@ -370,14 +471,42 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
             </p>
           )}
           <div className="mt-5">
-            <CategoryPills active={kategoria?.key} marka={marka} model={model} q={q} onDark={showBanner} />
+            <CategoryPills active={kategoria?.key} marka={marka} model={model} q={q} onDark />
           </div>
         </div>
       </section>
 
       <section className="px-4 sm:px-6 py-10 sm:py-12 flex-1">
         <div className="max-w-[1100px] mx-auto">
-          {noResults ? (
+          {scopeRows.length > 0 && (
+            <ListingFilters brands={brandOptions} modelsByBrand={modelsByBrand} fuels={fuelOptions} transmissions={transmissionOptions} years={filterYears} total={listingsArr.length} />
+          )}
+          {scopeRows.length > 0 && (
+            <ul className="mb-6 -mt-2 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[13px] list-none p-0" style={{ color: "#5b6475" }}>
+              {[
+                "Bezp\u0142atna kalkulacja leasingu",
+                "Finansowanie dla firm i JDG",
+                "Pomagamy w ca\u0142ym procesie",
+              ].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12l5 5L20 7" />
+                  </svg>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          )}
+          {noResults && hasFilters && !q ? (
+            <div className="rounded-xl px-6 py-10 text-center" style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}>
+              <h2 className="text-xl font-bold mb-2" style={{ color: "#1B2A4A" }}>Brak ofert dla wybranych filtr&oacute;w</h2>
+              <p className="text-[15px] mb-5" style={{ color: "#666" }}>
+                Spr&oacute;buj poluzowa&#263; kryteria albo{" "}
+                <Link href="/kontakt" className="underline font-medium" style={{ color: "#1B2A4A" }}>napisz, czego szukasz</Link>
+                {" "}&ndash; sprowadzimy i sfinansujemy.
+              </p>
+            </div>
+          ) : noResults ? (
             <BrakOfert filterText={filterText} marka={marka} model={model} kategoria={kategoria} />
           ) : (
             <ListingCards items={listingsArr} wplata={wplata} />
@@ -402,12 +531,14 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
 function ListingCards({ items, wplata }: { items: ListingCard[]; wplata: number | null }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {items.map((auto) => (
+      {items.map((auto, idx) => {
+        const spec = specLine(auto.fuel, auto.engine_cc, auto.power_hp, auto.transmission)
+        return (
         <Link
           key={auto.id}
           href={"/ogloszenia/" + auto.slug}
-          className="group rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col"
-          style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}
+          className="card-in group rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col"
+          style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed", animationDelay: Math.min(idx, 8) * 60 + "ms" }}
         >
           <div className="relative h-44 sm:h-48 flex items-center justify-center overflow-hidden" style={{ backgroundColor: "#e8eaed" }}>
             {auto.cover_url ? (
@@ -426,7 +557,7 @@ function ListingCards({ items, wplata }: { items: ListingCard[]; wplata: number 
                 {auto.badge}
               </div>
             )}
-            <div className="text-base font-bold mb-1" style={{ color: "#1B2A4A" }}>{auto.title}</div>
+            <div className="text-base font-bold mb-1 line-clamp-2 [overflow-wrap:anywhere]" style={{ color: "#1B2A4A" }} title={auto.title}>{auto.title}</div>
             <div className="flex items-center gap-3 text-[13px] mb-3" style={{ color: "#888" }}>
               {auto.year && (
                 <span className="flex items-center gap-1">
@@ -447,19 +578,40 @@ function ListingCards({ items, wplata }: { items: ListingCard[]; wplata: number 
                 </span>
               ) : null}
             </div>
-            {auto.rate && (
-              <div className="text-[22px] font-bold mt-auto" style={{ color: "#1B2A4A" }}>
-                od {formatNumber(Math.round(auto.rate))} {"z\u0142"} <span className="text-[13px] font-normal" style={{ color: "#888" }}>/msc{!auto.is_marza && " netto"}</span>
+            {spec ? <div className="text-[13px] mb-3" style={{ color: "#555" }}>{spec}</div> : null}
+            <div className="mt-auto pt-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-2" style={{ borderTop: "1px solid #eef0f3" }}>
+              <div className="min-w-0">
+                {auto.rate ? (
+                  <>
+                  <div className="text-[12px] leading-none mb-1.5" style={{ color: "#888" }}>Rata od</div>
+                  <div className="text-[30px] font-bold leading-none" style={{ color: "#1B2A4A" }}>
+                    {formatNumber(Math.round(auto.rate))} {"z\u0142"} <span className="text-[12px] font-normal" style={{ color: "#888" }}>/msc{!auto.is_marza && " netto"}</span>
                 {wplata && (
-                  <span className="block text-[12px] font-normal" style={{ color: "#888" }}>przy wp&#322;acie {formatNumber(wplata)} z&#322;</span>
+                  <span className="block text-[11px] font-normal" style={{ color: "#888" }}>przy wp&#322;acie {formatNumber(wplata)} z&#322;</span>
+                )}
+                  </div>
+                  </>
+                ) : (
+                  <div className="text-[13px]" style={{ color: "#888" }}>Cena na zapytanie</div>
                 )}
               </div>
-            )}
+              <span className="shrink-0 rounded-lg px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors duration-300 group-hover:bg-[#1B2A4A] group-hover:text-white" style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}>Zobacz ofert&#281;</span>
+            </div>
           </div>
         </Link>
-      ))}
+        )
+      })}
     </div>
   )
+}
+
+function specLine(fuel: string | null, cc: number | null, power: number | null, transmission: string | null): string {
+  return [
+    fuel ? fuel.charAt(0).toUpperCase() + fuel.slice(1) : null,
+    cc ? (cc / 1000).toFixed(1).replace(".", ",") + " l" : null,
+    power ? power + " KM" : null,
+    transmission ? transmission.charAt(0).toUpperCase() + transmission.slice(1) : null,
+  ].filter(Boolean).join(" \u00B7 ")
 }
 
 function KategorieEkran() {
@@ -790,6 +942,39 @@ function buildCategoryHref(key: CategoryKey, marka?: string, model?: string, q?:
   if (q) p.set("q", q)
   p.set("kategoria", key)
   return "/ogloszenia?" + p.toString()
+}
+
+const FUEL_LABELS: Record<string, string> = {
+  benzyna: "Benzyna",
+  diesel: "Diesel",
+  elektryczny: "Elektryczny",
+  hybryda: "Hybryda",
+  lpg: "LPG",
+  inny: "Inny",
+}
+
+const TRANSMISSION_LABELS: Record<string, string> = {
+  manualna: "Manualna",
+  automatyczna: "Automatyczna",
+  inne: "Inna",
+}
+
+const SORTS = ["rata_asc", "rata_desc", "rok_desc", "przebieg_asc"]
+
+function sortListings(items: ListingCard[], sort: string): ListingCard[] {
+  if (!sort) return items
+  const nullsLast = (a: number | null, b: number | null, dir: 1 | -1) => {
+    if (a === null && b === null) return 0
+    if (a === null) return 1
+    if (b === null) return -1
+    return (a - b) * dir
+  }
+  const copy = [...items]
+  if (sort === "rata_asc") copy.sort((a, b) => nullsLast(a.rate, b.rate, 1))
+  if (sort === "rata_desc") copy.sort((a, b) => nullsLast(a.rate, b.rate, -1))
+  if (sort === "rok_desc") copy.sort((a, b) => nullsLast(a.year, b.year, -1))
+  if (sort === "przebieg_asc") copy.sort((a, b) => nullsLast(a.mileage_km, b.mileage_km, 1))
+  return copy
 }
 
 function pluralizeOferty(n: number): string {

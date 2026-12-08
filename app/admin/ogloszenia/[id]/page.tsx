@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { formatBrand, formatModel } from "@/lib/vehicles/format";
+import { formatBrand, splitModelVariant } from "@/lib/vehicles/format";
+import { brandSuggestions, modelSuggestions } from "@/lib/vehicles/suggestions";
 import { useRouter, useParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ImageUploader from "@/app/components/ImageUploader";
@@ -146,8 +147,8 @@ export default function EdytujOgloszeniePage() {
         vehicle_type: vehicleType as "osobowe_dostawcze" | "ciezki_transport" | "maszyna" | "maszyna_przemyslowa",
         status: status as "active" | "inactive" | "sold",
         brand: formatBrand(brand.trim()),
-        model: formatModel(model.trim()),
-        variant: variant || null,
+        model: splitModelVariant(brand, model, variant).model,
+        variant: splitModelVariant(brand, model, variant).variant,
         year: Number(year),
         mileage_km: !isIndustrial && mileageKm ? Number(mileageKm) : null,
         mileage_hours: mileageHours ? Number(mileageHours) : null,
@@ -274,8 +275,15 @@ export default function EdytujOgloszeniePage() {
                 className={inputClass}
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
+                list="brand-list"
+                autoComplete="off"
                 required
               />
+              <datalist id="brand-list">
+                {brandSuggestions(vehicleType).map((b) => (
+                  <option key={b} value={b} />
+                ))}
+              </datalist>
             </div>
             <div>
               <label className={labelClass}>Model *</label>
@@ -283,8 +291,18 @@ export default function EdytujOgloszeniePage() {
                 className={inputClass}
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
+                list="model-list"
+                autoComplete="off"
                 required
               />
+              <datalist id="model-list">
+                {modelSuggestions(vehicleType, brand).map((m) => (
+                  <option key={m} value={m} />
+                ))}
+              </datalist>
+              <p className="mt-1 text-xs text-gray-400">
+                Wpisz sam model (np. A6, Seria 3, Klasa C). Dopiski typu Allroad, xDrive czy 320d trafią do pola Wariant.
+              </p>
             </div>
             <div>
               <label className={labelClass}>Wariant</label>

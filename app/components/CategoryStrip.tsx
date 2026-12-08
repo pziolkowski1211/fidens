@@ -9,7 +9,7 @@ const ITEMS = [
   { name: "Transport ciężki", href: "/ogloszenia?kategoria=ciezki_transport", image: "/kategorie/transport-ciezki.jpg" },
   { name: "Maszyny budowlane", href: "/ogloszenia?kategoria=maszyna", image: "/kategorie/maszyny-budowlane.jpg" },
   { name: "Maszyny przemysłowe", href: "/ogloszenia?kategoria=maszyna_przemyslowa", image: "/kategorie/maszyny-przemyslowe.jpg" },
-  { name: "Domy modułowe i pawilony", href: "/pawilony", image: "/pawilony/pawilon-biurowy-24m2-8x3m/1.jpg" },
+  { name: "Domy i pawilony", href: "/pawilony", image: "/pawilony/pawilon-biurowy-24m2-8x3m/1.jpg" },
 ]
 
 export default function CategoryStrip() {
@@ -44,12 +44,11 @@ export default function CategoryStrip() {
               key={item.href}
               href={item.href}
               className={
-                "group flex flex-col overflow-hidden rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[#F0A500] " +
-                (idx === 0 ? "col-span-2 lg:col-span-1" : "")
+                "group relative block overflow-hidden rounded-xl bg-[#1B2A4A] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl " +
+                (idx === 0 ? "col-span-2 aspect-[16/9] lg:col-span-1 lg:aspect-[3/4]" : "aspect-[4/3] lg:aspect-[3/4]")
               }
-              style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}
             >
-              <div className="relative aspect-[16/10] overflow-hidden" style={{ backgroundColor: NAVY }}>
+              <div className="absolute inset-0 overflow-hidden">
                 <Image
                   src={item.image}
                   alt=""
@@ -58,8 +57,13 @@ export default function CategoryStrip() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="px-3 py-3 sm:px-4 sm:py-4">
-                <div className="font-bold text-[15px] sm:text-base leading-snug" style={{ color: NAVY }}>{item.name}</div>
+              <div
+                className="absolute inset-0"
+                style={{ background: "linear-gradient(to top, rgba(27,42,74,0.92) 0%, rgba(27,42,74,0.35) 45%, transparent 100%)" }}
+                aria-hidden="true"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+                <div className="font-bold text-[15px] sm:text-base lg:text-[17px] leading-snug text-white">{item.name}</div>
                 <div className="mt-1 text-[13px] font-semibold" style={{ color: GOLD }}>
                   Zobacz oferty{" "}
                   <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>

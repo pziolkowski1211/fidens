@@ -178,9 +178,15 @@ export default async function AdminOgloszeniaPage({
                 const manual = !listing.otomoto_url;
                 const color = listing.days >= ALERT_DAYS ? "#dc2626" : listing.days >= WARN_DAYS ? "#d97706" : "#16a34a";
                 return (
-                  <tr key={listing.id} className="border-t border-gray-100">
+                  <tr key={listing.id} className="relative cursor-pointer border-t border-gray-100 transition-colors hover:bg-gray-50">
                     <td className="px-4 py-3 font-medium text-gray-900">
-                      {listing.title}
+                      {/* Link rozciagniety na caly wiersz: klik gdziekolwiek w wiersz otwiera edycje */}
+                      <Link
+                        href={`/admin/ogloszenia/${listing.id}`}
+                        className="after:absolute after:inset-0 after:content-['']"
+                      >
+                        {listing.title}
+                      </Link>
                     </td>
                     <td className="px-4 py-3 text-gray-600">
                       {listing.brand} {listing.model}
@@ -209,7 +215,7 @@ export default async function AdminOgloszeniaPage({
                         {statusLabels[listing.status]}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">
+                    <td className="relative z-10 px-4 py-3 text-right whitespace-nowrap">
                       {manual && listing.status === "active" && (
                         <form action={confirmListing} className="mr-4 inline">
                           <input type="hidden" name="id" value={listing.id} />

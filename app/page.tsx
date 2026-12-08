@@ -3,6 +3,7 @@ import Image from "next/image";
 import Navbar from "./components/Navbar";
 import { createClient } from "@/lib/supabase/server";
 import { calculateShowcaseRate } from "@/lib/leasing/calculator";
+import { visibleBadge } from "@/lib/listings/badge";
 import HeroSearch, { type HeroListing } from "./components/HeroSearch";
 import CategoryStrip from "./components/CategoryStrip";
 import FaqSection from "./components/FaqSection";
@@ -29,6 +30,10 @@ interface LatestListing {
   year: number | null;
   mileage_km: number | null;
   vehicle_type: string | null;
+  fuel: string | null;
+  power_hp: number | null;
+  engine_cc: number | null;
+  transmission: string | null;
   rate: number | null;
   badge: string | null;
   cover_url: string | null;
@@ -66,7 +71,7 @@ export default async function Home() {
 
   let latestQuery = supabase
     .from("listings")
-    .select("id, slug, title, year, mileage_km, vehicle_type, price_pln, vat_type, badge, listing_images(url, is_cover)")
+    .select("id, slug, title, year, mileage_km, fuel, engine_cc, power_hp, transmission, vehicle_type, price_pln, vat_type, badge, created_at, listing_images(url, is_cover)")
     .eq("status", "active")
     .order("created_at", { ascending: false })
     .limit(3);
@@ -76,15 +81,19 @@ export default async function Home() {
   }
 
   const { data: latestData } = await latestQuery;
-  const latest: LatestListing[] = (latestData || []).map((row: { id: string; slug: string; title: string; year: number | null; mileage_km: number | null; vehicle_type: string | null; price_pln: number | null; vat_type: string | null; badge: string | null; listing_images: { url: string; is_cover: boolean }[] | null }) => ({
+  const latest: LatestListing[] = (latestData || []).map((row: { id: string; slug: string; title: string; year: number | null; mileage_km: number | null; fuel: string | null; engine_cc: number | null; power_hp: number | null; transmission: string | null; vehicle_type: string | null; price_pln: number | null; vat_type: string | null; badge: string | null; created_at: string; listing_images: { url: string; is_cover: boolean }[] | null }) => ({
     id: row.id,
     slug: row.slug,
     title: row.title,
     year: row.year,
     mileage_km: row.mileage_km,
     vehicle_type: row.vehicle_type,
+    fuel: row.fuel,
+    power_hp: row.power_hp,
+    engine_cc: row.engine_cc,
+    transmission: row.transmission,
     rate: row.price_pln ? calculateShowcaseRate(row.price_pln, row.vat_type === "marza") : null,
-    badge: row.badge,
+    badge: visibleBadge(row.badge, row.created_at),
     cover_url: extractCoverUrl(row.listing_images),
     is_marza: row.vat_type === "marza",
   }));
@@ -145,7 +154,7 @@ export default async function Home() {
                 <div className="text-[11px] font-bold py-[3px] px-[10px] rounded-[3px] inline-block mb-3 self-start" style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}>
                   Ogłoszenie tygodnia
                 </div>
-                <h3 className="text-xl sm:text-2xl lg:text-[28px] font-bold mb-2" style={{ color: "#1B2A4A" }}>
+                <h3 className="text-xl sm:text-2xl lg:text-[28px] font-bold mb-2 [overflow-wrap:anywhere]" style={{ color: "#1B2A4A" }}>
                   {featured.title}
                 </h3>
                 <p className="text-sm mb-5" style={{ color: "#888" }}>
@@ -206,7 +215,7 @@ export default async function Home() {
                         {auto.badge}
                       </div>
                     )}
-                    <div className="text-base font-bold mb-1" style={{ color: "#1B2A4A" }}>{auto.title}</div>
+                    <div className="text-base font-bold mb-1 line-clamp-2 [overflow-wrap:anywhere]" style={{ color: "#1B2A4A" }} title={auto.title}>{auto.title}</div>
                     <div className="flex items-center gap-3 text-[13px] mb-3" style={{ color: "#888" }}>
                       {auto.year && (
                         <span className="flex items-center gap-1">
@@ -227,11 +236,22 @@ export default async function Home() {
                         </span>
                       ) : null}
                     </div>
-                    {auto.rate && (
-                      <div className="text-[22px] font-bold mt-auto" style={{ color: "#1B2A4A" }}>
-                        od {formatNumber(Math.round(auto.rate))} zł <span className="text-[13px] font-normal" style={{ color: "#888" }}>/msc{!auto.is_marza && " netto"}</span>
+                    {specLine(auto.fuel, auto.engine_cc, auto.power_hp, auto.transmission) ? <div className="text-[13px] mb-3" style={{ color: "#555" }}>{specLine(auto.fuel, auto.engine_cc, auto.power_hp, auto.transmission)}</div> : null}
+                    <div className="mt-auto pt-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-2" style={{ borderTop: "1px solid #eef0f3" }}>
+                      <div className="min-w-0">
+                        {auto.rate ? (
+                          <>
+                          <div className="text-[12px] leading-none mb-1.5" style={{ color: "#888" }}>Rata od</div>
+                      <div className="text-[30px] font-bold leading-none" style={{ color: "#1B2A4A" }}>
+                            {formatNumber(Math.round(auto.rate))} zł <span className="text-[12px] font-normal" style={{ color: "#888" }}>/msc{!auto.is_marza && " netto"}</span>
+                          </div>
+                          </>
+                        ) : (
+                          <div className="text-[13px]" style={{ color: "#888" }}>Cena na zapytanie</div>
+                        )}
                       </div>
-                    )}
+                      <span className="shrink-0 rounded-lg px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors duration-300 group-hover:bg-[#1B2A4A] group-hover:text-white" style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}>Zobacz ofert&#281;</span>
+                    </div>
                   </div>
                 </Link>
               ))}
@@ -292,6 +312,15 @@ export default async function Home() {
 
     </main>
   );
+}
+
+function specLine(fuel: string | null, cc: number | null, power: number | null, transmission: string | null): string {
+  return [
+    fuel ? fuel.charAt(0).toUpperCase() + fuel.slice(1) : null,
+    cc ? (cc / 1000).toFixed(1).replace(".", ",") + " l" : null,
+    power ? power + " KM" : null,
+    transmission ? transmission.charAt(0).toUpperCase() + transmission.slice(1) : null,
+  ].filter(Boolean).join(" \u00B7 ")
 }
 
 function capitalize(s: string): string {

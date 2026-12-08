@@ -151,3 +151,22 @@ export function modelGroup(brand: string | null | undefined, raw: string | null 
 
   return base
 }
+
+// Rozbija wpisany model na grupe i wariant: "A6 Allroad" -> model "A6", wariant "Allroad";
+// "320d xDrive" (BMW) -> model "Seria 3", wariant "320d xDrive". Wpisany wczesniej wariant ma pierwszenstwo.
+export function splitModelVariant(
+  brand: string | null | undefined,
+  rawModel: string | null | undefined,
+  rawVariant: string | null | undefined
+): { model: string; variant: string | null } {
+  const raw = (rawModel ?? "").trim()
+  const formatted = formatModel(raw)
+  const group = modelGroup(brand, raw) || formatted
+  let variant = (rawVariant ?? "").trim()
+  // "3 Series", "Klasa C" itp. to tylko inny zapis grupy - nie ma czego dopisywac do wariantu
+  const restatesGroup = /^(?:[1-8][\s-]?(?:series|seria|serie)|(?:series|seria|serie)[\s-]?[1-8]|(?:klasa|class)[\s-]?[a-z]|[a-z][\s-]?(?:klasa|class))$/i.test(formatted)
+  if (!variant && formatted && !restatesGroup && group.toLowerCase() !== formatted.toLowerCase()) {
+    variant = formatted.toLowerCase().startsWith(group.toLowerCase()) ? formatted.slice(group.length).trim() : raw
+  }
+  return { model: group, variant: variant || null }
+}

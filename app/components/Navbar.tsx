@@ -54,7 +54,7 @@ export default function Navbar() {
       {/* GLOWNA NAWIGACJA */}
       <nav
         style={{ backgroundColor: "#1B2A4A" }}
-        className={"px-4 sm:px-6 sticky top-0 z-50 flex items-center transition-all duration-300 " + (scrolled ? "py-2 shadow-lg shadow-black/25" : "py-4")}
+        className={"px-4 sm:px-6 sticky top-0 z-50 flex items-center border-b border-white/10 transition-all duration-300 " + (scrolled ? "py-2 shadow-lg shadow-black/25" : "py-4 shadow-md shadow-black/20")}
       >
 
         {/* Logo - lewa strona, klikalne */}

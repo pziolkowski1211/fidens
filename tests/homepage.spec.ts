@@ -38,7 +38,7 @@ test.describe("Strona glowna - hero", () => {
     await page.goto("/")
     const strip = page.getByRole("region", { name: "Kategorie ofert" })
     await expect(strip.getByRole("link", { name: /Transport ci/ })).toHaveAttribute("href", /ciezki_transport/)
-    await expect(strip.getByRole("link", { name: /Domy modu.owe i pawilony/ })).toHaveAttribute("href", "/pawilony")
+    await expect(strip.getByRole("link", { name: /Domy i pawilony/ })).toHaveAttribute("href", "/pawilony")
     await expect(strip.getByRole("link").filter({ hasNotText: /Wszystkie/ })).toHaveCount(5)
   })
 
