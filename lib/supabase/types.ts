@@ -48,9 +48,12 @@ export type Listing = {
   description: string | null
   location_city: string | null
   vat_type: string | null
+  last_confirmed_at: string | null // ostatnie potwierdzenie dostepnosci u sprzedawcy (zeruje licznik dni w ofercie)
 }
 
-export type ListingInsert = Omit<Listing, 'id' | 'created_at' | 'updated_at'>
+export type ListingInsert = Omit<Listing, 'id' | 'created_at' | 'updated_at' | 'last_confirmed_at'> & {
+  last_confirmed_at?: string | null
+}
 export type ListingUpdate = Partial<ListingInsert>
 
 export type ListingWithCover = Listing & {

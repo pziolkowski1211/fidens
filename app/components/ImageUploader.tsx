@@ -35,6 +35,8 @@ export default function ImageUploader({
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [lastClicked, setLastClicked] = useState<number | null>(null);
   const [bulkDeleting, setBulkDeleting] = useState(false);
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [overIndex, setOverIndex] = useState<number | null>(null);
 
   const loadImages = useCallback(async () => {
     const supabase = createClient();
@@ -219,6 +221,28 @@ export default function ImageUploader({
     loadImages();
   }
 
+  // Przeciaganie: zdjecie z pozycji "from" laduje na pozycji "to"; wszystkie pozycje zapisujemy od 0 bez luk
+  async function handleReorder(from: number, to: number) {
+    if (from === to) return;
+    const reordered = [...images];
+    const [moved] = reordered.splice(from, 1);
+    reordered.splice(to, 0, moved);
+    const next = reordered.map((img, i) => ({ ...img, position: i }));
+    const before = new Map(images.map((img) => [img.id, img.position]));
+    setImages(next);
+
+    const supabase = createClient();
+    const results = await Promise.all(
+      next
+        .filter((img) => before.get(img.id) !== img.position)
+        .map((img) => supabase.from("listing_images").update({ position: img.position }).eq("id", img.id))
+    );
+    if (results.some((r) => r.error)) {
+      setError("Nie udało się zapisać kolejności zdjęć");
+      loadImages();
+    }
+  }
+
   async function handleMove(index: number, direction: -1 | 1) {
     const targetIndex = index + direction;
     if (targetIndex < 0 || targetIndex >= images.length) return;
@@ -307,7 +331,7 @@ export default function ImageUploader({
       {images.length > 0 && (
         <div className="flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm">
           <span className="text-gray-600">
-            {selected.size > 0 ? `Zaznaczono: ${selected.size}` : "Kliknij zdjęcie, aby je zaznaczyć. Shift + klik zaznacza cały zakres."}
+            {selected.size > 0 ? `Zaznaczono: ${selected.size}` : "Kliknij zdjęcie, aby je zaznaczyć (Shift + klik: cały zakres). Przeciągnij zdjęcie, aby zmienić kolejność."}
           </span>
           <button
             type="button"
@@ -337,9 +361,36 @@ export default function ImageUploader({
           {images.map((image, index) => (
             <div
               key={image.id}
+              draggable
+              onDragStart={(e) => {
+                setDragIndex(index);
+                e.dataTransfer.effectAllowed = "move";
+                e.dataTransfer.setData("text/plain", image.id); // wymagane przez Firefoksa
+              }}
+              onDragOver={(e) => {
+                if (dragIndex === null) return;
+                e.preventDefault();
+                if (overIndex !== index) setOverIndex(index);
+              }}
+              onDrop={(e) => {
+                if (dragIndex === null) return;
+                e.preventDefault();
+                handleReorder(dragIndex, index);
+                setDragIndex(null);
+                setOverIndex(null);
+              }}
+              onDragEnd={() => {
+                setDragIndex(null);
+                setOverIndex(null);
+              }}
               className={
-                "overflow-hidden rounded-lg border bg-white " +
-                (selected.has(image.id) ? "border-[#F0A500] ring-2 ring-[#F0A500]" : "border-gray-200")
+                "overflow-hidden rounded-lg border bg-white transition-opacity " +
+                (dragIndex === index ? "opacity-40 " : "") +
+                (dragIndex !== null && overIndex === index && dragIndex !== index
+                  ? "border-[#1B2A4A] ring-2 ring-[#1B2A4A]"
+                  : selected.has(image.id)
+                    ? "border-[#F0A500] ring-2 ring-[#F0A500]"
+                    : "border-gray-200")
               }
             >
               <div
@@ -353,6 +404,7 @@ export default function ImageUploader({
                   src={image.url}
                   alt=""
                   fill
+                  draggable={false}
                   sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
                   className="object-cover"
                 />

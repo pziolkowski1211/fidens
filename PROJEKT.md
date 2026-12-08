@@ -749,6 +749,11 @@ Zrobione: /pomoc + FAQ na stronie glownej (lib/content/faq.ts), banery kategorii
 - Admin: marka/model zapisuja sie w ladnej formie (formatBrand/formatModel); ImageUploader: zaznaczanie zdjec (klik, Shift+klik = zakres), "Usun zaznaczone" bez dodatkowego pytania, po usunieciu okladki pierwsze pozostale zdjecie staje sie okladka.
 - Zdjecia dodawane recznie: uploader sam zmniejsza do 1600 px / ok. 0,4 MB; format JPG najlepszy; HEIC z iPhone'a moze nie przejsc (zmienic na JPG).
 
+### Wiek ogloszen w panelu admina (8.12.2026)
+- Kolumna "W ofercie" (dni): kolor zielony / od 25 dni pomaranczowy / od 30 czerwony. Reczne ogloszenia licza od ostatniego potwierdzenia (kolumna listings.last_confirmed_at, SQL: `alter table listings add column if not exists last_confirmed_at timestamptz;` - wykonane w Supabase), z OtoMoto od dodania.
+- Przycisk "Potwierdz" (app/admin/ogloszenia/confirm-actions.ts) zeruje licznik; zakladki kategorii z licznikami i sortowanie (najnowsze, najdluzej w ofercie, cena, nazwa) w app/admin/ogloszenia/page.tsx.
+- Tygodniowy mail zbiorczy (Vercel Cron, poniedzialek 06:00 UTC, /api/cron/listing-reminders, vercel.json): reczne aktywne ogloszenia wiszace 30+ dni bez potwierdzenia, z linkami do edycji i do /admin/ogloszenia. Nic nie wygasa automatycznie. Ogloszenia z OtoMoto pomijane (sync sam je wylacza). Prog: REMINDER_DAYS w route.ts.
+
 ### Do zrobienia (nastepne kroki)
 1. Przetestowac: hero (marka/model spoza oferty -> "Pokaz oferty"), blok braku wynikow + mail "Szukany pojazd", zaznaczanie zdjec w adminie; potem npm run build, npx playwright test (testy hero/ogloszenia moga wymagac aktualizacji po zmianie listy rozwijanej na wlasny komponent).
 2. Admin: wybor marki i modelu ze slownika (lista) + "wersja" w osobnym polu; jednorazowa poprawa starych ogloszen.
