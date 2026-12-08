@@ -379,7 +379,7 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
                 className="hero-range"
                 style={{ "--p": ratePct + "%" } as CSSProperties}
               />
-              <div className="flex justify-between text-[11px]" style={{ color: "#9ca3af" }}>
+              <div className="flex justify-between text-[11px]" style={{ color: "#6b7280" }}>
                 <span>{formatPln(rateMin)} zł</span>
                 <span>bez limitu</span>
               </div>
@@ -408,12 +408,12 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
               className="hero-range"
               style={{ "--p": (down / DOWN_MAX) * 100 + "%" } as CSSProperties}
             />
-            <div className="flex justify-between text-[11px]" style={{ color: "#9ca3af" }}>
+            <div className="flex justify-between text-[11px]" style={{ color: "#6b7280" }}>
               <span>dowolna</span>
               <span>{formatPln(DOWN_MAX)} zł</span>
             </div>
             {down > 0 && (
-              <p className="text-[11px] mt-1" style={{ color: "#9ca3af" }}>
+              <p className="text-[11px] mt-1" style={{ color: "#6b7280" }}>
                 Rata liczona przy tej wpłacie (maksymalnie 45% ceny pojazdu).
               </p>
             )}
