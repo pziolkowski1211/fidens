@@ -159,18 +159,21 @@ export default function Carousel({ images, alt }: CarouselProps) {
 
         {/* Kropki - mobile */}
         {total > 1 && (
-          <div className="flex sm:hidden justify-center gap-2 mt-1">
+          <div className="flex sm:hidden justify-center gap-0 mt-1">
             {images.map((_, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => setCurrent(idx)}
                 aria-label={`Pokaz zdjecie ${idx + 1}`}
-                className="w-2 h-2 rounded-full border-none cursor-pointer transition-all"
-                style={{
-                  backgroundColor: idx === current ? "#F0A500" : "#cdd1d6",
-                }}
-              />
+                className="w-6 h-6 flex items-center justify-center bg-transparent border-none cursor-pointer"
+              >
+                <span
+                  aria-hidden="true"
+                  className="block w-2 h-2 rounded-full transition-all"
+                  style={{ backgroundColor: idx === current ? "#F0A500" : "#cdd1d6" }}
+                />
+              </button>
             ))}
           </div>
         )}
