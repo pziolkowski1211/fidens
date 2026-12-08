@@ -12,7 +12,16 @@ const ITEMS = [
   { name: "Domy i pawilony", href: "/pawilony", image: "/pawilony/pawilon-biurowy-24m2-8x3m/1.jpg" },
 ]
 
-export default function CategoryStrip() {
+function ofertyLabel(n: number): string {
+  if (n === 1) return "1 oferta"
+  const last = n % 10
+  const lastTwo = n % 100
+  if (last >= 2 && last <= 4 && !(lastTwo >= 12 && lastTwo <= 14)) return n + " oferty"
+  return n + " ofert"
+}
+
+// counts: liczba aktywnych ofert wg adresu kategorii (href); brak wpisu = nie pokazujemy liczby
+export default function CategoryStrip({ counts = {} }: { counts?: Record<string, number> }) {
   return (
     <section
       aria-label="Kategorie ofert"
@@ -63,6 +72,11 @@ export default function CategoryStrip() {
                 aria-hidden="true"
               />
               <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+                {counts[item.href] > 0 && (
+                  <div className="mb-1 text-[11px] font-medium uppercase tracking-wide" style={{ color: "rgba(255,255,255,0.7)" }}>
+                    {ofertyLabel(counts[item.href])}
+                  </div>
+                )}
                 <div className="font-bold text-[15px] sm:text-base lg:text-[17px] leading-snug text-white">{item.name}</div>
                 <div className="mt-1 text-[13px] font-semibold" style={{ color: GOLD }}>
                   Zobacz oferty{" "}

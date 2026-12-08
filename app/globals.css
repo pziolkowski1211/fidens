@@ -22,7 +22,15 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Naglowki: font wyswietlny (Plus Jakarta Sans) - spojny, "drozszy" wyglad w calym serwisie */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  letter-spacing: -0.015em;
 }
 
 /* Kursor "rączka" na suwakach kalkulatora leasingu (kciuk ma wlasny pseudo-element, inline style go nie obejmuje) */

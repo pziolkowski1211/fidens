@@ -103,13 +103,18 @@ export default async function AdminOgloszeniaPage({
         <h1 className="text-lg font-semibold" style={{ color: "#1B2A4A" }}>
           Ogłoszenia
         </h1>
-        <Link
-          href="/admin/ogloszenia/nowe"
-          className="rounded-md px-4 py-2 text-sm font-medium text-white"
-          style={{ backgroundColor: "#F0A500" }}
-        >
-          + Dodaj nowe
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link href="/admin/ogloszenia/porzadkuj" className="text-sm text-gray-600 hover:underline">
+            Uporządkuj nazwy
+          </Link>
+          <Link
+            href="/admin/ogloszenia/nowe"
+            className="rounded-md px-4 py-2 text-sm font-medium text-white"
+            style={{ backgroundColor: "#F0A500" }}
+          >
+            + Dodaj nowe
+          </Link>
+        </div>
       </div>
 
       {!error && all.length > 0 && (

@@ -64,32 +64,39 @@ export default function PawilonyPage() {
   ];
 
   return (
-    <main className="min-h-screen" style={{ backgroundColor: "#f8f9fb" }}>
+    <main className="min-h-screen" style={{ backgroundColor: "#f8f9fb", backgroundImage: "linear-gradient(180deg, #e9eef6 0px, #f8f9fb 520px)" }}>
       <Navbar />
 
-      <section className="max-w-3xl mx-auto px-4 py-16 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: "#1B2A4A" }}>
-          Pawilony i kontenery na zamówienie
-        </h1>
-        <p className="text-base md:text-lg text-gray-700">
-          Szeroki wybór pawilonów i kontenerów modułowych, w pełni spersonalizowanych pod Twoje
-          potrzeby. Jaki projekt sobie wymarzysz — taki zrealizujemy i wycenimy. Poniżej przykładowe
-          realizacje wraz z orientacyjną wyceną.
-        </p>
+      <section className="relative overflow-hidden px-4 py-14 sm:py-16 text-center" style={{ backgroundColor: "#1B2A4A", borderBottom: "1px solid #e8eaed" }}>
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <img src="/pawilony/pawilon-biurowy-24m2-8x3m/1.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "50% 60%" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(27,42,74,0.9) 0%, rgba(27,42,74,0.65) 50%, rgba(27,42,74,0.4) 100%)" }} />
+          <div className="absolute -top-24 -right-16 w-[420px] h-[420px] rounded-full" style={{ background: "radial-gradient(circle, rgba(240,165,0,0.22) 0%, rgba(240,165,0,0) 65%)" }} />
+        </div>
+        <div className="relative max-w-3xl mx-auto">
+          <span className="block w-14 h-1 rounded-full mb-4 mx-auto" style={{ backgroundColor: "#F0A500" }} aria-hidden="true" />
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 text-white" style={{ textShadow: "0 2px 14px rgba(0,0,0,0.35)" }}>
+            Pawilony i kontenery na zamówienie
+          </h1>
+          <p className="text-base md:text-lg mb-7" style={{ color: "rgba(255,255,255,0.92)", textShadow: "0 1px 8px rgba(0,0,0,0.35)" }}>
+            Szeroki wybór pawilonów i kontenerów modułowych, w pełni spersonalizowanych pod Twoje
+            potrzeby. Jaki projekt sobie wymarzysz — taki zrealizujemy i wycenimy. Poniżej przykładowe
+            realizacje wraz z orientacyjną wyceną.
+          </p>
+          <CategoryPills active="pawilony" onDark />
+        </div>
       </section>
 
-      <div className="max-w-5xl mx-auto px-4 pb-8">
-        <CategoryPills active="pawilony" />
-      </div>
+      <div className="h-10" aria-hidden="true" />
 
       <section className="max-w-5xl mx-auto px-4 pb-20">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {realizacje.map((r) => (
+          {realizacje.map((r, idx) => (
             <Link
               key={r.slug}
               href={`/pawilony/${r.slug}`}
-              className="group rounded-xl overflow-hidden bg-white flex flex-col transition-all duration-300 hover:-translate-y-1"
-              style={{ border: "1px solid #e8eaed", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
+              className="card-in group rounded-xl overflow-hidden bg-white flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              style={{ border: "1px solid #e8eaed", boxShadow: "0 1px 3px rgba(0,0,0,0.04)", animationDelay: Math.min(idx, 8) * 60 + "ms" }}
             >
               <div className="relative w-full aspect-[4/3] bg-gray-100 overflow-hidden">
                 <img

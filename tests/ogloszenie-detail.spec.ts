@@ -11,14 +11,16 @@ test.describe("/ogloszenia/[slug] - strona szczegółowa + kalkulator", () => {
     if (count === 0) return null;
     const href = await firstCard.getAttribute("href");
     await firstCard.click();
+    // pierwsze wejscie na strone ogloszenia w trybie dev moze trwac dluzej (kompilacja) - czekamy na faktyczna nawigacje
+    await page.waitForURL(/\/ogloszenia\/[^?]+$/, { timeout: 30_000 });
     return href;
   }
 
   test("okruszki, tytuł i karuzela są widoczne", async ({ page }) => {
     const href = await goToFirstListing(page);
     test.skip(!href, "Brak ogłoszeń do przetestowania");
-    const breadcrumb = page.locator("div.text-sm", { hasText: "Strona główna" });
-    await expect(breadcrumb.getByText("Strona główna")).toBeVisible();
+    const breadcrumb = page.getByRole("navigation", { name: "Ścieżka" });
+    await expect(breadcrumb.getByRole("link", { name: "Strona główna" })).toBeVisible();
     await expect(breadcrumb.getByRole("link", { name: "Ogłoszenia", exact: true })).toBeVisible();
     await expect(page.locator("h1")).toBeVisible();
   });

@@ -137,6 +137,7 @@ export function modelGroup(brand: string | null | undefined, raw: string | null 
   if (b === "bmw") {
     let m = compact.match(/^(?:seria|series|serie)([1-8])$/) || compact.match(/^([1-8])(?:seria|series|serie)$/)
     if (!m) m = compact.match(/^m?([1-8])\d{2}[a-z]{0,4}$/) // 320d, 530i, M340i, 118d
+    if (!m) m = compact.match(/^(?:seria|series|serie)([1-8])/) || compact.match(/^([1-8])(?:seria|series|serie)/) // "5 Series 530d"
     if (m) return "Seria " + m[1]
   }
 
@@ -166,7 +167,13 @@ export function splitModelVariant(
   // "3 Series", "Klasa C" itp. to tylko inny zapis grupy - nie ma czego dopisywac do wariantu
   const restatesGroup = /^(?:[1-8][\s-]?(?:series|seria|serie)|(?:series|seria|serie)[\s-]?[1-8]|(?:klasa|class)[\s-]?[a-z]|[a-z][\s-]?(?:klasa|class))$/i.test(formatted)
   if (!variant && formatted && !restatesGroup && group.toLowerCase() !== formatted.toLowerCase()) {
-    variant = formatted.toLowerCase().startsWith(group.toLowerCase()) ? formatted.slice(group.length).trim() : raw
+    if (formatted.toLowerCase().startsWith(group.toLowerCase())) {
+      variant = formatted.slice(group.length).trim()
+    } else {
+      // "5 Series 530d xDrive" -> bez poczatkowego "5 Series" zostaje "530d xDrive"
+      const rest = formatted.replace(/^(?:[1-8][\s-]?(?:series|seria|serie)|(?:series|seria|serie)[\s-]?[1-8]|(?:klasa|class)[\s-]?[a-z]|[a-z][\s-]?(?:klasa|class))(?=\s|$)\s*/i, "").trim()
+      variant = rest && rest.toLowerCase() !== formatted.toLowerCase() ? rest : raw
+    }
   }
   return { model: group, variant: variant || null }
 }

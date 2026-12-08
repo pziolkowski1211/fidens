@@ -6,6 +6,7 @@ import type { Metadata } from "next"
 import Navbar from "../../components/Navbar"
 import Carousel from "../../components/Carousel"
 import LeasingCalculator from "../../components/LeasingCalculator"
+import BackLink from "../../components/BackLink"
 import { CONTACT_PHONE, phoneHref } from "@/lib/config/contact"
 import { createClient } from "@/lib/supabase/server"
 
@@ -111,6 +112,7 @@ interface Listing {
   badge: string | null
   description: string | null
   vat_type: string | null
+  vehicle_condition: string | null
 }
 
 interface ListingImage {
@@ -193,6 +195,7 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
 
   const params_list: Array<{ label: string; value: string }> = []
 
+  if (listing.vehicle_condition) params_list.push({ label: "Stan", value: listing.vehicle_condition === "nowy" ? "Nowy" : "U\u017cywany" })
   if (listing.year) params_list.push({ label: "Rok produkcji", value: String(listing.year) })
   if (listing.mileage_km) params_list.push({ label: "Przebieg", value: formatNumber(listing.mileage_km) + " km" })
   if (listing.mileage_hours) params_list.push({ label: "Motogodziny", value: formatNumber(listing.mileage_hours) + " mth" })
@@ -202,6 +205,25 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
   if (listing.engine_cc) params_list.push({ label: "Pojemność silnika", value: formatNumber(listing.engine_cc) + " cm3" })
   if (listing.color) params_list.push({ label: "Kolor", value: listing.color })
   if (listing.country_origin) params_list.push({ label: "Pochodzenie", value: listing.country_origin })
+
+  const quickSpecs: Array<{ icon: string; text: string }> = []
+  if (listing.vehicle_condition) quickSpecs.push({ icon: "stan", text: listing.vehicle_condition === "nowy" ? "Nowy" : "U\u017cywany" })
+  if (listing.year) quickSpecs.push({ icon: "year", text: String(listing.year) })
+  if (listing.mileage_km) quickSpecs.push({ icon: "km", text: formatNumber(listing.mileage_km) + " km" })
+  if (listing.mileage_hours) quickSpecs.push({ icon: "hours", text: formatNumber(listing.mileage_hours) + " mth" })
+  if (listing.fuel) quickSpecs.push({ icon: "fuel", text: capitalizeFirst(listing.fuel) })
+  if (listing.engine_cc) quickSpecs.push({ icon: "engine", text: formatNumber(listing.engine_cc) + " cm3" })
+  if (listing.power_hp) quickSpecs.push({ icon: "power", text: listing.power_hp + " KM" })
+  if (listing.transmission) quickSpecs.push({ icon: "gear", text: capitalizeFirst(listing.transmission) })
+
+  const BACK_CATEGORIES: Record<string, string> = {
+    osobowe_dostawcze: "Osobowe i dostawcze do 3,5 t",
+    ciezki_transport: "Transport ci\u0119\u017cki",
+    maszyna: "Maszyny budowlane",
+    maszyna_przemyslowa: "Maszyny przemys\u0142owe",
+  }
+  const backCategory = listing.vehicle_type ? BACK_CATEGORIES[listing.vehicle_type] : undefined
+  const backHref = backCategory ? "/ogloszenia?kategoria=" + listing.vehicle_type : "/ogloszenia"
 
   const isMachine = listing.vehicle_type === "maszyna" || listing.vehicle_type === "maszyna_przemyslowa"
 
@@ -249,17 +271,18 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
       }
 
   return (
-    <main className="min-h-screen flex flex-col" style={{ backgroundColor: "#f8f9fb" }}>
+    <main className="min-h-screen flex flex-col" style={{ backgroundColor: "#f8f9fb", backgroundImage: "linear-gradient(180deg, #e9eef6 0px, #f8f9fb 520px)" }}>
       <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="px-4 sm:px-6 pt-5 pb-3" style={{ backgroundColor: "#ffffff", borderBottom: "1px solid #e8eaed" }}>
-        <div className="max-w-[1100px] mx-auto flex items-center flex-wrap gap-2 text-sm">
+        <div role="navigation" aria-label="Ścieżka" className="max-w-[1100px] mx-auto flex items-center flex-wrap gap-2 text-sm">
           <Link href="/" className="transition-colors hover:text-[#F0A500]" style={{ color: "#888" }}>Strona główna</Link>
           <span style={{ color: "#ccc" }}>&rsaquo;</span>
           <Link href="/ogloszenia" className="transition-colors hover:text-[#F0A500]" style={{ color: "#888" }}>Ogłoszenia</Link>
           <span style={{ color: "#ccc" }}>&rsaquo;</span>
-          <span className="font-semibold" style={{ color: "#1B2A4A" }}>{listing.title}</span>
+          <span className="font-semibold truncate" style={{ color: "#1B2A4A" }}>{listing.title}</span>
+          <BackLink fallbackHref={backHref} />
         </div>
       </div>
 
@@ -267,16 +290,27 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
         <div className="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-8">
 
           <div className="min-w-0">
+            <div className="w-14 h-1 rounded-full mb-3" style={{ backgroundColor: "#F0A500" }} />
             <div className="flex items-start gap-3 mb-3 flex-wrap">
-              <h1 className="text-2xl sm:text-3xl font-bold" style={{ color: "#1B2A4A" }}>{listing.title}</h1>
-              {listing.badge && (<span className="text-[11px] font-bold py-[3px] px-[10px] rounded-full mt-2" style={{ backgroundColor: listing.badge === "Promocja" ? "#fff3e0" : "#e8f4e8", color: listing.badge === "Promocja" ? "#e65100" : "#2a7a2a" }}>{listing.badge}</span>)}
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight" style={{ color: "#1B2A4A" }}>{listing.title}</h1>
+              {listing.badge && (<span className="text-[11px] font-bold py-[3px] px-[10px] rounded-full mt-3" style={{ backgroundColor: listing.badge === "Promocja" ? "#fff3e0" : "#e8f4e8", color: listing.badge === "Promocja" ? "#e65100" : "#2a7a2a" }}>{listing.badge}</span>)}
             </div>
+            {quickSpecs.length > 0 && (
+              <ul className="flex flex-wrap gap-2 mb-5">
+                {quickSpecs.map((q) => (
+                  <li key={q.icon} className="inline-flex items-center gap-1.5 text-[13px] font-medium py-1 pl-2.5 pr-3 rounded-full" style={{ backgroundColor: "#ffffff", border: "1px solid #dfe4ec", color: "#1B2A4A" }}>
+                    <SpecIcon name={q.icon} />
+                    {q.text}
+                  </li>
+                ))}
+              </ul>
+            )}
 
-            <Carousel images={images} alt={listing.title} />
+            <div className="mb-6"><Carousel images={images} alt={listing.title} /></div>
 
             {params_list.length > 0 && (
-              <div className="rounded-xl p-6 mb-6" style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}>
-                <h2 className="text-lg font-bold mb-4" style={{ color: "#1B2A4A" }}>{isMachine ? "Dane maszyny" : "Dane pojazdu"}</h2>
+              <div className="rounded-2xl p-6 mb-6 shadow-sm" style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}>
+                <h2 className="text-xl font-bold mb-4" style={{ color: "#1B2A4A" }}>{isMachine ? "Dane maszyny" : "Dane pojazdu"}</h2>
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
                   {params_list.map((p) => (
                     <div key={p.label} className="flex justify-between border-b pb-2" style={{ borderColor: "#f0f0f0" }}>
@@ -289,15 +323,15 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
             )}
 
             {listing.description && (
-              <div className="rounded-xl p-6" style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}>
-                <h2 className="text-lg font-bold mb-3" style={{ color: "#1B2A4A" }}>Opis</h2>
+              <div className="rounded-2xl p-6 shadow-sm" style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}>
+                <h2 className="text-xl font-bold mb-3" style={{ color: "#1B2A4A" }}>Opis</h2>
                 {renderDescription(listing.description)}
               </div>
             )}
           </div>
 
           <aside className="lg:sticky lg:top-6 lg:self-start">
-            <div className="rounded-xl p-6" style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}>
+            <div className="rounded-2xl p-6 shadow-sm" style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}>
               {listing.price_pln && (
                 <LeasingCalculator price={listing.price_pln} isMarza={isMarza} slug={listing.slug} brand={listing.brand} model={listing.model} ctaLabel={isMachine ? "Zapytaj o ofert\u0119" : undefined} />
               )}
@@ -310,6 +344,14 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
                 Zadzwo&#324;: {CONTACT_PHONE}
               </a>
             )}
+            <ul className="mt-4 space-y-2 text-[13px]" style={{ color: "#555" }}>
+              {["Bezpłatna kalkulacja leasingu", "Leasing dla firmy", "Zajmujemy się całym procesem"].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <span aria-hidden="true" className="inline-flex w-4 h-4 rounded-full items-center justify-center text-[10px] font-bold" style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}>&#10003;</span>
+                  {t}
+                </li>
+              ))}
+            </ul>
           </aside>
 
         </div>
@@ -338,3 +380,21 @@ function capitalizeFirst(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
+
+function SpecIcon({ name }: { name: string }) {
+  const paths: Record<string, ReactNode> = {
+    stan: (<><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" /><circle cx="7.5" cy="7.5" r="1.2" /></>),
+    year: (<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>),
+    km: (<><path d="M4 18a8 8 0 1 1 16 0" /><path d="M12 18l4-6" /></>),
+    hours: (<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>),
+    fuel: (<><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3M7 8h6" /></>),
+    engine: (<><path d="M7 8h2l1-2h4l1 2h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z" /><path d="M5 11H3v4h2M19 12h2M9 12h6" /></>),
+    power: (<><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" /></>),
+    gear: (<><circle cx="6" cy="6" r="2" /><circle cx="12" cy="6" r="2" /><circle cx="18" cy="6" r="2" /><circle cx="12" cy="18" r="2" /><path d="M6 8v3h12V8M12 11v5" /></>),
+  }
+  return (
+    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+      {paths[name]}
+    </svg>
+  )
+}

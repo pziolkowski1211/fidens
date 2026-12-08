@@ -45,6 +45,8 @@ export default function NoweOgloszeniePage() {
   const [leasingMonths, setLeasingMonths] = useState("");
   const [leasingResidualPct, setLeasingResidualPct] = useState("");
   const [vatType, setVatType] = useState("");
+  const [transportKind, setTransportKind] = useState("");
+  const [vehicleCondition, setVehicleCondition] = useState("uzywany");
 
   const [description, setDescription] = useState("");
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
@@ -172,6 +174,8 @@ export default function NoweOgloszeniePage() {
         leasing_months: leasingMonths ? Number(leasingMonths) : null,
         leasing_residual_pct: leasingResidualPct ? Number(leasingResidualPct) : null,
         vat_type: vatType || null,
+        vehicle_condition: (isIndustrial ? null : vehicleCondition === "nowy" ? "nowy" : "uzywany") as "nowy" | "uzywany" | null,
+        transport_kind: vehicleType === "ciezki_transport" && transportKind ? (transportKind as "ciagnik" | "naczepa") : null,
         description: description || null,
         is_featured: isFeatured,
         badge: badge || null,
@@ -275,6 +279,33 @@ export default function NoweOgloszeniePage() {
                 <option value="maszyna_przemyslowa">Maszyny przemysłowe</option>
               </select>
             </div>
+            {!isIndustrial && (
+            <div>
+              <label className={labelClass}>Stan</label>
+              <select
+                className={inputClass}
+                value={vehicleCondition}
+                onChange={(e) => setVehicleCondition(e.target.value)}
+              >
+                <option value="uzywany">Używany</option>
+                <option value="nowy">Nowy</option>
+              </select>
+            </div>
+            )}
+            {vehicleType === "ciezki_transport" && (
+              <div>
+                <label className={labelClass}>Rodzaj (transport ciężki)</label>
+                <select
+                  className={inputClass}
+                  value={transportKind}
+                  onChange={(e) => setTransportKind(e.target.value)}
+                >
+                  <option value="">Wybierz rodzaj</option>
+                  <option value="ciagnik">Samochód ciężarowy / ciągnik siodłowy</option>
+                  <option value="naczepa">Naczepa</option>
+                </select>
+              </div>
+            )}
             <div>
               <label className={labelClass}>Status</label>
               <select

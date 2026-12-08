@@ -1,6 +1,8 @@
 // lib/supabase/types.ts
 export type VehicleType = 'osobowe_dostawcze' | 'ciezki_transport' | 'maszyna' | 'maszyna_przemyslowa' | 'maszyna_przemyslowa'
 export type FuelType = 'benzyna' | 'diesel' | 'elektryczny' | 'hybryda' | 'lpg' | 'inny'
+export type VehicleCondition = 'nowy' | 'uzywany'
+export type TransportKind = 'ciagnik' | 'naczepa'
 export type TransmissionType = 'manualna' | 'automatyczna' | 'inne'
 export type ListingStatus = 'active' | 'inactive' | 'sold'
 
@@ -48,11 +50,15 @@ export type Listing = {
   description: string | null
   location_city: string | null
   vat_type: string | null
+  vehicle_condition: VehicleCondition | null // nowy / uzywany; null dla maszyn przemyslowych
+  transport_kind: TransportKind | null // tylko dla ciezki_transport: ciagnik (ciezarowki i ciagniki siodlowe) lub naczepa
   last_confirmed_at: string | null // ostatnie potwierdzenie dostepnosci u sprzedawcy (zeruje licznik dni w ofercie)
 }
 
-export type ListingInsert = Omit<Listing, 'id' | 'created_at' | 'updated_at' | 'last_confirmed_at'> & {
+export type ListingInsert = Omit<Listing, 'id' | 'created_at' | 'updated_at' | 'last_confirmed_at' | 'transport_kind' | 'vehicle_condition'> & {
   last_confirmed_at?: string | null
+  transport_kind?: TransportKind | null
+  vehicle_condition?: VehicleCondition | null
 }
 export type ListingUpdate = Partial<ListingInsert>
 

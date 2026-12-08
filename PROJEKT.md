@@ -754,10 +754,20 @@ Zrobione: /pomoc + FAQ na stronie glownej (lib/content/faq.ts), banery kategorii
 - Przycisk "Potwierdz" (app/admin/ogloszenia/confirm-actions.ts) zeruje licznik; zakladki kategorii z licznikami i sortowanie (najnowsze, najdluzej w ofercie, cena, nazwa) w app/admin/ogloszenia/page.tsx.
 - Tygodniowy mail zbiorczy (Vercel Cron, poniedzialek 06:00 UTC, /api/cron/listing-reminders, vercel.json): reczne aktywne ogloszenia wiszace 30+ dni bez potwierdzenia, z linkami do edycji i do /admin/ogloszenia. Nic nie wygasa automatycznie. Ogloszenia z OtoMoto pomijane (sync sam je wylacza). Prog: REMINDER_DAYS w route.ts.
 
+### Sesja 8.12.2026 (wieczor) - karty, filtry, wyglad /ogloszenia (zrobione, build + 98 testow OK, wypchniete)
+- Karty ofert (strona glowna "Najnowsze oferty" + /ogloszenia): linia parametrow "Paliwo · pojemnosc · moc · skrzynia" (tylko to, co jest uzupelnione), dolny pasek: "Rata od" + kwota 30 px po lewej, granatowy przycisk "Zobacz oferte" po prawej (zloty na hover karty). Helper specLine w obu plikach.
+- Filtry na /ogloszenia (app/ogloszenia/ListingFilters.tsx, stan w URL): Marka, Model (grupy jak w hero, zalezny od marki), Rata max, Sortuj (rata, rok, przebieg), Rok od/do, Paliwo, Skrzynia; opcje tylko z aktualnych ofert kategorii, z liczba ofert. Komputer: staly panel (bez sticky), telefon: przyklejony pasek "Filtry" + "Sortuj", panel pelnoekranowy z "Pokaz N ofert". Pola uzywaja HeroSelect (wariant "filter", z etykieta nad wartoscia). Brak wynikow po filtrach: komunikat "Brak ofert dla wybranych filtrow"; sama marka/model z wyszukiwarki dalej pokazuje blok "sprowadzimy" + inne oferty.
+- Wyglad /ogloszenia: tlo z gradientem, ciemny naglowek ze zlota poswiata, przycisk "Wszystkie kategorie" zamiast "← Kategorie", karty pojawiaja sie kolejno (klasa .card-in w globals.css, animation-fill backwards zeby nie blokowac hover), pasek zaufania pod filtrami (3 punkty - TRESC DO AKCEPTACJI PRAWNIKA).
+- Navbar: cienka linia i cien pod menu (odcina sie od ciemnych banerow).
+- Kafelki "Czego szukasz?" (CategoryStrip): wieksze, ukosc 3:4, tekst na gradiencie; ostatni kafelek nazwany "Domy i pawilony" (test homepage zaktualizowany).
+- Znaczek "Nowe" znika sam po 5 dniach od dodania ogloszenia (lib/listings/badge.ts, visibleBadge); "Promocja" nie wygasa; w bazie nic sie nie zmienia.
+- Pulapka: NIE laczyc w jednym style={{}} skrotu `background` i `backgroundColor` (React przy nawigacji kasuje kolor -> czarne tlo w trybie ciemnym). Uzywac backgroundColor + backgroundImage.
+- Ostrzezenie "hydration mismatch" z atrybutami bis_skin_checked = rozszerzenie przegladarki (antywirus), nie blad kodu; sprawdzac w oknie incognito.
+
 ### Do zrobienia (nastepne kroki)
 1. Przetestowac: hero (marka/model spoza oferty -> "Pokaz oferty"), blok braku wynikow + mail "Szukany pojazd", zaznaczanie zdjec w adminie; potem npm run build, npx playwright test (testy hero/ogloszenia moga wymagac aktualizacji po zmianie listy rozwijanej na wlasny komponent).
-2. Admin: wybor marki i modelu ze slownika (lista) + "wersja" w osobnym polu; jednorazowa poprawa starych ogloszen.
-3. Odswiezenie wygladu strony wynikow /ogloszenia i /pawilony (mniej "surowy" wyglad).
+2. Admin: podpowiedzi marki/modelu i pole "wersja" sa zrobione; zostaje opcjonalny przycisk "Uporzadkuj nazwy" (normalizacja starych ogloszen) i normalizacja tytulow (np. "BMW 5 Series 530d xDrive").
+3. Odswiezenie wygladu /pawilony (tak samo jak /ogloszenia: naglowek, tlo, animacje kart); na /ogloszenia opcjonalnie "chipy" aktywnych filtrow.
 4. Zapis na powiadomienia o ofertach (nazwa i dopisek "bez spamu, tylko ..." do ustalenia): osobny, niezaznaczony checkbox z uczciwa trescia zgody, zapis daty/tresci/IP, link do wypisu, rozwazyc potwierdzenie mailem; zapytanie != zgoda.
 5. Panel "Kontakty" w adminie (filtr "ze zgoda marketingowa", eksport CSV); docelowo zewnetrzny CRM (np. HubSpot) - nie budowac wlasnego.
 6. Dla prawnika dopisac: zgody marketingowe, nazwa i tresc zapisu na powiadomienia, przechowywanie zgod.
@@ -777,3 +787,27 @@ Zrobione: /pomoc + FAQ na stronie glownej (lib/content/faq.ts), banery kategorii
 - Baner cookies i analityka dopiero po zgodzie; nie zbierac kopii dowodow/PESEL przez formularz na stronie.
 - Mapa fraz SEO z FAQ wstepna: zweryfikowac w Keyword Planner / Senuto / Ahrefs przed startem; "najem dlugoterminowy" uzyc tylko jesli Fidens to oferuje.
 - Przed startem: pelny zestaw testow Playwright (npx playwright test) i PageSpeed.
+
+### Sesja 8.12.2026 (pozny wieczor) - lifting strony (ODTWORZONE z pamieci, sprawdz) - zmiany PO ostatnim pushu, jeszcze bez builda/testow
+- /ogloszenia: usuniety filtr "Rata max" (zostaly sortowania po racie); filtry marka/model/rok/paliwo/skrzynia/sortuj, chipy aktywnych filtrow z linkiem usuwajacym filtr, pasek zaufania pod filtrami.
+- Czcionki: Geist (tekst, wczesniej Arial) + Plus Jakarta Sans (naglowki h1-h3, `--font-display`) w layout.tsx i globals.css; animacja kafelkow `.card-in` (wylaczana przy prefers-reduced-motion).
+- Naglowki kategorii: zdjecie na calej szerokosci z rownym, lekkim przyciemnieniem (bez gradientu), bialy tytul z cieniem, zlota kreska; przycisk "Wszystkie kategorie" z ikona; CategoryPills z trybem onDark.
+- Strona glowna: kafelki kategorii z licznikami ofert i zdjeciem (CategoryStrip), pasek zaufania, `Reveal` (pojawianie sie sekcji przy przewijaniu), nazwa kategorii "Domy i pawilony", kafelki "Najnowsze oferty" z linia specyfikacji i duza rata.
+- Navbar: cienka ramka i cien pod menu.
+- /pawilony: ten sam lifting (naglowek ze zdjeciem, karty).
+- Plakietka "Nowe" znika po 5 dniach (lib/listings/badge.ts); "Promocja" bez zmian.
+- Admin: /admin/ogloszenia/porzadkuj ("Uporzadkuj nazwy") - podglad zmian marka/model/wersja, zaznaczanie, "Zastosuj zaznaczone".
+- lib/vehicles/format.ts: wzorce BMW "5 Series ..." -> "Seria 5". Znany brak: "C-Class C 220 d".
+- DO USTALENIA pozniej: kierunek "zeby strona zyla i budzila zaufanie" (zdjecia, ruch, sekcja "Dlaczego Fidens", prawdziwe opinie, dane firmy w stopce - potrzebne: nazwa, NIP, adres, telefon, e-mail).
+
+## Sesja 8.12.2026 (noc) - strona ogloszenia, transport ciezki, stan
+
+**Zmiany schematu Supabase (wykonane recznie w SQL Editor, brak folderu migrations):**
+- `listings.transport_kind text check (in 'ciagnik','naczepa')` - tylko dla vehicle_type = ciezki_transport. Gdy puste, lista zgaduje po marce/nazwie (naczep, przyczep, trailer, marki naczep).
+- `listings.vehicle_condition text default 'uzywany' check (in 'nowy','uzywany')` - null dla maszyna_przemyslowa. Pawilony maja osobna strone, bez stanu.
+
+**Kod:**
+- `/ogloszenia/[slug]`: nowy naglowek (zlota kreska, duzy tytul, "pigulki" z ikonami: stan, rok, przebieg, paliwo, pojemnosc, moc, skrzynia), karty rounded-2xl, lista zaufania pod kalkulatorem ("Leasing dla firmy", "Zajmujemy sie calym procesem"), `components/BackLink.tsx` ("Wroc do listy" - router.back gdy klient przyszedl z /ogloszenia, inaczej link do kategorii).
+- `/ogloszenia`: przelacznik typu w Transporcie ciezkim (`?typ=ciagniki|naczepy`), filtr "Stan" (`?stan=nowy|uzywany`), plakietki Nowe/Promocja na zdjeciu kafelka + "Nowy", tytul kafelka min. 2 linie (rowne kafelki), ikona przebiegu = polokrag z wskazowka (tez na stronie glownej).
+- Formularze admina: pola "Rodzaj (transport ciezki)" i "Stan".
+- Do ujednolicenia: hasla zaufania na stronie glownej i /ogloszenia nadal "Finansowanie dla firm i JDG" / "Pomagamy w calym procesie" (do prawnika).

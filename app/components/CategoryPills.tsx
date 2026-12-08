@@ -9,7 +9,7 @@ const ITEMS = [
   { key: "pawilony", name: "Pawilony", href: "/pawilony" },
 ]
 
-export default function CategoryPills({ active }: { active?: string }) {
+export default function CategoryPills({ active, onDark = false }: { active?: string; onDark?: boolean }) {
   return (
     <nav aria-label="Kategorie ofert" className="flex flex-wrap justify-center gap-2">
       {ITEMS.map((c) => {
@@ -24,9 +24,9 @@ export default function CategoryPills({ active }: { active?: string }) {
               (isActive ? "" : " hover:border-[#F0A500]")
             }
             style={{
-              backgroundColor: isActive ? "#1B2A4A" : "#ffffff",
-              color: isActive ? "#ffffff" : "#1B2A4A",
-              border: "1px solid " + (isActive ? "#1B2A4A" : "#e8eaed"),
+              backgroundColor: isActive ? (onDark ? "#F0A500" : "#1B2A4A") : "#ffffff",
+              color: isActive ? (onDark ? "#1B2A4A" : "#ffffff") : "#1B2A4A",
+              border: "1px solid " + (isActive ? (onDark ? "#F0A500" : "#1B2A4A") : "#e8eaed"),
             }}
           >
             {c.name}

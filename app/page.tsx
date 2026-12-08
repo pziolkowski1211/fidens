@@ -7,6 +7,8 @@ import { visibleBadge } from "@/lib/listings/badge";
 import HeroSearch, { type HeroListing } from "./components/HeroSearch";
 import CategoryStrip from "./components/CategoryStrip";
 import FaqSection from "./components/FaqSection";
+import Reveal from "./components/Reveal";
+import { PAWILONY } from "@/lib/pawilony/catalog";
 import { getActiveSlides } from "@/lib/config/hero-slides";
 
 interface FeaturedListing {
@@ -115,6 +117,14 @@ export default async function Home() {
     }));
   const heroSlides = getActiveSlides();
 
+  // Liczba aktywnych ofert w kazdej kategorii (prawdziwe dane, pokazywane na kafelkach)
+  const { data: countData } = await supabase.from("listings").select("vehicle_type").eq("status", "active");
+  const categoryCounts: Record<string, number> = { "/pawilony": Object.keys(PAWILONY).length };
+  for (const row of (countData || []) as { vehicle_type: string }[]) {
+    const key = "/ogloszenia?kategoria=" + row.vehicle_type;
+    categoryCounts[key] = (categoryCounts[key] || 0) + 1;
+  }
+
   return (
     <main className="min-h-screen" style={{ backgroundColor: "#f8f9fb" }}>
 
@@ -124,12 +134,26 @@ export default async function Home() {
       <HeroSearch slides={heroSlides} listings={heroListings} />
 
       {/* KATEGORIE */}
-      <CategoryStrip />
+      <ul
+        className="px-4 py-3 flex flex-wrap items-center justify-center gap-x-8 gap-y-1.5 text-[13px] list-none m-0"
+        style={{ backgroundColor: "#ffffff", color: "#5b6475", borderBottom: "1px solid #e8eaed" }}
+      >
+        {["Bezpłatna kalkulacja leasingu", "Leasing dla firmy", "Zajmujemy się całym procesem"].map((t) => (
+          <li key={t} className="flex items-center gap-2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12l5 5L20 7" />
+            </svg>
+            {t}
+          </li>
+        ))}
+      </ul>
+      <CategoryStrip counts={categoryCounts} />
 
       {/* OGŁOSZENIE TYGODNIA */}
       {featured && (
         <section className="px-4 sm:px-6 py-10 sm:py-12" style={{ backgroundColor: "#ffffff" }}>
-          <div className="max-w-[1100px] mx-auto">
+          <Reveal>
+<div className="max-w-[1100px] mx-auto">
             <div className="flex items-center gap-3 mb-5 flex-wrap">
               <h2 className="text-xl sm:text-2xl font-bold" style={{ color: "#1B2A4A" }}>Ogłoszenie tygodnia</h2>
               <span className="text-[11px] font-bold py-[3px] px-[10px] rounded-full" style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}>
@@ -176,13 +200,15 @@ export default async function Home() {
               </div>
             </Link>
           </div>
+</Reveal>
         </section>
       )}
 
       {/* NAJNOWSZE OFERTY */}
       {latest.length > 0 && (
         <section className="px-4 sm:px-6 py-10 sm:py-12">
-          <div className="max-w-[1100px] mx-auto">
+          <Reveal>
+<div className="max-w-[1100px] mx-auto">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl sm:text-2xl font-bold" style={{ color: "#1B2A4A" }}>Najnowsze oferty</h2>
               <Link href="/ogloszenia" className="text-sm font-semibold" style={{ color: "#F0A500" }}>
@@ -229,8 +255,8 @@ export default async function Home() {
                       {auto.mileage_km ? (
                         <span className="flex items-center gap-1">
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <path d="M12 12l4-4"></path>
+                            <path d="M4 18a8 8 0 1 1 16 0"></path>
+                            <path d="M12 18l4-6"></path>
                           </svg>
                           {formatNumber(auto.mileage_km)} km
                         </span>
@@ -257,12 +283,14 @@ export default async function Home() {
               ))}
             </div>
           </div>
+</Reveal>
         </section>
       )}
 
       {/* JAK TO DZIALA */}
       <section className="px-4 sm:px-6 py-12 sm:py-16" style={{ backgroundColor: "#1B2A4A" }}>
-        <div className="max-w-[1100px] mx-auto">
+        <Reveal>
+<div className="max-w-[1100px] mx-auto">
           <h2 className="text-white text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12">
             Jak to działa?
           </h2>
@@ -287,6 +315,7 @@ export default async function Home() {
             ))}
           </div>
         </div>
+</Reveal>
       </section>
 
       {/* FAQ */}

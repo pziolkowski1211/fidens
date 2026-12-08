@@ -13,6 +13,7 @@ export interface FilterOption {
 interface Props {
   brands: FilterOption[]
   modelsByBrand: Record<string, FilterOption[]> // klucz: marka malymi literami
+  conditions: FilterOption[]
   fuels: FilterOption[]
   transmissions: FilterOption[]
   years: number[] // malejaco
@@ -26,12 +27,7 @@ const SORT_OPTIONS: HeroSelectOption[] = [
   { value: "przebieg_asc", label: "Przebieg: od najmniejszego" },
 ]
 
-const RATA_OPTIONS: HeroSelectOption[] = [1500, 2000, 3000, 4000, 5000, 7500, 10000].map((v) => ({
-  value: String(v),
-  label: "do " + v.toLocaleString("pl-PL").replace(/\s/g, " ") + " zł/msc",
-}))
-
-const FILTER_KEYS = ["marka", "model", "paliwo", "skrzynia", "rata_max", "rok_od", "rok_do"]
+const FILTER_KEYS = ["marka", "model", "stan", "paliwo", "skrzynia", "rata_max", "rok_od", "rok_do"]
 const NAVY = "#1B2A4A"
 const GOLD = "#F0A500"
 
@@ -39,7 +35,7 @@ function toSelect(opts: FilterOption[]): HeroSelectOption[] {
   return opts.map((o) => ({ value: o.value, label: o.label, hint: o.count !== undefined ? String(o.count) : undefined }))
 }
 
-export default function ListingFilters({ brands, modelsByBrand, fuels, transmissions, years, total }: Props) {
+export default function ListingFilters({ brands, modelsByBrand, conditions, fuels, transmissions, years, total }: Props) {
   const router = useRouter()
   const pathname = usePathname()
   const params = useSearchParams()
@@ -107,103 +103,96 @@ export default function ListingFilters({ brands, modelsByBrand, fuels, transmiss
   const modelParam = get("model")
   const modelMatch = models.find((m) => m.value.toLowerCase() === modelParam.toLowerCase())
   const yearOpts: HeroSelectOption[] = years.map((y) => ({ value: String(y), label: String(y) }))
-  const rataParam = get("rata_max")
-  const rataOpts = !rataParam || RATA_OPTIONS.some((o) => o.value === rataParam) ? RATA_OPTIONS : [{ value: rataParam, label: "do " + rataParam + " zł/msc" }, ...RATA_OPTIONS]
-
-  function fields(prefix: string, only: "primary" | "secondary" | "all", alignLast: "left" | "right" = "left") {
-    const showPrimary = only !== "secondary"
-    const showSecondary = only !== "primary"
+  function fields(prefix: string, only: "primary" | "secondary", alignLast: "left" | "right" = "left") {
+    if (only === "primary") {
+      return (
+        <>
+          <HeroSelect
+            id={prefix + "-marka"}
+            variant="filter"
+            label="Marka"
+            placeholder="Wszystkie marki"
+            value={brandValue || marka}
+            options={toSelect(brandOptions)}
+            onChange={(v) => update({ marka: v, model: "" })}
+          />
+          <HeroSelect
+            id={prefix + "-model"}
+            variant="filter"
+            label="Model"
+            placeholder={brandMatch ? "Wszystkie modele" : "Najpierw wybierz mark\u0119"}
+            disabled={!brandMatch || models.length === 0}
+            value={modelMatch ? modelMatch.value : ""}
+            options={toSelect(models)}
+            onChange={(v) => update({ model: v })}
+          />
+          <HeroSelect
+            id={prefix + "-rok-od"}
+            variant="filter"
+            label="Rok od"
+            placeholder="Dowolny"
+            value={get("rok_od")}
+            options={yearOpts}
+            onChange={(v) => update({ rok_od: v })}
+          />
+          <HeroSelect
+            id={prefix + "-rok-do"}
+            variant="filter"
+            label="Rok do"
+            placeholder="Dowolny"
+            value={get("rok_do")}
+            options={yearOpts}
+            align={alignLast}
+            onChange={(v) => update({ rok_do: v })}
+          />
+        </>
+      )
+    }
     return (
       <>
-        {showPrimary && (
-          <>
-            <HeroSelect
-              id={prefix + "-marka"}
-              variant="filter"
-              label="Marka"
-              placeholder="Wszystkie marki"
-              value={brandValue || marka}
-              options={toSelect(brandOptions)}
-              onChange={(v) => update({ marka: v, model: "" })}
-            />
-            <HeroSelect
-              id={prefix + "-model"}
-              variant="filter"
-              label="Model"
-              placeholder={brandMatch ? "Wszystkie modele" : "Najpierw wybierz markę"}
-              disabled={!brandMatch || models.length === 0}
-              value={modelMatch ? modelMatch.value : ""}
-              options={toSelect(models)}
-              onChange={(v) => update({ model: v })}
-            />
-            <HeroSelect
-              id={prefix + "-rata"}
-              variant="filter"
-              label="Rata miesięczna"
-              placeholder="Dowolna"
-              value={rataParam}
-              options={rataOpts}
-              onChange={(v) => update({ rata_max: v })}
-            />
-          </>
-        )}
-        {only === "all" || only === "primary" ? (
+        {conditions.length > 0 && (
           <HeroSelect
-            id={prefix + "-sort"}
+            id={prefix + "-stan"}
             variant="filter"
-            label="Sortuj"
-            placeholder="Najnowsze"
-            value={get("sort")}
-            options={SORT_OPTIONS}
-            align={alignLast}
-            onChange={(v) => update({ sort: v })}
+            label="Stan"
+            placeholder="Dowolny"
+            value={get("stan")}
+            options={toSelect(conditions)}
+            onChange={(v) => update({ stan: v })}
           />
-        ) : null}
-        {showSecondary && (
-          <>
-            <HeroSelect
-              id={prefix + "-rok-od"}
-              variant="filter"
-              label="Rok od"
-              placeholder="Dowolny"
-              value={get("rok_od")}
-              options={yearOpts}
-              onChange={(v) => update({ rok_od: v })}
-            />
-            <HeroSelect
-              id={prefix + "-rok-do"}
-              variant="filter"
-              label="Rok do"
-              placeholder="Dowolny"
-              value={get("rok_do")}
-              options={yearOpts}
-              onChange={(v) => update({ rok_do: v })}
-            />
-            {fuels.length > 0 && (
-              <HeroSelect
-                id={prefix + "-paliwo"}
-                variant="filter"
-                label="Rodzaj paliwa"
-                placeholder="Dowolne"
-                value={get("paliwo")}
-                options={toSelect(fuels)}
-                onChange={(v) => update({ paliwo: v })}
-              />
-            )}
-            {transmissions.length > 0 && (
-              <HeroSelect
-                id={prefix + "-skrzynia"}
-                variant="filter"
-                label="Skrzynia biegów"
-                placeholder="Dowolna"
-                value={get("skrzynia")}
-                options={toSelect(transmissions)}
-                align={alignLast}
-                onChange={(v) => update({ skrzynia: v })}
-              />
-            )}
-          </>
         )}
+        {fuels.length > 0 && (
+          <HeroSelect
+            id={prefix + "-paliwo"}
+            variant="filter"
+            label="Rodzaj paliwa"
+            placeholder="Dowolne"
+            value={get("paliwo")}
+            options={toSelect(fuels)}
+            onChange={(v) => update({ paliwo: v })}
+          />
+        )}
+        {transmissions.length > 0 && (
+          <HeroSelect
+            id={prefix + "-skrzynia"}
+            variant="filter"
+            label={"Skrzynia bieg\u00f3w"}
+            placeholder="Dowolna"
+            value={get("skrzynia")}
+            options={toSelect(transmissions)}
+            onChange={(v) => update({ skrzynia: v })}
+          />
+        )}
+        <HeroSelect
+          id={prefix + "-sort"}
+          variant="filter"
+          label="Sortuj"
+          placeholder="Najnowsze"
+          value={get("sort")}
+          options={SORT_OPTIONS}
+          align={alignLast}
+          onChange={(v) => update({ sort: v })}
+        />
       </>
     )
   }
@@ -310,9 +299,6 @@ export default function ListingFilters({ brands, modelsByBrand, fuels, transmiss
                   <HeroSelect id="m-skrzynia" variant="filter" label="Skrzynia bieg&oacute;w" placeholder="Dowolna" value={get("skrzynia")} options={toSelect(transmissions)} onChange={(v) => update({ skrzynia: v })} />
                 </div>
               )}
-              <div className="col-span-2">
-                <HeroSelect id="m-rata" variant="filter" label="Rata miesi&#281;czna" placeholder="Dowolna" value={rataParam} options={rataOpts} onChange={(v) => update({ rata_max: v })} />
-              </div>
             </div>
           </div>
           <div className="flex items-center gap-3 px-4 py-3" style={{ borderTop: "1px solid #e8eaed" }}>
