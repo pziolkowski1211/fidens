@@ -211,7 +211,7 @@ export default async function Home() {
 <div className="max-w-[1100px] mx-auto">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl sm:text-2xl font-bold" style={{ color: "#1B2A4A" }}>Najnowsze oferty</h2>
-              <Link href="/ogloszenia" className="text-sm font-semibold" style={{ color: "#F0A500" }}>
+              <Link href="/ogloszenia" className="text-sm font-semibold hover:underline" style={{ color: "#8F5F00" }}>
                 Zobacz wszystkie &rarr;
               </Link>
             </div>
