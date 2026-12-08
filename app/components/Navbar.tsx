@@ -62,8 +62,8 @@ export default function Navbar() {
           <Image
             src="/jasne.png"
             alt="Fidens"
-            width={300}
-            height={200}
+            width={450}
+            height={135}
             className={"w-auto transition-all duration-300 " + (scrolled ? "h-8 sm:h-9" : "h-9 sm:h-11")}
             priority
           />

@@ -2,6 +2,7 @@ import { formatBrand, modelGroup } from "@/lib/vehicles/format"
 import type { CSSProperties } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import SiteFooter from "../components/SiteFooter"
 import type { Metadata } from "next"
 import Navbar from "../components/Navbar"
 import type { FuelType, TransmissionType } from "@/lib/supabase/types"
@@ -881,27 +882,6 @@ function CategoryPills({
         Pawilony
       </Link>
     </div>
-  )
-}
-
-function SiteFooter() {
-  return (
-    <footer className="px-4 sm:px-6 py-8 sm:py-10" style={{ backgroundColor: "#1B2A4A" }}>
-      <div className="max-w-[1100px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
-        <div className="text-xl font-bold tracking-widest" style={{ color: "#F0A500" }}>FIDENS</div>
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
-          <a href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Poznaj Fidens</a>
-          <a href="/leasing" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Leasing</a>
-          <a href="/pomoc" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Pomoc</a>
-          <a href="/kontakt" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Kontakt</a>
-          <a href="/regulamin" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Regulamin</a>
-          <a href="/polityka" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>{"Polityka prywatno\u015bci"}</a>
-        </div>
-        <div className="text-xs text-center" style={{ color: "rgba(255,255,255,0.65)" }}>
-          {"(c) 2026 Fidens. Wszelkie prawa zastrze\u017cone."}
-        </div>
-      </div>
-    </footer>
   )
 }
 
