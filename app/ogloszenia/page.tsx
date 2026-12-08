@@ -1,4 +1,4 @@
-import { formatBrand, formatModel } from "@/lib/vehicles/format"
+import { formatBrand, modelGroup } from "@/lib/vehicles/format"
 import type { CSSProperties } from "react"
 import Link from "next/link"
 import Image from "next/image"
@@ -133,8 +133,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   let canonical: string | undefined = "https://fidens.pl/ogloszenia"
 
   if (marka && model) {
-    title = `Oferty: ${formatBrand(marka)} ${formatModel(model)} \u2014 Fidens`
-    description = `Sprawd\u017a dost\u0119pne oferty ${formatBrand(marka)} ${formatModel(model)} w leasingu i finansowaniu na Fidens.pl.`
+    title = `Oferty: ${formatBrand(marka)} ${modelGroup(marka, model)} \u2014 Fidens`
+    description = `Sprawd\u017a dost\u0119pne oferty ${formatBrand(marka)} ${modelGroup(marka, model)} w leasingu i finansowaniu na Fidens.pl.`
     canonical = undefined
   } else if (marka) {
     title = `Oferty: ${formatBrand(marka)} \u2014 Fidens`
@@ -173,6 +173,9 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   }
 }
 
+const LISTING_SELECT =
+  "id, slug, title, brand, model, year, mileage_km, price_pln, vat_type, badge, vehicle_type, listing_images(url, is_cover)"
+
 export default async function OgloszeniaPage({ searchParams }: PageProps) {
   const params = await searchParams
   const marka = params.marka
@@ -192,7 +195,7 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
 
   let query = supabase
     .from("listings")
-    .select("id, slug, title, brand, model, year, mileage_km, price_pln, vat_type, badge, vehicle_type, listing_images(url, is_cover)")
+    .select(LISTING_SELECT)
     .eq("status", "active")
     .order("is_featured", { ascending: false })
     .order("created_at", { ascending: false })
@@ -202,9 +205,6 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
   }
   if (marka) {
     query = query.ilike("brand", marka)
-  }
-  if (model) {
-    query = query.ilike("model", model)
   }
   if (q) {
     query = query.textSearch("search_vector", q, { type: "websearch", config: "simple" })
@@ -216,7 +216,12 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
     console.error("B\u0142\u0105d pobierania og\u0142osze\u0144:", error)
   }
 
-  const allListings: ListingCard[] = ((data as RawListingRow[] | null) || []).map((row) => ({
+  // Model to grupa (np. "Seria 3" obejmuje 320d, 330i...), wiec filtrujemy po grupie, nie po surowej nazwie
+  const rows = ((data as RawListingRow[] | null) || []).filter(
+    (row) => !model || modelGroup(row.brand, row.model).toLowerCase() === modelGroup(marka || row.brand, model).toLowerCase()
+  )
+
+  const toCard = (row: RawListingRow): ListingCard => ({
     id: row.id,
     slug: row.slug,
     title: row.title,
@@ -233,13 +238,14 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
     vehicle_type: row.vehicle_type,
     cover_url: extractCoverUrl(row.listing_images),
     is_marza: row.vat_type === "marza",
-  }))
+  })
+  const allListings: ListingCard[] = rows.map(toCard)
   const listingsArr = rataMax ? allListings.filter((l) => l.rate !== null && l.rate <= rataMax) : allListings
 
   let title = kategoria ? kategoria.name : "Og\u0142oszenia"
   let filterText = ""
   if (marka && model) {
-    filterText = formatBrand(marka) + " " + formatModel(model)
+    filterText = formatBrand(marka) + " " + modelGroup(marka, model)
     title = "Oferty: " + filterText
   } else if (marka) {
     filterText = formatBrand(marka)
@@ -251,6 +257,25 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
 
   const hasSearch = Boolean(marka || model || q)
   const noResults = listingsArr.length === 0
+
+  // Gdy nic nie pasuje: pokazujemy inne oferty (najpierw ta sama marka, potem ta sama kategoria, potem reszta)
+  let otherListings: ListingCard[] = []
+  if (noResults) {
+    const { data: otherData } = await supabase
+      .from("listings")
+      .select(LISTING_SELECT)
+      .eq("status", "active")
+      .order("is_featured", { ascending: false })
+      .order("created_at", { ascending: false })
+      .limit(30)
+    const markaKey = (marka || "").toLowerCase()
+    const rank = (l: ListingCard) =>
+      markaKey && (l.brand || "").toLowerCase() === markaKey ? 0 : kategoria && l.vehicle_type === kategoria.key ? 1 : 2
+    otherListings = ((otherData as RawListingRow[] | null) || [])
+      .map(toCard)
+      .sort((a, b) => rank(a) - rank(b))
+      .slice(0, 6)
+  }
   const showBanner = Boolean(kategoria) && !hasSearch
   const muted = showBanner ? "rgba(255,255,255,0.7)" : "#888"
 
@@ -355,63 +380,14 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
           {noResults ? (
             <BrakOfert filterText={filterText} marka={marka} model={model} kategoria={kategoria} />
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {listingsArr.map((auto) => (
-                <Link
-                  key={auto.id}
-                  href={"/ogloszenia/" + auto.slug}
-                  className="group rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col"
-                  style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}
-                >
-                  <div className="relative h-44 sm:h-48 flex items-center justify-center overflow-hidden" style={{ backgroundColor: "#e8eaed" }}>
-                    {auto.cover_url ? (
-                      <Image src={auto.cover_url} alt={auto.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-110" />
-                    ) : (
-                      <span className="text-sm" style={{ color: "#aaa" }}>{"Brak zdj\u0119cia"}</span>
-                    )}
-                  </div>
-                  <div className="p-4 flex flex-col flex-1">
-                    {auto.badge && (
-                      <div className="text-[10px] py-0.5 px-2 rounded-[3px] inline-block self-start mb-2"
-                        style={{
-                          backgroundColor: auto.badge === "Promocja" ? "#fff3e0" : "#e8f4e8",
-                          color: auto.badge === "Promocja" ? "#e65100" : "#2a7a2a"
-                        }}>
-                        {auto.badge}
-                      </div>
-                    )}
-                    <div className="text-base font-bold mb-1" style={{ color: "#1B2A4A" }}>{auto.title}</div>
-                    <div className="flex items-center gap-3 text-[13px] mb-3" style={{ color: "#888" }}>
-                      {auto.year && (
-                        <span className="flex items-center gap-1">
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-                            <path d="M16 2v4M8 2v4M3 10h18"></path>
-                          </svg>
-                          {auto.year}
-                        </span>
-                      )}
-                      {auto.mileage_km ? (
-                        <span className="flex items-center gap-1">
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <path d="M12 12l4-4"></path>
-                          </svg>
-                          {formatNumber(auto.mileage_km)} km
-                        </span>
-                      ) : null}
-                    </div>
-                    {auto.rate && (
-                      <div className="text-[22px] font-bold mt-auto" style={{ color: "#1B2A4A" }}>
-                        od {formatNumber(Math.round(auto.rate))} {"z\u0142"} <span className="text-[13px] font-normal" style={{ color: "#888" }}>/msc{!auto.is_marza && " netto"}</span>
-                        {wplata && (
-                          <span className="block text-[12px] font-normal" style={{ color: "#888" }}>przy wp&#322;acie {formatNumber(wplata)} z&#322;</span>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </Link>
-              ))}
+            <ListingCards items={listingsArr} wplata={wplata} />
+          )}
+          {noResults && otherListings.length > 0 && (
+            <div className="mt-12">
+              <h2 className="text-xl sm:text-2xl font-bold mb-5" style={{ color: "#1B2A4A" }}>
+                Zobacz inne dostępne oferty
+              </h2>
+              <ListingCards items={otherListings} wplata={wplata} />
             </div>
           )}
           {!noResults && <ZamowienieBand />}
@@ -420,6 +396,69 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
 
       <SiteFooter />
     </main>
+  )
+}
+
+function ListingCards({ items, wplata }: { items: ListingCard[]; wplata: number | null }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {items.map((auto) => (
+        <Link
+          key={auto.id}
+          href={"/ogloszenia/" + auto.slug}
+          className="group rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col"
+          style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}
+        >
+          <div className="relative h-44 sm:h-48 flex items-center justify-center overflow-hidden" style={{ backgroundColor: "#e8eaed" }}>
+            {auto.cover_url ? (
+              <Image src={auto.cover_url} alt={auto.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+            ) : (
+              <span className="text-sm" style={{ color: "#aaa" }}>{"Brak zdj\u0119cia"}</span>
+            )}
+          </div>
+          <div className="p-4 flex flex-col flex-1">
+            {auto.badge && (
+              <div className="text-[10px] py-0.5 px-2 rounded-[3px] inline-block self-start mb-2"
+                style={{
+                  backgroundColor: auto.badge === "Promocja" ? "#fff3e0" : "#e8f4e8",
+                  color: auto.badge === "Promocja" ? "#e65100" : "#2a7a2a"
+                }}>
+                {auto.badge}
+              </div>
+            )}
+            <div className="text-base font-bold mb-1" style={{ color: "#1B2A4A" }}>{auto.title}</div>
+            <div className="flex items-center gap-3 text-[13px] mb-3" style={{ color: "#888" }}>
+              {auto.year && (
+                <span className="flex items-center gap-1">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <path d="M16 2v4M8 2v4M3 10h18"></path>
+                  </svg>
+                  {auto.year}
+                </span>
+              )}
+              {auto.mileage_km ? (
+                <span className="flex items-center gap-1">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 12l4-4"></path>
+                  </svg>
+                  {formatNumber(auto.mileage_km)} km
+                </span>
+              ) : null}
+            </div>
+            {auto.rate && (
+              <div className="text-[22px] font-bold mt-auto" style={{ color: "#1B2A4A" }}>
+                od {formatNumber(Math.round(auto.rate))} {"z\u0142"} <span className="text-[13px] font-normal" style={{ color: "#888" }}>/msc{!auto.is_marza && " netto"}</span>
+                {wplata && (
+                  <span className="block text-[12px] font-normal" style={{ color: "#888" }}>przy wp&#322;acie {formatNumber(wplata)} z&#322;</span>
+                )}
+              </div>
+            )}
+          </div>
+        </Link>
+      ))}
+    </div>
   )
 }
 
@@ -677,8 +716,8 @@ function BrakOfert({
   kategoria?: CategoryInfo
 }) {
   const kontaktParams = new URLSearchParams()
-  if (marka) kontaktParams.set("marka", marka)
-  if (model) kontaktParams.set("model", model)
+  if (marka) kontaktParams.set("marka", formatBrand(marka))
+  if (model) kontaktParams.set("model", modelGroup(marka, model))
   const kontaktUrl = "/kontakt" + (kontaktParams.toString() ? "?" + kontaktParams.toString() : "")
 
   const isMachine = Boolean(kategoria?.isMachine)

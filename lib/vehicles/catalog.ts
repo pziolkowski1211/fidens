@@ -28,8 +28,8 @@ function s(brand: string, models: string[], category: VehicleCategory): VehicleS
 
 const LEKKIE: VehicleSuggestion[] = [
   ...s('Audi',       ['A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'Q3', 'Q5', 'Q7', 'Q8', 'e-tron'], 'osobowe_dostawcze'),
-  ...s('BMW',        ['1 Series', '2 Series', '3 Series', '4 Series', '5 Series', '7 Series', 'X1', 'X3', 'X5', 'X6', 'X7', 'iX'], 'osobowe_dostawcze'),
-  ...s('Mercedes',   ['A-Class', 'C-Class', 'E-Class', 'S-Class', 'CLA', 'CLS', 'GLA', 'GLC', 'GLE', 'GLS', 'EQC', 'EQE', 'EQS'], 'osobowe_dostawcze'),
+  ...s('BMW',        ['Seria 1', 'Seria 2', 'Seria 3', 'Seria 4', 'Seria 5', 'Seria 7', 'X1', 'X3', 'X5', 'X6', 'X7', 'iX'], 'osobowe_dostawcze'),
+  ...s('Mercedes-Benz', ['Klasa A', 'Klasa C', 'Klasa E', 'Klasa S', 'CLA', 'CLS', 'GLA', 'GLC', 'GLE', 'GLS', 'EQC', 'EQE', 'EQS'], 'osobowe_dostawcze'),
   ...s('Volkswagen', ['Golf', 'Passat', 'Arteon', 'Tiguan', 'Touareg', 'T-Roc', 'ID.3', 'ID.4', 'ID.5'], 'osobowe_dostawcze'),
   ...s('Skoda',      ['Octavia', 'Superb', 'Kodiaq', 'Karoq', 'Kamiq', 'Enyaq'], 'osobowe_dostawcze'),
   ...s('Toyota',     ['Corolla', 'Camry', 'RAV4', 'C-HR', 'Highlander', 'Land Cruiser', 'Yaris'], 'osobowe_dostawcze'),

@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react"
 export interface HeroSelectOption {
   value: string
   label: string
+  muted?: boolean // pozycja "na zamowienie" (brak w ofercie)
 }
 
 interface HeroSelectProps {
@@ -150,7 +151,10 @@ export default function HeroSelect({ id, value, onChange, options, placeholder, 
                   backgroundColor: i === active ? "rgba(240,165,0,0.14)" : "transparent",
                 }}
               >
-                <span className="truncate">{o.label}</span>
+                <span className="truncate" style={{ opacity: o.muted ? 0.6 : 1 }}>{o.label}</span>
+                {o.muted && (
+                  <span className="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-500">na zamówienie</span>
+                )}
                 {selected && (
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12l5 5L20 7" />

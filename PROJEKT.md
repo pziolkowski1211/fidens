@@ -738,6 +738,26 @@ scraper.ts: any) - do osobnego sprzatania; build ich nie sprawdza.
 - Navbar: zloty przycisk "Wszystkie ogloszenia".
 - Testy: tests/homepage.spec.ts (nowy), tests/navbar.spec.ts (zaktualizowany).
 - DO ZROBIENIA: wygenerowac 4 zdjecia hero, uzupelnic warunki promocji w slajdzie 1 (albo enabled:false), slajd z opiniami (po zalozeniu wizytowki Google), telefon w lib/config/contact.ts.
+## Sesja 28-29.11 - FAQ, banery kategorii, nawigacja, wyszukiwarka, mail z cena
+
+Zrobione: /pomoc + FAQ na stronie glownej (lib/content/faq.ts), banery kategorii na /ogloszenia, przelacznik kategorii na /pawilony, nowy pasek nawigacji (bialy przycisk "Wszystkie ogloszenia" + zloty CTA), wlasna lista rozwijana marki/modelu w hero (HeroSelect.tsx), ladne nazwy marek/modeli (lib/vehicles/format.ts: formatBrand, formatModel, baseModel), mail z zapytaniem zawiera tytul, link i cene brutto/netto (takze dla pawilonow: lib/pawilony/catalog.ts jest jednym zrodlem cen pawilonow). Marka/model w adminie zapisuja sie juz w ladnej formie.
+
+### Zrobione dodatkowo (29.11 wieczor) - do sprawdzenia w przegladarce / po buildzie
+- Nazwy modeli jak na Otomoto: lib/vehicles/format.ts -> modelGroup (BMW Seria 3/5, Mercedes Klasa A/C, CLA/GLC..., A6 zamiast A6 Allroad); grupowanie w hero i filtr listy ogloszen po grupie (filtr w JS po pobraniu, bo grupa != surowa nazwa w bazie). Katalog (lib/vehicles/catalog.ts) ma teraz nazwy "Seria 3"/"Klasa C" i marke "Mercedes-Benz".
+- Hero: lista marki/modelu zna nazwy ze slownika (osobowe_dostawcze); pozycje bez ofert sa szare z dopiskiem "na zamowienie".
+- /ogloszenia bez wynikow: komunikat "mozemy sprowadzic" + sekcja "Zobacz inne dostepne oferty" (ta sama marka -> ta sama kategoria -> reszta, max 6). Zapytanie niesie nazwe szukanego pojazdu; mail ma linie "Szukany pojazd (brak w ofercie): ...".
+- Admin: marka/model zapisuja sie w ladnej formie (formatBrand/formatModel); ImageUploader: zaznaczanie zdjec (klik, Shift+klik = zakres), "Usun zaznaczone" bez dodatkowego pytania, po usunieciu okladki pierwsze pozostale zdjecie staje sie okladka.
+- Zdjecia dodawane recznie: uploader sam zmniejsza do 1600 px / ok. 0,4 MB; format JPG najlepszy; HEIC z iPhone'a moze nie przejsc (zmienic na JPG).
+
+### Do zrobienia (nastepne kroki)
+1. Przetestowac: hero (marka/model spoza oferty -> "Pokaz oferty"), blok braku wynikow + mail "Szukany pojazd", zaznaczanie zdjec w adminie; potem npm run build, npx playwright test (testy hero/ogloszenia moga wymagac aktualizacji po zmianie listy rozwijanej na wlasny komponent).
+2. Admin: wybor marki i modelu ze slownika (lista) + "wersja" w osobnym polu; jednorazowa poprawa starych ogloszen.
+3. Odswiezenie wygladu strony wynikow /ogloszenia i /pawilony (mniej "surowy" wyglad).
+4. Zapis na powiadomienia o ofertach (nazwa i dopisek "bez spamu, tylko ..." do ustalenia): osobny, niezaznaczony checkbox z uczciwa trescia zgody, zapis daty/tresci/IP, link do wypisu, rozwazyc potwierdzenie mailem; zapytanie != zgoda.
+5. Panel "Kontakty" w adminie (filtr "ze zgoda marketingowa", eksport CSV); docelowo zewnetrzny CRM (np. HubSpot) - nie budowac wlasnego.
+6. Dla prawnika dopisac: zgody marketingowe, nazwa i tresc zapisu na powiadomienia, przechowywanie zgod.
+7. Dalej z ogolnej listy: baner /pawilony, grafika hero "zakres", pakiet dla prawnika, social media, Google Business Profile.
+
 ## Lista kontrolna PRZED STARTEM PRODUKCYJNYM
 
 - lib/config/site.ts: ALLOW_INDEXING = true (teraz false, strona jest zablokowana przed Google).

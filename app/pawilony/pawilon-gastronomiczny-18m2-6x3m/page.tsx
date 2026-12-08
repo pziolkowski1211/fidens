@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PAWILONY } from "@/lib/pawilony/catalog";
 import Navbar from "../../components/Navbar";
 import Carousel from "../../components/Carousel";
 import PawilonCalculator from "../../components/PawilonCalculator";
@@ -11,7 +12,7 @@ export const metadata = {
 
 const SLUG = "pawilon-gastronomiczny-18m2-6x3m";
 const NAZWA = "Pawilon gastronomiczny 18m²";
-const CENA = 42000;
+const CENA = PAWILONY[SLUG].cena;
 
 const zdjecia = [
   { url: `/pawilony/${SLUG}/1.jpg`, position: 0 },

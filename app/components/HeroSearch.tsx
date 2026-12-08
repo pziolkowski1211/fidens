@@ -5,7 +5,8 @@ import Link from "next/link"
 import Image from "next/image"
 import { HERO_INTERVAL_MS, type HeroSlide } from "@/lib/config/hero-slides"
 import HeroSelect from "./HeroSelect"
-import { formatBrand, formatModel } from "@/lib/vehicles/format"
+import { formatBrand, modelGroup } from "@/lib/vehicles/format"
+import { VEHICLE_CATALOG } from "@/lib/vehicles/catalog"
 import { calculateRateWithDownPayment, calculateShowcaseRate } from "@/lib/leasing/calculator"
 
 // Jedna oferta osobowa/dostawcza: marka, model, cena brutto, czy VAT-marza
@@ -56,28 +57,36 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
     return () => clearInterval(timer)
   }, [paused, dragging, count, index])
 
-  const brands = useMemo(
-    () => {
-      const byKey = new Map<string, string>()
-      for (const l of listings) if (!byKey.has(l.b.toLowerCase())) byKey.set(l.b.toLowerCase(), l.b)
-      return Array.from(byKey.values()).sort((a, b) => formatBrand(a).localeCompare(formatBrand(b), "pl"))
-    },
-    [listings]
-  )
+  // Marki: najpierw te z ofert, uzupelnione nazwami ze slownika (te sa oznaczone jako "na zamowienie")
+  const brands = useMemo(() => {
+    const byKey = new Map<string, { value: string; available: boolean }>()
+    for (const l of listings) {
+      const k = l.b.toLowerCase()
+      if (!byKey.has(k)) byKey.set(k, { value: l.b, available: true })
+    }
+    for (const s of VEHICLE_CATALOG) {
+      if (s.category !== "osobowe_dostawcze" || s.model) continue
+      const k = s.brand.toLowerCase()
+      if (!byKey.has(k)) byKey.set(k, { value: s.brand, available: false })
+    }
+    return Array.from(byKey.values()).sort((a, b) => formatBrand(a.value).localeCompare(formatBrand(b.value), "pl"))
+  }, [listings])
 
-  const models = useMemo(
-    () =>
-      brand
-        ? (() => {
-            const byKey = new Map<string, string>()
-            for (const l of listings) {
-              if (l.b.toLowerCase() === brand.toLowerCase() && !byKey.has(l.m.toLowerCase())) byKey.set(l.m.toLowerCase(), l.m)
-            }
-            return Array.from(byKey.values()).sort((a, b) => formatModel(a).localeCompare(formatModel(b), "pl"))
-          })()
-        : [],
-    [listings, brand]
-  )
+  const models = useMemo(() => {
+    if (!brand) return []
+    const byKey = new Map<string, { value: string; available: boolean }>()
+    for (const l of listings) {
+      if (l.b.toLowerCase() !== brand.toLowerCase()) continue
+      const g = modelGroup(l.b, l.m)
+      if (g && !byKey.has(g.toLowerCase())) byKey.set(g.toLowerCase(), { value: g, available: true })
+    }
+    for (const s of VEHICLE_CATALOG) {
+      if (s.category !== "osobowe_dostawcze" || !s.model || s.brand.toLowerCase() !== brand.toLowerCase()) continue
+      const g = modelGroup(s.brand, s.model)
+      if (g && !byKey.has(g.toLowerCase())) byKey.set(g.toLowerCase(), { value: g, available: false })
+    }
+    return Array.from(byKey.values()).sort((a, b) => a.value.localeCompare(b.value, "pl", { numeric: true }))
+  }, [listings, brand])
 
   // Raty wszystkich ofert przy aktualnie wybranej wplacie wlasnej
   const rates = useMemo(
@@ -325,8 +334,8 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
                 value={brand}
                 onChange={changeBrand}
                 disabled={brands.length === 0}
-                placeholder={brands.length === 0 ? "Brak ofert w tej kategorii" : "Wszystkie marki"}
-                options={brands.map((x) => ({ value: x, label: formatBrand(x) }))}
+                placeholder="Wszystkie marki"
+                options={brands.map((x) => ({ value: x.value, label: formatBrand(x.value), muted: !x.available }))}
               />
             </div>
           </div>
@@ -342,7 +351,7 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
                 onChange={setModel}
                 disabled={!brand}
                 placeholder={brand ? "Wszystkie modele" : "Najpierw wybierz markę"}
-                options={models.map((x) => ({ value: x, label: formatModel(x) }))}
+                options={models.map((x) => ({ value: x.value, label: x.value, muted: !x.available }))}
               />
             </div>
           </div>

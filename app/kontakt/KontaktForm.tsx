@@ -113,9 +113,9 @@ export default function KontaktForm() {
             Wypełnij poniższy formularz, a nasz doradca skontaktuje się z Tobą tak szybko, jak to możliwe.
           </p>
 
-          {marka && model && (
+          {(marka || model) && (
             <div className="rounded-lg px-4 py-3 mb-6 text-sm" style={{ backgroundColor: "#f8f9fb", border: "1px solid #e8eaed", color: "#1B2A4A" }}>
-              Zapytanie o: <strong>{marka} {model}</strong>
+              Zapytanie o: <strong>{[marka, model].filter(Boolean).join(" ")}</strong>
               {typ && <> ({typ})</>}
               {rata && <> &middot; rata od {rata} zł/msc</>}
             </div>
@@ -127,6 +127,9 @@ export default function KontaktForm() {
               <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
             </div>
             <input type="hidden" name="slug" value={slug} />
+            <input type="hidden" name="search" value={slug ? "" : [marka, model].filter(Boolean).join(" ")} />
+            <input type="hidden" name="typ" value={typ || ""} />
+            <input type="hidden" name="rata" value={rata || ""} />
             <input type="hidden" name="wstepna" value={wstepna} />
             <input type="hidden" name="msc" value={msc} />
             <input type="hidden" name="wykup" value={wykup} />

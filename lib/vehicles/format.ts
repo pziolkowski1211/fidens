@@ -93,3 +93,61 @@ export function formatModel(raw: string | null | undefined): string {
   }
   return out.join("")
 }
+
+// Slowa dopiski (nadwozie, naped, skrzynia, silnik), ktore nie sa czescia nazwy modelu
+const MODEL_NOISE = new Set([
+  "allroad", "avant", "kombi", "combi", "sedan", "limousine", "sportback", "touring", "variant", "estate",
+  "cabrio", "cabriolet", "coupe", "hatchback", "liftback", "quattro", "xdrive", "sdrive", "4matic", "4motion",
+  "dsg", "s-tronic", "tiptronic", "automat", "tdi", "tsi", "tfsi", "cdi", "crdi", "hdi", "bluehdi", "mhev", "phev",
+  "hybrid", "awd", "4x4",
+])
+
+// Nazwa bazowa modelu do grupowania w wyszukiwarce: "A6 Allroad", "a6-allroad" i "A6 Avant 3.0 TDI quattro" -> "A6"
+export function baseModel(raw: string | null | undefined): string {
+  const formatted = formatModel(raw)
+  if (!formatted) return ""
+  const tokens = formatted.split(/\s+/).filter((t, i) => {
+    const l = t.toLowerCase()
+    if (i > 0 && /^\d{2,3}[a-z]{1,3}$/.test(l)) return false // kod silnika, np. 220d, 40tdi
+    if (MODEL_NOISE.has(l)) return false
+    if (/^\d\.\d$/.test(l)) return false // pojemnosc silnika, np. 2.0
+    if (/^[xs]drive\d*[a-z]?$/.test(l)) return false // xDrive30d, sDrive20i
+    if (/^\d{2,3}(kw|km|ps|hp)$/.test(l)) return false
+    return true
+  })
+  // koncowe 2-4 cyfrowe numery to zwykle wersja/silnik (np. "Sprinter 519", "Q5 40"), a nie nazwa modelu
+  while (tokens.length > 1 && /^\d{2,4}$/.test(tokens[tokens.length - 1])) tokens.pop()
+  return tokens.length ? tokens.join(" ") : formatted
+}
+
+// Grupa modelu jak na Otomoto: "320d" -> "Seria 3", "C 220 d" -> "Klasa C", "A6 Avant" -> "A6".
+// Uzywana do grupowania w wyszukiwarce i do filtrowania listy ogloszen.
+export function modelGroup(brand: string | null | undefined, raw: string | null | undefined): string {
+  const base = baseModel(raw)
+  if (!base) return ""
+  const b = (brand ?? "").toLowerCase()
+  // Do rozpoznawania serii/klas liczy sie caly zapis ("C 220 d", "530i"), tylko bez dopisek typu xDrive/4Matic
+  const compact = formatModel(raw)
+    .split(/\s+/)
+    .filter((t) => !MODEL_NOISE.has(t.toLowerCase()) && !/^[xs]drive\d*[a-z]?$/i.test(t))
+    .join("")
+    .toLowerCase()
+    .replace(/-+/g, "")
+
+  if (b === "bmw") {
+    let m = compact.match(/^(?:seria|series|serie)([1-8])$/) || compact.match(/^([1-8])(?:seria|series|serie)$/)
+    if (!m) m = compact.match(/^m?([1-8])\d{2}[a-z]{0,4}$/) // 320d, 530i, M340i, 118d
+    if (m) return "Seria " + m[1]
+  }
+
+  if (b.startsWith("mercedes")) {
+    let m = compact.match(/^(?:klasa|class)([abcesvgx])$/) || compact.match(/^([abcesvgx])(?:klasa|class)$/)
+    if (!m) m = compact.match(/^([abcesgvx])\d{2,3}[a-z]{0,4}$/) // A180, C220d, E300, S500
+    if (m) return "Klasa " + m[1].toUpperCase()
+    if (compact.startsWith("amggt")) return "AMG GT"
+    const suv = compact.match(/^(cla|cls|gla|glb|glc|gle|gls|glk|slk|slc|sl|ml|eqa|eqb|eqc|eqe|eqs|eqv)/)
+    if (suv) return suv[1].toUpperCase()
+  }
+
+  return base
+}

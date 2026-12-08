@@ -32,6 +32,9 @@ export default function ImageUploader({
   const [dragOver, setDragOver] = useState(false);
   const [importingPhotos, setImportingPhotos] = useState(false);
   const [importPhotosMessage, setImportPhotosMessage] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [lastClicked, setLastClicked] = useState<number | null>(null);
+  const [bulkDeleting, setBulkDeleting] = useState(false);
 
   const loadImages = useCallback(async () => {
     const supabase = createClient();
@@ -43,6 +46,8 @@ export default function ImageUploader({
 
     if (!error && data) {
       setImages(data);
+      // zaznaczenie zostaje tylko dla zdjec, ktore nadal istnieja
+      setSelected((prev) => new Set(Array.from(prev).filter((id) => data.some((d) => d.id === id))));
     }
     setLoading(false);
   }, [listingId]);
@@ -160,6 +165,60 @@ export default function ImageUploader({
     loadImages();
   }
 
+  // Klik = zaznacz/odznacz zdjecie; Shift + klik = zaznacz caly zakres od ostatnio klikanego
+  function toggleSelect(index: number, shift: boolean) {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (shift && lastClicked !== null) {
+        const from = Math.min(lastClicked, index);
+        const to = Math.max(lastClicked, index);
+        const add = !prev.has(images[index].id);
+        for (let i = from; i <= to; i++) {
+          if (add) next.add(images[i].id);
+          else next.delete(images[i].id);
+        }
+      } else if (next.has(images[index].id)) {
+        next.delete(images[index].id);
+      } else {
+        next.add(images[index].id);
+      }
+      return next;
+    });
+    setLastClicked(index);
+  }
+
+  async function handleBulkDelete() {
+    const toDelete = images.filter((i) => selected.has(i.id));
+    if (toDelete.length === 0) return;
+    setBulkDeleting(true);
+    setError(null);
+    const supabase = createClient();
+
+    const { error: dbError } = await supabase
+      .from("listing_images")
+      .delete()
+      .in("id", toDelete.map((i) => i.id));
+
+    if (dbError) {
+      setError("Nie udało się usunąć zdjęć: " + dbError.message);
+      setBulkDeleting(false);
+      return;
+    }
+
+    await supabase.storage.from("listing-images").remove(toDelete.map((i) => i.storage_path));
+
+    // jesli usunieto okladke, pierwsze pozostale zdjecie zostaje nowa okladka
+    const remaining = images.filter((i) => !selected.has(i.id));
+    if (remaining.length > 0 && !remaining.some((i) => i.is_cover)) {
+      await supabase.from("listing_images").update({ is_cover: true }).eq("id", remaining[0].id);
+    }
+
+    setSelected(new Set());
+    setLastClicked(null);
+    setBulkDeleting(false);
+    loadImages();
+  }
+
   async function handleMove(index: number, direction: -1 | 1) {
     const targetIndex = index + direction;
     if (targetIndex < 0 || targetIndex >= images.length) return;
@@ -246,13 +305,50 @@ export default function ImageUploader({
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       {images.length > 0 && (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm">
+          <span className="text-gray-600">
+            {selected.size > 0 ? `Zaznaczono: ${selected.size}` : "Kliknij zdjęcie, aby je zaznaczyć. Shift + klik zaznacza cały zakres."}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setSelected(selected.size === images.length ? new Set() : new Set(images.map((i) => i.id)));
+            }}
+            className="font-medium cursor-pointer hover:underline"
+            style={{ color: "#1B2A4A" }}
+          >
+            {selected.size === images.length ? "Odznacz wszystkie" : "Zaznacz wszystkie"}
+          </button>
+          {selected.size > 0 && (
+            <button
+              type="button"
+              onClick={handleBulkDelete}
+              disabled={bulkDeleting}
+              className="ml-auto rounded-md bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+            >
+              {bulkDeleting ? "Usuwanie..." : `Usuń zaznaczone (${selected.size})`}
+            </button>
+          )}
+        </div>
+      )}
+
+      {images.length > 0 && (
+        <div className="grid grid-cols-2 gap-4 select-none sm:grid-cols-3 md:grid-cols-4">
           {images.map((image, index) => (
             <div
               key={image.id}
-              className="overflow-hidden rounded-lg border border-gray-200 bg-white"
+              className={
+                "overflow-hidden rounded-lg border bg-white " +
+                (selected.has(image.id) ? "border-[#F0A500] ring-2 ring-[#F0A500]" : "border-gray-200")
+              }
             >
-              <div className="relative aspect-square bg-gray-100">
+              <div
+                className="relative aspect-square cursor-pointer bg-gray-100"
+                onMouseDown={(e) => {
+                  if (e.shiftKey) e.preventDefault(); // bez podswietlania tekstu przy Shift + klik
+                }}
+                onClick={(e) => toggleSelect(index, e.shiftKey)}
+              >
                 <Image
                   src={image.url}
                   alt=""
@@ -260,6 +356,18 @@ export default function ImageUploader({
                   sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
                   className="object-cover"
                 />
+                <span
+                  className={
+                    "absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-md border-2 " +
+                    (selected.has(image.id) ? "border-[#F0A500] bg-[#F0A500] text-white" : "border-white bg-black/30 text-transparent")
+                  }
+                  aria-hidden="true"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12l5 5L20 7" />
+                  </svg>
+                </span>
+                {selected.has(image.id) && <div className="absolute inset-0 bg-[#F0A500]/15" />}
                 {image.is_cover && (
                   <span
                     className="absolute left-1 top-1 rounded px-2 py-0.5 text-xs font-medium text-white"

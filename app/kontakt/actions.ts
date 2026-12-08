@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server"
 import { Resend } from "resend"
 import { validateContactForm } from "@/lib/kontakt/validate"
 import { getNettoPrice } from "@/lib/leasing/calculator"
+import { PAWILONY } from "@/lib/pawilony/catalog"
 import { headers } from "next/headers"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
@@ -35,6 +36,9 @@ export async function submitContactForm(formData: FormData) {
   const wstepna = formData.get("wstepna") as string
   const msc = formData.get("msc") as string
   const wykup = formData.get("wykup") as string
+  const search = ((formData.get("search") as string) || "").trim().slice(0, 120)
+  const typ = formData.get("typ") as string
+  const rata = formData.get("rata") as string
   const marketingConsent = formData.get("marketingConsent") === "on"
 
   const nipRequired = Boolean(slug)
@@ -117,8 +121,19 @@ export async function submitContactForm(formData: FormData) {
     }
   }
   const formatPln = (n: number) => Math.round(n).toLocaleString("pl-PL").replace(/[\u00a0\u202f]/g, " ") + " zl"
-  let listingInfo = "Ogloszenie: brak (zapytanie ogolne)"
-  if (slug) {
+  let listingInfo = search ? `Szukany pojazd (brak w ofercie): ${search}` : "Ogloszenie: brak (zapytanie ogolne)"
+  const pawilon = slug ? PAWILONY[slug] : undefined
+  if (pawilon) {
+    const lines = [
+      `Produkt: ${pawilon.nazwa} (pawilon / dom modulowy)`,
+      `Link: https://fidens.pl/pawilony/${slug}`,
+      `Cena brutto: ${formatPln(pawilon.cena)} (faktura VAT 23%)`,
+      `Cena netto: ${formatPln(getNettoPrice(pawilon.cena))}`,
+    ]
+    if (typ) lines.push(`Forma finansowania wybrana w kalkulatorze: ${typ}`)
+    if (rata) lines.push(`Rata orientacyjna z kalkulatora: ${rata} zl/msc`)
+    listingInfo = lines.join("\n")
+  } else if (slug) {
     const isMarza = listingVat === "marza"
     const priceLines: string[] = []
     if (listingPrice) {

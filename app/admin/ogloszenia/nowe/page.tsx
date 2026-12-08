@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { formatBrand, formatModel } from "@/lib/vehicles/format";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { importOtomotoListing } from "../otomoto-actions";
@@ -152,8 +153,8 @@ export default function NoweOgloszeniePage() {
         slug,
         vehicle_type: vehicleType as "osobowe_dostawcze" | "ciezki_transport" | "maszyna" | "maszyna_przemyslowa",
         status: status as "active" | "inactive" | "sold",
-        brand,
-        model,
+        brand: formatBrand(brand.trim()),
+        model: formatModel(model.trim()),
         variant: variant || null,
         year: Number(year),
         mileage_km: !isIndustrial && mileageKm ? Number(mileageKm) : null,
