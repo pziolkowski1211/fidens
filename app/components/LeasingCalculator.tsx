@@ -56,7 +56,7 @@ export default function LeasingCalculator({ price, isMarza, slug, brand, model, 
 
   return (
     <div>
-      <div className="text-xs uppercase tracking-wider font-semibold mb-2" style={{ color: "#888" }}>{label}</div>
+      <div className="text-xs uppercase tracking-wider font-semibold mb-2" style={{ color: "#5f6b7a" }}>{label}</div>
 
       {!isMarza && (
         <div className="flex gap-2 mb-4">
@@ -87,8 +87,8 @@ export default function LeasingCalculator({ price, isMarza, slug, brand, model, 
         </div>
       )}
 
-      <div className="text-xs mb-1" style={{ color: "#888" }}>{ratalabel}</div>
-      <div className="font-bold leading-none mb-1" style={{ color: "#1B2A4A", fontSize: "44px" }}>{formatNumber(rata)} zł<span className="text-base font-normal ml-1" style={{ color: "#888" }}>/msc</span>{hasWykup && (<span className="text-base font-normal ml-1" style={{ color: "#888" }}>netto</span>)}</div>
+      <div className="text-xs mb-1" style={{ color: "#5f6b7a" }}>{ratalabel}</div>
+      <div className="font-bold leading-none mb-1" style={{ color: "#1B2A4A", fontSize: "44px" }}>{formatNumber(rata)} zł<span className="text-base font-normal ml-1" style={{ color: "#5f6b7a" }}>/msc</span>{hasWykup && (<span className="text-base font-normal ml-1" style={{ color: "#5f6b7a" }}>netto</span>)}</div>
       {hasWykup && (
         <div className="text-xs mb-1" style={{ color: "#6b7686" }}>Rata brutto: {formatNumber(rataBrutto)} zł/msc</div>
       )}
@@ -101,16 +101,16 @@ export default function LeasingCalculator({ price, isMarza, slug, brand, model, 
       </div>
       <div style={{ borderTop: "0.5px solid #e8eaed", paddingTop: "16px" }}>
         <div className="mb-4">
-          <div className="flex justify-between items-baseline mb-2"><label className="text-sm font-semibold" style={{ color: "#1B2A4A" }}>Wpłata wstępna</label><div className="text-sm font-bold" style={{ color: "#1B2A4A" }}>{wplataProc}% <span className="font-normal" style={{ color: "#888" }}>({formatNumber(wplataKwota)} zł brutto)</span></div></div>
-          <input type="range" aria-label="Wpłata wstępna" min={0} max={45} step={1} value={wplataProc} onChange={(e) => setWplataProc(Number(e.target.value))} className="w-full" style={{accentColor: "#F0A500" }} />
+          <div className="flex justify-between items-baseline mb-2"><label className="text-sm font-semibold" style={{ color: "#1B2A4A" }}>Wpłata wstępna</label><div className="text-sm font-bold" style={{ color: "#1B2A4A" }}>{wplataProc}% <span className="font-normal" style={{ color: "#5f6b7a" }}>({formatNumber(wplataKwota)} zł brutto)</span></div></div>
+          <input type="range" aria-label="Wpłata wstępna" min={0} max={45} step={1} value={wplataProc} onChange={(e) => setWplataProc(Number(e.target.value))} className="w-full h-6" style={{accentColor: "#F0A500" }} />
           <div className="flex justify-between text-xs mt-0.5" style={{ color: "#6b7686" }}><span>0%</span><span>45%</span></div>
         </div>
         <div className="mb-4">
-          <div className="flex justify-between items-baseline mb-2"><label className="text-sm font-semibold" style={{ color: "#1B2A4A" }}>Okres</label><div className="text-sm font-bold" style={{ color: "#1B2A4A" }}>{okresMsc} <span className="font-normal" style={{ color: "#888" }}>miesięcy</span></div></div>
-          <input type="range" aria-label="Okres leasingu w miesiącach" min={24} max={72} step={12} value={okresMsc} onChange={(e) => setOkresMsc(Number(e.target.value))} className="w-full" style={{ accentColor: "#F0A500" }} />
+          <div className="flex justify-between items-baseline mb-2"><label className="text-sm font-semibold" style={{ color: "#1B2A4A" }}>Okres</label><div className="text-sm font-bold" style={{ color: "#1B2A4A" }}>{okresMsc} <span className="font-normal" style={{ color: "#5f6b7a" }}>miesięcy</span></div></div>
+          <input type="range" aria-label="Okres leasingu w miesiącach" min={24} max={72} step={12} value={okresMsc} onChange={(e) => setOkresMsc(Number(e.target.value))} className="w-full h-6" style={{ accentColor: "#F0A500" }} />
           <div className="flex justify-between text-xs mt-0.5" style={{ color: "#6b7686" }}><span>24</span><span>36</span><span>48</span><span>60</span><span>72</span></div>
         </div>
-        {hasWykup ? (<div className="mb-5"><div className="flex justify-between items-baseline mb-2"><label className="text-sm font-semibold" style={{ color: "#1B2A4A" }}>Wykup</label><div className="text-sm font-bold" style={{ color: "#1B2A4A" }}>{wykupProc}% <span className="font-normal" style={{ color: "#888" }}>({formatNumber(wykupKwota)} zł brutto)</span></div></div><input type="range" aria-label="Wykup" min={wykupLimits.min} max={wykupLimits.max} step={1} value={wykupProc} onChange={(e) => setWykupProc(Number(e.target.value))} className="w-full" style={{ accentColor: "#F0A500" }} /><div className="flex justify-between text-xs mt-0.5" style={{ color: "#6b7686" }}><span>{wykupLimits.min}%</span><span>{wykupLimits.max}%</span></div></div>) : null}
+        {hasWykup ? (<div className="mb-5"><div className="flex justify-between items-baseline mb-2"><label className="text-sm font-semibold" style={{ color: "#1B2A4A" }}>Wykup</label><div className="text-sm font-bold" style={{ color: "#1B2A4A" }}>{wykupProc}% <span className="font-normal" style={{ color: "#5f6b7a" }}>({formatNumber(wykupKwota)} zł brutto)</span></div></div><input type="range" aria-label="Wykup" min={wykupLimits.min} max={wykupLimits.max} step={1} value={wykupProc} onChange={(e) => setWykupProc(Number(e.target.value))} className="w-full h-6" style={{ accentColor: "#F0A500" }} /><div className="flex justify-between text-xs mt-0.5" style={{ color: "#6b7686" }}><span>{wykupLimits.min}%</span><span>{wykupLimits.max}%</span></div></div>) : null}
       </div>
       <a href={kontaktUrl} className="block text-center w-full font-bold rounded-lg py-3.5 px-6 text-sm no-underline hover:opacity-90 transition-opacity" style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}>{ctaLabel}</a>
       <p className="text-xs leading-relaxed mt-3" style={{ color: "#6b7686" }}>Kalkulacja orientacyjna. Ostateczna rata zależy od oferty banku.</p>
