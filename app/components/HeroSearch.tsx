@@ -119,12 +119,12 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
 
   const searchHref = (() => {
     const p = new URLSearchParams()
-    p.set("kategoria", "osobowe_dostawcze")
     if (brand) p.set("marka", brand)
     if (model) p.set("model", model)
     if (limit !== null) p.set("rata_max", String(limit))
     if (down > 0) p.set("wplata", String(down))
-    return "/ogloszenia?" + p.toString()
+    const qs = p.toString()
+    return "/ogloszenia/osobowe-i-dostawcze" + (qs ? "?" + qs : "")
   })()
 
   // Przeciaganie tla i tekstu (mysz i palec) - pas slajdow jedzie za kursorem

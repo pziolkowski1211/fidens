@@ -54,7 +54,7 @@ export default function SiteFooter() {
           style={{ borderTop: "1px solid rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.7)" }}
         >
           <span>
-            {"© 2026 " + (COMPANY.legalName || "Fidens") + ". Wszelkie prawa zastrzeżone."}
+            {COMPANY.legalName ? "© 2026 Fidens, marka " + COMPANY.legalName + ". Wszelkie prawa zastrzeżone." : "© 2026 Fidens. Wszelkie prawa zastrzeżone."}
           </span>
           {hasCompanyData() && legalParts.length > 0 && <span>{legalParts.join(" · ")}</span>}
         </div>

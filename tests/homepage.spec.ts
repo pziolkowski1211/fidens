@@ -7,7 +7,7 @@ test.describe("Strona glowna - hero", () => {
     await expect(page.getByLabel("Marka")).toBeVisible()
     await expect(page.getByRole("tablist")).toHaveCount(0)
     const search = page.getByRole("link", { name: /Poka. oferty/ })
-    await expect(search).toHaveAttribute("href", /kategoria=osobowe_dostawcze/)
+    await expect(search).toHaveAttribute("href", /\/ogloszenia\/osobowe-i-dostawcze/)
     await expect(page.getByRole("link", { name: /Ci.*wszystkie og.oszenia/ })).toHaveAttribute("href", "/ogloszenia")
   })
 
@@ -27,17 +27,17 @@ test.describe("Strona glowna - hero", () => {
   })
 
   test("lista ogloszen z limitem raty i wplata", async ({ page }) => {
-    await page.goto("/ogloszenia?kategoria=osobowe_dostawcze&rata_max=1")
+    await page.goto("/ogloszenia/osobowe-i-dostawcze?rata_max=1")
     await expect(page.getByText(/Maksymalna rata/)).toBeVisible()
     await expect(page.getByText(/Brak ofert/).first()).toBeVisible()
-    await page.goto("/ogloszenia?kategoria=osobowe_dostawcze&wplata=50000")
+    await page.goto("/ogloszenia/osobowe-i-dostawcze?wplata=50000")
     await expect(page.getByText(/Wp.ata w.asna/).first()).toBeVisible()
   })
 
   test("kafelki kategorii pod hero", async ({ page }) => {
     await page.goto("/")
     const strip = page.getByRole("region", { name: "Kategorie ofert" })
-    await expect(strip.getByRole("link", { name: /Transport ci/ })).toHaveAttribute("href", /ciezki_transport/)
+    await expect(strip.getByRole("link", { name: /Transport ci/ })).toHaveAttribute("href", "/ogloszenia/transport-ciezki")
     await expect(strip.getByRole("link", { name: /Domy i pawilony/ })).toHaveAttribute("href", "/pawilony")
     await expect(strip.getByRole("link").filter({ hasNotText: /Wszystkie/ })).toHaveCount(5)
   })

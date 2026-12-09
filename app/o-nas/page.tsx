@@ -48,10 +48,10 @@ const HIGHLIGHTS = [
 ]
 
 const WHAT = [
-  { name: "Osobowe i dostawcze", href: "/ogloszenia?kategoria=osobowe_dostawcze", image: "/kategorie/osobowe.jpg" },
-  { name: "Transport ciężki", href: "/ogloszenia?kategoria=ciezki_transport", image: "/kategorie/transport-ciezki.jpg" },
-  { name: "Maszyny budowlane", href: "/ogloszenia?kategoria=maszyna", image: "/kategorie/maszyny-budowlane.jpg" },
-  { name: "Maszyny przemysłowe", href: "/ogloszenia?kategoria=maszyna_przemyslowa", image: "/kategorie/maszyny-przemyslowe.jpg" },
+  { name: "Osobowe i dostawcze", href: "/ogloszenia/osobowe-i-dostawcze", image: "/kategorie/osobowe.jpg" },
+  { name: "Transport ciężki", href: "/ogloszenia/transport-ciezki", image: "/kategorie/transport-ciezki.jpg" },
+  { name: "Maszyny budowlane", href: "/ogloszenia/maszyny-budowlane", image: "/kategorie/maszyny-budowlane.jpg" },
+  { name: "Maszyny przemysłowe", href: "/ogloszenia/maszyny-przemyslowe", image: "/kategorie/maszyny-przemyslowe.jpg" },
   { name: "Domy i pawilony", href: "/pawilony", image: "/pawilony/pawilon-biurowy-24m2-8x3m/1.jpg" },
 ]
 
@@ -282,13 +282,10 @@ export default function ONasPage() {
                   <Icon d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" size={30} />
                 </div>
                 <div className="relative font-bold text-[15px] sm:text-lg leading-snug text-white">
-                  Nie ma Twojej kategorii?
+                  Inny sprzęt i wyposażenie
                 </div>
-                <p className="relative mt-1 text-[12px] sm:text-[13px] leading-snug" style={{ color: "rgba(255,255,255,0.8)" }}>
-                  Finansujemy też inny sprzęt i wyposażenie.
-                </p>
-                <div className="relative mt-1.5 text-[13px] font-semibold" style={{ color: GOLD }}>
-                  Zapytaj o finansowanie{" "}
+                <div className="relative mt-1 text-[13px] font-semibold" style={{ color: GOLD }}>
+                  Napisz, czego potrzebujesz{" "}
                   <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                 </div>
               </Link>

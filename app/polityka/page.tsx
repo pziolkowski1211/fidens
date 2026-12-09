@@ -27,8 +27,7 @@ export default function PolitykaPage() {
           <h2 className="text-xl font-bold mt-8 mb-3" style={{ color: "#1B2A4A" }}>§1 Administrator danych</h2>
           <p>
             Administratorem danych osobowych zbieranych za pośrednictwem Serwisu fidens.pl jest{" "}
-            <Placeholder>[NAZWA SPÓŁKI]</Placeholder> Sp. z o.o. z siedzibą w <Placeholder>[MIASTO]</Placeholder>, ul.{" "}
-            <Placeholder>[ADRES]</Placeholder>, NIP: <Placeholder>[NIP]</Placeholder>, KRS: <Placeholder>[KRS]</Placeholder>.
+            CAPITAL LEASE spółka z ograniczoną odpowiedzialnością z siedzibą w Warszawie, ul. Rumiankowa 11A/2, 05-077 Warszawa, NIP: 5252830790, KRS: 0000852868.
             Kontakt w sprawach danych osobowych: kontakt@fidens.pl.
           </p>
 

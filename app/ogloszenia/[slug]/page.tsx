@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { cache } from "react"
+import { categoryPath } from "@/lib/config/categories"
 import type { ReactNode } from "react"
 import type { Metadata } from "next"
 import Navbar from "../../components/Navbar"
@@ -223,7 +224,7 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
     maszyna_przemyslowa: "Maszyny przemys\u0142owe",
   }
   const backCategory = listing.vehicle_type ? BACK_CATEGORIES[listing.vehicle_type] : undefined
-  const backHref = backCategory ? "/ogloszenia?kategoria=" + listing.vehicle_type : "/ogloszenia"
+  const backHref = backCategory ? categoryPath(listing.vehicle_type) : "/ogloszenia"
 
   const isMachine = listing.vehicle_type === "maszyna" || listing.vehicle_type === "maszyna_przemyslowa"
 

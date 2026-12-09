@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { calculateShowcaseRate } from "@/lib/leasing/calculator";
 import { visibleBadge } from "@/lib/listings/badge";
 import HeroSearch, { type HeroListing } from "./components/HeroSearch";
+import { categoryPath } from "@/lib/config/categories";
 import CategoryStrip from "./components/CategoryStrip";
 import FaqSection from "./components/FaqSection";
 import Reveal from "./components/Reveal";
@@ -126,7 +127,7 @@ export default async function Home() {
   const { data: countData } = await supabase.from("listings").select("vehicle_type").eq("status", "active");
   const categoryCounts: Record<string, number> = { "/pawilony": Object.keys(PAWILONY).length };
   for (const row of (countData || []) as { vehicle_type: string }[]) {
-    const key = "/ogloszenia?kategoria=" + row.vehicle_type;
+    const key = categoryPath(row.vehicle_type);
     categoryCounts[key] = (categoryCounts[key] || 0) + 1;
   }
 

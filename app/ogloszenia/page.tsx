@@ -9,9 +9,10 @@ import type { FuelType, TransmissionType } from "@/lib/supabase/types"
 import { visibleBadge } from "@/lib/listings/badge"
 import ListingFilters, { type FilterOption } from "./ListingFilters"
 import { createClient } from "@/lib/supabase/server"
+import { permanentRedirect } from "next/navigation"
+import { categoryPath, CATEGORY_SEO_TITLES, type CategoryKey } from "@/lib/config/categories"
 import { calculateShowcaseRate, calculateRateWithDownPayment } from "@/lib/leasing/calculator"
 
-type CategoryKey = "osobowe_dostawcze" | "ciezki_transport" | "maszyna" | "maszyna_przemyslowa"
 type IconName = "car" | "truck" | "excavator" | "cog" | "building"
 
 interface PageProps {
@@ -20,6 +21,7 @@ interface PageProps {
     model?: string
     q?: string
     kategoria?: string
+    _fixed?: string
     rata_max?: string
     wplata?: string
     sort?: string
@@ -168,9 +170,9 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     description = `Wyniki wyszukiwania dla "${q}" w\u015br\u00f3d ofert leasingu i finansowania na Fidens.pl.`
     canonical = undefined
   } else if (kategoria) {
-    title = `${kategoria.name} \u2014 oferty leasingu \u2014 Fidens`
+    title = `${CATEGORY_SEO_TITLES[kategoria.key]} | Fidens`
     description = kategoria.metaDesc
-    url = `https://fidens.pl/ogloszenia?kategoria=${kategoria.key}`
+    url = `https://fidens.pl${categoryPath(kategoria.key)}`
     canonical = url
   }
 
@@ -205,6 +207,16 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
   const model = params.model
   const q = params.q
   const kategoria = findCategory(params.kategoria)
+
+  // Stary adres /ogloszenia?kategoria=... -> staly adres kategorii (301), pozostale filtry zostaja
+  if (kategoria && params._fixed !== "1") {
+    const rest = new URLSearchParams()
+    for (const [k, v] of Object.entries(params)) {
+      if (typeof v === "string" && v && k !== "kategoria" && k !== "_fixed") rest.set(k, v)
+    }
+    const qs = rest.toString()
+    permanentRedirect(categoryPath(kategoria.key) + (qs ? "?" + qs : ""))
+  }
   const rataMax = Number(params.rata_max) > 0 ? Number(params.rata_max) : null
   const wplata = Number(params.wplata) > 0 ? Number(params.wplata) : null
   const paliwo = params.paliwo && FUEL_LABELS[params.paliwo] ? params.paliwo : undefined
@@ -304,10 +316,11 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
   const typHref = (key: string) => {
     const p = new URLSearchParams()
     for (const [k, v] of Object.entries(params)) {
-      if (typeof v === "string" && v && k !== "typ" && k !== "model" && k !== "marka") p.set(k, v)
+      if (typeof v === "string" && v && k !== "typ" && k !== "model" && k !== "marka" && k !== "kategoria" && k !== "_fixed") p.set(k, v)
     }
     if (key) p.set("typ", key)
-    return "/ogloszenia?" + p.toString()
+    const qs = p.toString()
+    return categoryPath(kategoria?.key) + (qs ? "?" + qs : "")
   }
   const brandCount = new Map<string, { value: string; count: number }>()
   const modelCount = new Map<string, Map<string, number>>()
@@ -357,9 +370,10 @@ export default async function OgloszeniaPage({ searchParams }: PageProps) {
   const hrefWithout = (...keys: string[]) => {
     const p = new URLSearchParams()
     for (const [k, v] of Object.entries(params)) {
-      if (typeof v === "string" && v && !keys.includes(k)) p.set(k, v)
+      if (typeof v === "string" && v && !keys.includes(k) && k !== "kategoria" && k !== "_fixed") p.set(k, v)
     }
-    return "/ogloszenia?" + p.toString()
+    const qs = p.toString()
+    return categoryPath(kategoria?.key) + (qs ? "?" + qs : "")
   }
   const chips: { label: string; href: string }[] = []
   if (marka) chips.push({ label: formatBrand(marka), href: hrefWithout("marka", "model") })
@@ -700,7 +714,7 @@ function specLine(fuel: string | null, cc: number | null, power: number | null, 
 function KategorieEkran() {
   const tiles = [
     ...CATEGORIES.map((c) => ({
-      href: "/ogloszenia?kategoria=" + c.key,
+      href: categoryPath(c.key),
       name: c.name,
       desc: c.desc,
       icon: c.icon,
@@ -972,7 +986,7 @@ function BrakOfert({
           {CATEGORIES.filter((c) => c.key !== kategoria?.key).map((c) => (
             <Link
               key={c.key}
-              href={"/ogloszenia?kategoria=" + c.key}
+              href={categoryPath(c.key)}
               className="rounded-full px-4 py-2 text-[13px] font-medium transition-colors hover:border-[#F0A500]"
               style={{ backgroundColor: "#ffffff", color: "#1B2A4A", border: "1px solid #e8eaed" }}
             >
@@ -1002,8 +1016,8 @@ function buildCategoryHref(key: CategoryKey, marka?: string, model?: string, q?:
   if (marka) p.set("marka", marka)
   if (model) p.set("model", model)
   if (q) p.set("q", q)
-  p.set("kategoria", key)
-  return "/ogloszenia?" + p.toString()
+  const qs = p.toString()
+  return categoryPath(key) + (qs ? "?" + qs : "")
 }
 
 const FUEL_LABELS: Record<string, string> = {

@@ -5,10 +5,10 @@ const NAVY = "#1B2A4A"
 const GOLD = "#F0A500"
 
 const ITEMS = [
-  { name: "Osobowe i dostawcze", href: "/ogloszenia?kategoria=osobowe_dostawcze", image: "/kategorie/osobowe.jpg" },
-  { name: "Transport ciężki", href: "/ogloszenia?kategoria=ciezki_transport", image: "/kategorie/transport-ciezki.jpg" },
-  { name: "Maszyny budowlane", href: "/ogloszenia?kategoria=maszyna", image: "/kategorie/maszyny-budowlane.jpg" },
-  { name: "Maszyny przemysłowe", href: "/ogloszenia?kategoria=maszyna_przemyslowa", image: "/kategorie/maszyny-przemyslowe.jpg" },
+  { name: "Osobowe i dostawcze", href: "/ogloszenia/osobowe-i-dostawcze", image: "/kategorie/osobowe.jpg" },
+  { name: "Transport ciężki", href: "/ogloszenia/transport-ciezki", image: "/kategorie/transport-ciezki.jpg" },
+  { name: "Maszyny budowlane", href: "/ogloszenia/maszyny-budowlane", image: "/kategorie/maszyny-budowlane.jpg" },
+  { name: "Maszyny przemysłowe", href: "/ogloszenia/maszyny-przemyslowe", image: "/kategorie/maszyny-przemyslowe.jpg" },
   { name: "Domy i pawilony", href: "/pawilony", image: "/pawilony/pawilon-biurowy-24m2-8x3m/1.jpg" },
 ]
 

@@ -28,10 +28,10 @@ export default function RegulaminPage() {
           <ol className="list-decimal pl-5 space-y-2">
             <li>Niniejszy Regulamin określa zasady korzystania z serwisu internetowego dostępnego pod adresem fidens.pl (dalej: &quot;Serwis&quot;).</li>
             <li>
-              Właścicielem i administratorem Serwisu jest <Placeholder>[NAZWA SPÓŁKI]</Placeholder> Sp. z o.o. z siedzibą w{" "}
-              <Placeholder>[MIASTO]</Placeholder>, ul. <Placeholder>[ADRES]</Placeholder>, NIP: <Placeholder>[NIP]</Placeholder>,
-              REGON: <Placeholder>[REGON]</Placeholder>, wpisana do Krajowego Rejestru Sądowego pod numerem KRS:{" "}
-              <Placeholder>[KRS]</Placeholder> (dalej: &quot;Fidens&quot; lub &quot;Usługodawca&quot;).
+              Właścicielem i administratorem Serwisu jest CAPITAL LEASE spółka z ograniczoną odpowiedzialnością z siedzibą w{" "}
+              Warszawie, ul. Rumiankowa 11A/2, 05-077 Warszawa, NIP: 5252830790,
+              REGON: 386664407, wpisana do Krajowego Rejestru Sądowego pod numerem KRS:{" "}
+              0000852868 (dalej: &quot;Fidens&quot; lub &quot;Usługodawca&quot;).
             </li>
             <li>Kontakt z Usługodawcą możliwy jest pod adresem e-mail: kontakt@fidens.pl.</li>
           </ol>

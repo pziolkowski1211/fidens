@@ -37,7 +37,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     subtitle: "Auto z pełnym bakiem",
     image: "/hero/promo.jpg",
     ctaLabel: "Zobacz oferty",
-    ctaHref: "/ogloszenia?kategoria=osobowe_dostawcze",
+    ctaHref: "/ogloszenia/osobowe-i-dostawcze",
   },
   {
     id: "od-reki",
@@ -46,7 +46,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     subtitle: "Ty wybierasz pojazd, my zajmujemy się resztą.",
     image: "/hero/odreki.jpg",
     ctaLabel: "Zobacz oferty",
-    ctaHref: "/ogloszenia?kategoria=osobowe_dostawcze",
+    ctaHref: "/ogloszenia/osobowe-i-dostawcze",
   },
   {
     id: "maszyny",

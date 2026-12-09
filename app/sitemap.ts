@@ -6,6 +6,10 @@ const SITE_URL = "https://fidens.pl"
 const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "", priority: 1.0 },
   { path: "/ogloszenia", priority: 0.9 },
+  { path: "/ogloszenia/osobowe-i-dostawcze", priority: 0.8 },
+  { path: "/ogloszenia/transport-ciezki", priority: 0.8 },
+  { path: "/ogloszenia/maszyny-budowlane", priority: 0.8 },
+  { path: "/ogloszenia/maszyny-przemyslowe", priority: 0.8 },
   { path: "/pawilony", priority: 0.8 },
   { path: "/leasing", priority: 0.6 },
   { path: "/pomoc", priority: 0.6 },

@@ -2,11 +2,11 @@
 // Pole puste ("") = wiersz nie jest pokazywany. Uzupelnij po konsultacji z prawnikiem
 // (nazwa i forma prawna, NIP, adres, e-mail). Telefon jest w lib/config/contact.ts.
 export const COMPANY = {
-  legalName: "", // np. pelna nazwa firmy / spolki
-  nip: "",
-  address: "", // adres do publikacji (moze byc adres korespondencyjny)
+  legalName: "CAPITAL LEASE sp. z o.o.", // Fidens jest marka tej spolki
+  nip: "5252830790",
+  address: "ul. Rumiankowa 11A/2, 05-077 Warszawa", // siedziba spolki
   email: "", // np. kontakt@fidens.pl - wpisz dopiero gdy skrzynka istnieje
-  registry: "", // np. "CEIDG" albo "KRS 0000000000"
+  registry: "KRS 0000852868", // sad rejestrowy / numer KRS; REGON 386664407 jest tylko w regulaminie
 }
 
 export const hasCompanyData = (): boolean =>

@@ -2,10 +2,10 @@ import Link from "next/link"
 
 // Wspolny pasek przelaczania kategorii (uzywany na /pawilony, ktore jest osobna strona poza /ogloszenia).
 const ITEMS = [
-  { key: "osobowe_dostawcze", name: "Osobowe i dostawcze do 3,5 t", href: "/ogloszenia?kategoria=osobowe_dostawcze" },
-  { key: "ciezki_transport", name: "Transport ciężki", href: "/ogloszenia?kategoria=ciezki_transport" },
-  { key: "maszyna", name: "Maszyny budowlane", href: "/ogloszenia?kategoria=maszyna" },
-  { key: "maszyna_przemyslowa", name: "Maszyny przemysłowe", href: "/ogloszenia?kategoria=maszyna_przemyslowa" },
+  { key: "osobowe_dostawcze", name: "Osobowe i dostawcze do 3,5 t", href: "/ogloszenia/osobowe-i-dostawcze" },
+  { key: "ciezki_transport", name: "Transport ciężki", href: "/ogloszenia/transport-ciezki" },
+  { key: "maszyna", name: "Maszyny budowlane", href: "/ogloszenia/maszyny-budowlane" },
+  { key: "maszyna_przemyslowa", name: "Maszyny przemysłowe", href: "/ogloszenia/maszyny-przemyslowe" },
   { key: "pawilony", name: "Pawilony", href: "/pawilony" },
 ]
 

@@ -163,8 +163,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
           { p: "Pomagamy w finansowaniu nowych i używanych: samochodów osobowych, dostawczych do 3,5 t, ciężarowych, ciągników siodłowych, przyczep i naczep oraz innych pojazdów wykorzystywanych w firmie. Możliwość finansowania zależy od rodzaju, wieku, wartości i warunków instytucji finansującej." },
         ],
         links: [
-          { label: "Samochody osobowe i dostawcze", href: "/ogloszenia?kategoria=osobowe_dostawcze" },
-          { label: "Transport ciężki", href: "/ogloszenia?kategoria=ciezki_transport" },
+          { label: "Samochody osobowe i dostawcze", href: "/ogloszenia/osobowe-i-dostawcze" },
+          { label: "Transport ciężki", href: "/ogloszenia/transport-ciezki" },
           { label: "Zapytaj o finansowanie", href: "/kontakt" },
         ],
       },
@@ -188,8 +188,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
           { p: "To nie jest pełna lista: finansujemy także wiele innych przedmiotów. Jeśli nie widzisz swojego sprzętu, napisz do nas." },
         ],
         links: [
-          { label: "Maszyny budowlane", href: "/ogloszenia?kategoria=maszyna" },
-          { label: "Maszyny przemysłowe", href: "/ogloszenia?kategoria=maszyna_przemyslowa" },
+          { label: "Maszyny budowlane", href: "/ogloszenia/maszyny-budowlane" },
+          { label: "Maszyny przemysłowe", href: "/ogloszenia/maszyny-przemyslowe" },
           { label: "Wyślij zapytanie", href: "/kontakt" },
         ],
       },
