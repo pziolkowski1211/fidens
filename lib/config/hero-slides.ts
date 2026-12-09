@@ -29,7 +29,8 @@ export const HERO_INTERVAL_MS = 8000
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "promo",
-    enabled: true,
+    // Wylaczony 9.12.2026 (decyzja Piotra). Zeby wrocic: enabled: true + uzupelnic warunki i date konca.
+    enabled: false,
     endDate: "2026-12-31",
     badge: "Promocja",
     // UZUPELNIC: dokladne warunki promocji (co, do kiedy, przy jakich ofertach).
