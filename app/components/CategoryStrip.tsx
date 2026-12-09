@@ -48,7 +48,7 @@ export default function CategoryStrip({ counts = {} }: { counts?: Record<string,
               href={item.href}
               className={
                 "group relative block overflow-hidden rounded-xl bg-[#1B2A4A] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl " +
-                (idx === 0 ? "col-span-2 aspect-[16/9] lg:col-span-1 lg:aspect-[3/4]" : "aspect-[4/3] lg:aspect-[3/4]")
+                (idx === 0 ? "col-span-2 aspect-[16/9] lg:col-span-1 lg:aspect-square" : "aspect-[4/3] lg:aspect-square")
               }
             >
               <div className="absolute inset-0 overflow-hidden">
