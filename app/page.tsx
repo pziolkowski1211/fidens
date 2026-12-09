@@ -16,6 +16,7 @@ import Reviews from "./components/Reviews";
 import SiteFooter from "./components/SiteFooter";
 import { PAWILONY } from "@/lib/pawilony/catalog";
 import { getActiveSlides } from "@/lib/config/hero-slides";
+import SectionHeading from "./components/SectionHeading";
 
 interface FeaturedListing {
   id: string;
@@ -161,8 +162,8 @@ export default async function Home() {
         <section className="px-4 sm:px-6 py-10 sm:py-12" style={{ backgroundColor: "#ffffff" }}>
           <Reveal>
 <div className="max-w-[1100px] mx-auto">
-            <div className="flex items-center gap-3 mb-5 flex-wrap">
-              <h2 className="text-xl sm:text-2xl font-bold" style={{ color: "#1B2A4A" }}>Ogłoszenie tygodnia</h2>
+            <div className="flex items-end gap-3 mb-5 flex-wrap">
+              <SectionHeading eyebrow="Polecane" title="Ogłoszenie tygodnia" />
               <span className="text-[11px] font-bold py-[3px] px-[10px] rounded-full" style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}>
                 Wyróżnione
               </span>
@@ -216,8 +217,8 @@ export default async function Home() {
         <section className="px-4 sm:px-6 py-10 sm:py-12">
           <Reveal>
 <div className="max-w-[1100px] mx-auto">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl sm:text-2xl font-bold" style={{ color: "#1B2A4A" }}>Dostępne od ręki</h2>
+            <div className="flex justify-between items-end mb-6 gap-4">
+              <SectionHeading eyebrow="Aktualna oferta" title="Dostępne od ręki" />
               <Link href="/ogloszenia" className="text-sm font-semibold hover:underline" style={{ color: "#8F5F00" }}>
                 Zobacz wszystkie &rarr;
               </Link>
@@ -299,34 +300,52 @@ export default async function Home() {
       <WhyFidens />
 
       {/* JAK TO DZIALA */}
-      <section className="px-4 sm:px-6 py-12 sm:py-16" style={{ backgroundColor: "#1B2A4A" }}>
-        <Reveal>
-<div className="max-w-[1100px] mx-auto">
-          <h2 className="text-white text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12">
-            Jak to działa?
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-4">
+      <section className="relative overflow-hidden px-4 sm:px-6 py-14 sm:py-20" style={{ backgroundColor: "#1B2A4A" }}>
+        <div
+          className="pointer-events-none absolute -top-32 left-1/2 h-80 w-[600px] -translate-x-1/2 rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(240,165,0,0.12) 0%, rgba(240,165,0,0) 70%)" }}
+          aria-hidden="true"
+        />
+        <div className="relative max-w-[1100px] mx-auto">
+          <Reveal>
+            <SectionHeading center onDark eyebrow="Proces" title="Jak to działa?" subtitle="Sześć prostych kroków od zapytania do odbioru sprzętu." className="mb-14 sm:mb-16" />
+          </Reveal>
+          <ol className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-x-4 gap-y-12 lg:gap-x-3">
+            <div
+              className="pointer-events-none absolute left-[8%] right-[8%] top-0 hidden lg:block"
+              style={{ borderTop: "2px dashed rgba(240,165,0,0.35)" }}
+              aria-hidden="true"
+            />
             {[
-              { nr: "1", tekst: "Złóż zapytanie online" },
-              { nr: "2", tekst: "Przygotowujemy propozycję finansowania" },
-              { nr: "3", tekst: "Podpisz umowę" },
-              { nr: "4", tekst: "Wpłać opłatę wstępną" },
-              { nr: "5", tekst: "Rejestrujemy i ubezpieczamy" },
-              { nr: "6", tekst: "Pojazd gotowy do drogi" },
-            ].map((krok) => (
-              <div key={krok.nr} className="text-center">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-lg font-bold"
-                  style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}>
-                  {krok.nr}
-                </div>
-                <div className="text-[13px] leading-snug" style={{ color: "rgba(255,255,255,0.85)" }}>
-                  {krok.tekst}
-                </div>
-              </div>
+              { nr: "1", tekst: "Złóż zapytanie online", icon: "M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h4" },
+              { nr: "2", tekst: "Przygotowujemy propozycję finansowania", icon: "M5 3h14a1 1 0 011 1v16a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1zM8 7h8M8 11h8M8 15h3" },
+              { nr: "3", tekst: "Podpisz umowę", icon: "M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" },
+              { nr: "4", tekst: "Wpłać opłatę wstępną", icon: "M3 6h18v12H3zM3 10h18M7 15h3" },
+              { nr: "5", tekst: "Rejestrujemy i ubezpieczamy", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" },
+              { nr: "6", tekst: "Pojazd gotowy do drogi", icon: "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" },
+            ].map((krok, i) => (
+              <li key={krok.nr} className="relative">
+                <Reveal delay={i * 80} className="h-full">
+                  <div
+                    className="relative h-full rounded-2xl px-4 pt-10 pb-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#F0A500]"
+                    style={{ backgroundColor: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.14)" }}
+                  >
+                    <div
+                      className="absolute -top-7 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full"
+                      style={{ backgroundColor: "#F0A500", border: "4px solid #1B2A4A" }}
+                    >
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d={krok.icon} />
+                      </svg>
+                    </div>
+                    <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: "#F0A500" }}>Krok {krok.nr}</div>
+                    <p className="text-[14px] font-semibold leading-snug text-white">{krok.tekst}</p>
+                  </div>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
-</Reveal>
       </section>
 
       {/* OPINIE (ukryte, dopoki brak prawdziwych) */}
@@ -334,6 +353,7 @@ export default async function Home() {
 
       {/* FAQ */}
       <FaqSection />
+
 
       <CtaBand />
 

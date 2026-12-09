@@ -1,4 +1,5 @@
 import Reveal from "./Reveal"
+import SectionHeading from "./SectionHeading"
 
 // TRESC DO AKCEPTACJI PRAWNIKA (zob. lista kontrolna przed startem w PROJEKT.md).
 // Bez obietnic terminow decyzji i bez limitow instytucji finansujacych.
@@ -30,10 +31,7 @@ export default function WhyFidens() {
     <section aria-label="Dlaczego Fidens" className="px-4 sm:px-6 py-12 sm:py-16" style={{ backgroundColor: "#ffffff" }}>
       <div className="max-w-[1100px] mx-auto">
         <Reveal>
-          <h2 className="text-xl sm:text-2xl font-bold" style={{ color: "#1B2A4A" }}>Dlaczego Fidens?</h2>
-          <p className="text-sm mt-1 mb-8" style={{ color: "#5f6b7a" }}>
-            Finansowanie dla firm bez zbędnej biurokracji po Twojej stronie.
-          </p>
+          <SectionHeading eyebrow="Nasze podejście" title="Dlaczego Fidens?" subtitle="Finansowanie dla firm bez zbędnej biurokracji po Twojej stronie." className="mb-8" />
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {POINTS.map((p, i) => (

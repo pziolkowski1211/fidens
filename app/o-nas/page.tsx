@@ -7,6 +7,7 @@ import CtaBand from "../components/CtaBand"
 import FaqItemView from "../components/FaqItemView"
 import Reveal from "../components/Reveal"
 import { FAQ_ALL } from "@/lib/content/faq"
+import SectionHeading from "../components/SectionHeading"
 
 // TRESC ROBOCZA - do akceptacji prawnika przed startem produkcyjnym
 // (rola Fidens wobec instytucji finansujacych, opis procesu, zakres finansowania).
@@ -185,9 +186,7 @@ export default function ONasPage() {
       <section aria-labelledby="czym-h" className="max-w-[1100px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div className="grid gap-8 lg:grid-cols-5 lg:gap-12 items-start">
           <Reveal className="lg:col-span-3">
-            <h2 id="czym-h" className="text-2xl sm:text-3xl font-bold mb-4" style={{ color: NAVY }}>
-              Czym zajmuje się Fidens
-            </h2>
+            <SectionHeading id="czym-h" eyebrow="O Fidens" title="Czym zajmuje się Fidens" className="mb-4" />
             <p className="text-[15px] sm:text-base leading-relaxed mb-3" style={{ color: "#444" }}>
               Pomagamy przedsiębiorcom uzyskać leasing lub pożyczkę na sprzęt potrzebny w firmie.
               Nie jesteśmy bankiem ani firmą leasingową: umowę finansowania zawierasz z instytucją
@@ -226,15 +225,35 @@ export default function ONasPage() {
       {/* Co mozna sfinansowac */}
       <section
         aria-labelledby="co-h"
-        className="px-4 sm:px-6 py-14 sm:py-16"
-        style={{ backgroundColor: "#ffffff", borderTop: "1px solid #e8eaed", borderBottom: "1px solid #e8eaed" }}
+        className="relative overflow-hidden px-4 sm:px-6 py-14 sm:py-20"
+        style={{
+          background: "linear-gradient(180deg, #ffffff 0%, #f3f6fb 100%)",
+          borderTop: "1px solid #e8eaed",
+          borderBottom: "1px solid #e8eaed",
+        }}
       >
-        <div className="max-w-[1100px] mx-auto">
+        <div
+          className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(240,165,0,0.18) 0%, rgba(240,165,0,0) 70%)" }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(27,42,74,0.08) 0%, rgba(27,42,74,0) 70%)" }}
+          aria-hidden="true"
+        />
+        <div className="relative max-w-[1100px] mx-auto">
           <Reveal>
-            <h2 id="co-h" className="text-2xl sm:text-3xl font-bold mb-1" style={{ color: NAVY }}>
+            <div className="mb-3 flex items-center gap-3">
+              <span className="h-[3px] w-10 rounded-full" style={{ backgroundColor: GOLD }} aria-hidden="true" />
+              <span className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: "#8a6a00" }}>
+                Zakres finansowania
+              </span>
+            </div>
+            <h2 id="co-h" className="text-3xl sm:text-4xl font-extrabold mb-2 tracking-tight" style={{ color: NAVY }}>
               Co możesz sfinansować
             </h2>
-            <p className="text-sm sm:text-[15px] mb-8" style={{ color: "#5f6b7a" }}>
+            <p className="text-sm sm:text-base mb-10 max-w-[560px]" style={{ color: "#5f6b7a" }}>
               Zakres jest szeroki. Poniżej najczęstsze kategorie, a jeśli Twojej tu nie ma, napisz do nas.
             </p>
           </Reveal>
@@ -297,9 +316,7 @@ export default function ONasPage() {
       {/* Jak pracujemy */}
       <section aria-labelledby="jak-h" className="max-w-[1100px] mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <Reveal>
-          <h2 id="jak-h" className="text-2xl sm:text-3xl font-bold mb-8" style={{ color: NAVY }}>
-            Jak pracujemy
-          </h2>
+          <SectionHeading id="jak-h" eyebrow="Proces" title="Jak pracujemy" className="mb-8" />
         </Reveal>
         <ol className="list-none m-0 p-0 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
@@ -329,9 +346,7 @@ export default function ONasPage() {
       {/* FAQ */}
       <section aria-labelledby="faq-h" className="max-w-[800px] mx-auto px-4 sm:px-6 pb-14">
         <Reveal>
-          <h2 id="faq-h" className="text-2xl sm:text-3xl font-bold mb-5" style={{ color: NAVY }}>
-            Najczęstsze pytania
-          </h2>
+          <SectionHeading id="faq-h" eyebrow="Pytania i odpowiedzi" title="Najczęstsze pytania" className="mb-5" />
           <div className="flex flex-col gap-3">
             {FAQ_ITEMS.map((item) => (
               <FaqItemView key={item.id} item={item} />

@@ -11,6 +11,7 @@ export interface Database {
     Tables: {
       listings: { Row: Listing; Insert: ListingInsert; Update: ListingUpdate; Relationships: [] }
       listing_images: { Row: ListingImage; Insert: ListingImageInsert; Update: Partial<ListingImageInsert>; Relationships: [] }
+      marketing_consents: { Row: MarketingConsent; Insert: MarketingConsentInsert; Update: Partial<MarketingConsentInsert>; Relationships: [] }
       contact_requests: { Row: ContactRequest; Insert: ContactRequestInsert; Update: Partial<ContactRequestInsert>; Relationships: [] }
     }
     Views: Record<string, never>
@@ -97,3 +98,25 @@ export type ContactRequest = {
 }
 
 export type ContactRequestInsert = Omit<ContactRequest, 'id' | 'created_at' | 'is_read' | 'notes'>
+
+export type MarketingConsent = {
+  id: string
+  created_at: string
+  email: string
+  source: string
+  category: string | null
+  consent_text: string
+  consent_version: string
+  ip_address: string | null
+  user_agent: string | null
+}
+
+export type MarketingConsentInsert = {
+  email: string
+  source?: string
+  category?: string | null
+  consent_text: string
+  consent_version: string
+  ip_address?: string | null
+  user_agent?: string | null
+}

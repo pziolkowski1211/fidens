@@ -8,6 +8,7 @@ import FaqItemView from "../../components/FaqItemView"
 import { FAQ_ALL, faqJsonLd } from "@/lib/content/faq"
 import { GUIDES, getGuide } from "@/lib/content/guides"
 import { LEASING_LINK_LABELS } from "@/lib/content/leasing-pages"
+import SectionHeading from "../../components/SectionHeading"
 
 const NAVY = "#1B2A4A"
 const GOLD = "#F0A500"
@@ -102,7 +103,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <div className="max-w-[800px] mx-auto flex flex-col gap-10">
           {g.sections.map((s) => (
             <div key={s.h2}>
-              <h2 className="text-2xl font-bold mb-3" style={{ color: NAVY }}>{s.h2}</h2>
+              <SectionHeading size="md" title={s.h2} className="mb-3" />
               {s.p?.map((t) => (
                 <p key={t} className="text-[16px] leading-relaxed mb-3" style={{ color: "#3a4556" }}>{t}</p>
               ))}
@@ -149,7 +150,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       {faqItems.length > 0 && (
         <section aria-label="Najczęstsze pytania" className="px-4 sm:px-6 pb-12">
           <div className="max-w-[800px] mx-auto">
-            <h2 className="text-2xl font-bold mb-5" style={{ color: NAVY }}>Najczęstsze pytania</h2>
+            <SectionHeading size="md" title="Najczęstsze pytania" className="mb-5" />
             <div className="flex flex-col gap-3">
               {faqItems.map((item) => (
                 <FaqItemView key={item.id} item={item} />

@@ -4,7 +4,7 @@ test.describe("Strona glowna - hero", () => {
   test("naglowek i wyszukiwarka bez zakladek", async ({ page }) => {
     await page.goto("/")
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Leasing samochod/)
-    await expect(page.getByLabel("Marka")).toBeVisible()
+    await expect(page.getByLabel("Marka", { exact: true })).toBeVisible()
     await expect(page.getByRole("tablist")).toHaveCount(0)
     const search = page.getByRole("link", { name: /Poka. oferty/ })
     await expect(search).toHaveAttribute("href", /\/ogloszenia\/osobowe-i-dostawcze/)
@@ -47,7 +47,7 @@ test.describe("Strona glowna - hero", () => {
     await expect(page.getByRole("link", { name: "Zapytaj o finansowanie" }).first()).toHaveAttribute("href", "/kontakt")
     const ways = page.getByRole("region", { name: "Trzy drogi do finansowania" })
     await expect(ways.getByRole("link")).toHaveCount(3)
-    await expect(page.getByRole("heading", { name: "Dostępne od ręki" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Dostępne od ręki", exact: true })).toBeVisible()
   })
 
   test("sekcja FAQ rozwija odpowiedz i prowadzi do /pomoc", async ({ page }) => {

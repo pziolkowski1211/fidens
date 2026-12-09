@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Reveal from "./Reveal"
+import SectionHeading from "./SectionHeading"
 
 // TRESC DO AKCEPTACJI PRAWNIKA (zob. lista kontrolna przed startem w PROJEKT.md).
 const WAYS = [
@@ -34,10 +35,7 @@ export default function ThreeWays() {
     <section aria-label="Trzy drogi do finansowania" className="px-4 sm:px-6 py-12 sm:py-16" style={{ backgroundColor: "#f5f6f8" }}>
       <div className="max-w-[1100px] mx-auto">
         <Reveal>
-          <h2 className="text-xl sm:text-2xl font-bold" style={{ color: "#1B2A4A" }}>Trzy drogi do finansowania</h2>
-          <p className="text-sm mt-1 mb-8" style={{ color: "#5f6b7a" }}>
-            Niezależnie od tego, czy masz już sprzęt na oku, czy dopiero go szukasz, zaczynasz w jednym miejscu.
-          </p>
+          <SectionHeading eyebrow="Jak zacząć" title="Trzy drogi do finansowania" subtitle="Niezależnie od tego, czy masz już sprzęt na oku, czy dopiero go szukasz, zaczynasz w jednym miejscu." className="mb-8" />
         </Reveal>
         <div className="grid gap-4 md:grid-cols-3">
           {WAYS.map((w, i) => (

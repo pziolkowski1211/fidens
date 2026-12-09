@@ -10,6 +10,7 @@ import LeasingCalculator from "../../components/LeasingCalculator"
 import BackLink from "../../components/BackLink"
 import { CONTACT_PHONE, phoneHref } from "@/lib/config/contact"
 import { createClient } from "@/lib/supabase/server"
+import ContactLine from "../../components/ContactLine"
 
 function parseInlineBold(text: string, keyPrefix: string): ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*)/g)
@@ -408,6 +409,7 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
                 Zadzwo&#324;: {CONTACT_PHONE}
               </a>
             )}
+            <ContactLine lead="Wolisz napisać?" center className="mt-3" />
             <ul className="mt-4 space-y-2 text-[13px]" style={{ color: "#555" }}>
               {["Bezpłatna kalkulacja leasingu", "Leasing dla firmy", "Zajmujemy się całym procesem"].map((t) => (
                 <li key={t} className="flex items-center gap-2">

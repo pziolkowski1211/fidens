@@ -1,4 +1,5 @@
 import { COMPANY, hasCompanyData } from "@/lib/config/company"
+import NotifyForm from "@/app/components/NotifyForm"
 import { CONTACT_PHONE, phoneHref } from "@/lib/config/contact"
 
 const LINKS = [
@@ -13,12 +14,15 @@ const LINKS = [
 const MUTED = "rgba(255,255,255,0.75)"
 
 export default function SiteFooter() {
-  const showContact = Boolean(CONTACT_PHONE || COMPANY.email || COMPANY.address)
+  const showContact = Boolean(CONTACT_PHONE || COMPANY.email)
   const legalParts = [COMPANY.legalName, COMPANY.nip ? "NIP " + COMPANY.nip : "", COMPANY.registry].filter(Boolean)
 
   return (
     <footer className="px-4 sm:px-6 pt-10 pb-6 sm:pt-12" style={{ backgroundColor: "#1B2A4A" }}>
       <div className="max-w-[1100px] mx-auto">
+        <div className="mb-10 max-w-[560px]">
+          <NotifyForm source="stopka" />
+        </div>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <div>
             <div className="text-xl font-bold tracking-widest" style={{ color: "#F0A500" }}>FIDENS</div>
@@ -44,7 +48,6 @@ export default function SiteFooter() {
               {COMPANY.email && (
                 <a href={"mailto:" + COMPANY.email} className="py-1 hover:text-white transition-colors">{COMPANY.email}</a>
               )}
-              {COMPANY.address && <span>{COMPANY.address}</span>}
             </address>
           )}
         </div>

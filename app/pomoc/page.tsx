@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Navbar from "../components/Navbar"
 import FaqItemView from "../components/FaqItemView"
 import { FAQ_ALL, FAQ_DISCLAIMER, FAQ_GROUPS, FAQ_INTRO, faqJsonLd } from "@/lib/content/faq"
+import SectionHeading from "../components/SectionHeading"
 
 export const metadata: Metadata = {
   title: "Najczęstsze pytania (FAQ) – leasing i finansowanie dla firm | Fidens",
@@ -48,9 +49,7 @@ export default function PomocPage() {
       <div className="max-w-[800px] mx-auto px-4 sm:px-6 pb-12 flex flex-col gap-10">
         {FAQ_GROUPS.map((g) => (
           <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-24">
-            <h2 id={`${g.id}-h`} className="text-xl sm:text-2xl font-bold mb-4" style={{ color: "#1B2A4A" }}>
-              {g.title}
-            </h2>
+            <SectionHeading size="md" id={`${g.id}-h`} title={g.title} className="mb-4" />
             <div className="flex flex-col gap-3">
               {g.items.map((item) => (
                 <FaqItemView key={item.id} item={item} />

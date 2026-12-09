@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { FAQ_HOME, faqJsonLd } from "@/lib/content/faq"
 import FaqItemView from "./FaqItemView"
+import SectionHeading from "./SectionHeading"
 
 // TRESC ROBOCZA - patrz lib/content/faq.ts (konsultacja z prawnikiem przed startem).
 export default function FaqSection() {
@@ -15,12 +16,7 @@ export default function FaqSection() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ_HOME)) }}
       />
       <div className="max-w-[800px] mx-auto">
-        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-2" style={{ color: "#1B2A4A" }}>
-          Najczęstsze pytania
-        </h2>
-        <p className="text-center text-[15px] mb-8 sm:mb-10" style={{ color: "#666" }}>
-          Krótkie odpowiedzi na to, o co pytają nas klienci.
-        </p>
+        <SectionHeading center eyebrow="Pytania i odpowiedzi" title="Najczęstsze pytania" subtitle="Krótkie odpowiedzi na to, o co pytają nas klienci." className="mb-8 sm:mb-10" />
 
         <div className="flex flex-col gap-3">
           {FAQ_HOME.map((item) => (

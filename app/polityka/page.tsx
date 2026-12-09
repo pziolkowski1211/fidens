@@ -104,6 +104,13 @@ export default function PolitykaPage() {
             Dane przetwarzane w celach marketingowych (adres e-mail, numer telefonu) przechowywane są do czasu
             wycofania zgody.
           </p>
+          <p>
+            Zgodę można wyrazić również bez składania Zapytania, zapisując się na powiadomienia o ofertach w
+            formularzu w stopce Serwisu. Podanie adresu e-mail jest wtedy jedynym wymaganym działaniem. Dla celów
+            wykazania zgody Fidens zapisuje adres e-mail, datę i źródło zapisu, treść oświadczenia, adres IP oraz
+            dane przeglądarki. Wiadomości wysyłane są za pośrednictwem dostawcy usługi e-mail (Resend), który
+            przetwarza dane jako podmiot przetwarzający.
+          </p>
 
           <h2 className="text-xl font-bold mt-8 mb-3" style={{ color: "#1B2A4A" }}>§9 Bezpieczeństwo danych</h2>
           <p>Fidens stosuje odpowiednie środki techniczne i organizacyjne w celu ochrony danych osobowych przed nieuprawnionym dostępem, utratą lub zniszczeniem.</p>

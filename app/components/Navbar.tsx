@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import SearchAutocomplete from "./SearchAutocomplete"
+import { CONTACT_PHONE, phoneHref } from "@/lib/config/contact"
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -80,6 +81,12 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-6 shrink-0">
           <Link href="/o-nas" className="nav-link" aria-current={onAbout ? "page" : undefined}>Poznaj Fidens</Link>
           <a href="/kontakt" className="nav-link" aria-current={onContact ? "page" : undefined}>Kontakt</a>
+          {CONTACT_PHONE && (
+            <a href={phoneHref()} className="nav-link hidden xl:inline-flex items-center gap-1.5 font-bold" aria-label={"Zadzwoń: " + CONTACT_PHONE}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8.1 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>
+              {CONTACT_PHONE}
+            </a>
+          )}
           <div className="flex items-center gap-3">
             <Link
               href="/ogloszenia"
@@ -102,6 +109,15 @@ export default function Navbar() {
 
         {/* MOBILE: Lupa + Hamburger po prawej */}
         <div className="lg:hidden ml-auto flex items-center gap-2">
+          {CONTACT_PHONE && (
+            <a
+              href={phoneHref()}
+              aria-label={"Zadzwoń: " + CONTACT_PHONE}
+              className="p-2 text-[#F0A500] hover:bg-white/10 rounded-lg transition-colors"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8.1 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>
+            </a>
+          )}
           <button
             type="button"
             onClick={() => setIsSearchOpen(!isSearchOpen)}
@@ -207,6 +223,14 @@ export default function Navbar() {
 
             {/* CTA na dole */}
             <div className="p-5 border-t border-white/10">
+              {CONTACT_PHONE && (
+                <a
+                  href={phoneHref()}
+                  className="mb-3 block w-full text-center font-bold rounded-lg py-3 text-sm border border-white/30 text-white hover:bg-white/10 transition-colors"
+                >
+                  Zadzwoń: {CONTACT_PHONE}
+                </a>
+              )}
               <a
                 href="/kontakt"
                 onClick={() => setIsMenuOpen(false)}

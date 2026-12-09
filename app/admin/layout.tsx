@@ -28,6 +28,7 @@ export default function AdminLayout({
   const links = [
     { href: "/admin/ogloszenia", label: "Ogłoszenia" },
     { href: "/admin/zapytania", label: "Zapytania" },
+    { href: "/admin/zapisy", label: "Zapisy" },
   ];
 
   return (

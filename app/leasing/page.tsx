@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import Navbar from "../components/Navbar";
 import { LEASING_PAGES, LEASING_LINK_LABELS } from "@/lib/content/leasing-pages";
+import SectionHeading from "../components/SectionHeading";
 
 export const metadata = {
   title: "Leasing dla firm | Fidens.pl",
@@ -42,9 +43,7 @@ export default function LeasingPage() {
       </section>
 
       <section className="max-w-3xl mx-auto px-4 pb-16">
-        <h2 className="text-2xl font-bold mb-4" style={{ color: "#1B2A4A" }}>
-          Dlaczego leasing przez Fidens?
-        </h2>
+        <SectionHeading size="md" title="Dlaczego leasing przez Fidens?" className="mb-4" />
         <p className="text-gray-700 text-base md:text-lg">
           Nie zostajesz sam z formalnościami. Dobieramy finansowanie dopasowane do Twojej sytuacji,
           a po podpisaniu umowy zajmujemy się także ubezpieczeniem, GAP-em i rejestracją. Twoja firma
@@ -53,9 +52,7 @@ export default function LeasingPage() {
       </section>
 
       <section className="max-w-3xl mx-auto px-4 pb-16">
-        <h2 className="text-2xl font-bold mb-4" style={{ color: "#1B2A4A" }}>
-          Leasing operacyjny czy pożyczka leasingowa?
-        </h2>
+        <SectionHeading size="md" title="Leasing operacyjny czy pożyczka leasingowa?" className="mb-4" />
         <p className="text-gray-700 mb-6">
           Rodzaj finansowania zależy od tego, jak sprzedawany jest dany przedmiot oraz od Twoich preferencji:
         </p>
@@ -85,9 +82,7 @@ export default function LeasingPage() {
       </section>
 
       <section className="max-w-3xl mx-auto px-4 pb-16">
-        <h2 className="text-2xl font-bold mb-6" style={{ color: "#1B2A4A" }}>
-          Co możesz sfinansować
-        </h2>
+        <SectionHeading size="md" title="Co możesz sfinansować" className="mb-6" />
         <div className="grid gap-3 sm:grid-cols-2">
           {LEASING_PAGES.map((p) => (
             <Link
@@ -103,9 +98,7 @@ export default function LeasingPage() {
       </section>
 
       <section className="max-w-3xl mx-auto px-4 pb-16">
-        <h2 className="text-2xl font-bold mb-6" style={{ color: "#1B2A4A" }}>
-          Jak to wygląda krok po kroku
-        </h2>
+        <SectionHeading size="md" title="Jak to wygląda krok po kroku" className="mb-6" />
         <div className="grid gap-4">
           {steps.map((s, i) => (
             <div
@@ -131,9 +124,7 @@ export default function LeasingPage() {
       </section>
 
       <section className="max-w-3xl mx-auto px-4 pb-20 text-center">
-        <h2 className="text-2xl font-bold mb-6" style={{ color: "#1B2A4A" }}>
-          Gotowy, by zacząć?
-        </h2>
+        <SectionHeading size="md" center title="Gotowy, by zacząć?" className="mb-6" />
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/ogloszenia"

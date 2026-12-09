@@ -3,6 +3,7 @@ import { useState, useRef } from "react"
 import { useSearchParams } from "next/navigation"
 import Navbar from "../components/Navbar"
 import { submitContactForm } from "./actions"
+import ContactLine from "../components/ContactLine"
 
 type FormField = "name" | "phone" | "email" | "nip" | "message"
 
@@ -79,6 +80,7 @@ export default function KontaktForm() {
             </div>
             <h1 className="text-2xl font-bold mb-3" style={{ color: "#1B2A4A" }}>Dziękujemy!</h1>
             <p className="text-sm" style={{ color: "#666" }}>Skontaktujemy się z Tobą wkrótce.</p>
+            <ContactLine lead="Pilna sprawa? Zadzwoń:" center className="mt-4" />
           </div>
         </section>
         <footer className="px-4 sm:px-6 py-8 sm:py-10" style={{ backgroundColor: "#1B2A4A" }}>
@@ -112,6 +114,10 @@ export default function KontaktForm() {
           <p className="text-sm mb-6" style={{ color: "#888" }}>
             Wypełnij poniższy formularz, a nasz doradca skontaktuje się z Tobą tak szybko, jak to możliwe.
           </p>
+
+          <div className="rounded-lg px-4 py-3 mb-6" style={{ backgroundColor: "#f8f9fb", border: "1px solid #e8eaed" }}>
+            <ContactLine lead="Wolisz kontakt bezpośredni?" />
+          </div>
 
           {(marka || model) && (
             <div className="rounded-lg px-4 py-3 mb-6 text-sm" style={{ backgroundColor: "#f8f9fb", border: "1px solid #e8eaed", color: "#1B2A4A" }}>
