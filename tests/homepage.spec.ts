@@ -42,9 +42,9 @@ test.describe("Strona glowna - hero", () => {
     await expect(strip.getByRole("link").filter({ hasNotText: /Wszystkie/ })).toHaveCount(5)
   })
 
-  test("hero ma stale przycisk wyceny, a pod hero sa trzy drogi do finansowania", async ({ page }) => {
+  test("hero ma stale przycisk zapytania o finansowanie, a pod hero sa trzy drogi do finansowania", async ({ page }) => {
     await page.goto("/")
-    await expect(page.getByRole("link", { name: "Wyceń finansowanie" }).first()).toHaveAttribute("href", "/kontakt")
+    await expect(page.getByRole("link", { name: "Zapytaj o finansowanie" }).first()).toHaveAttribute("href", "/kontakt")
     const ways = page.getByRole("region", { name: "Trzy drogi do finansowania" })
     await expect(ways.getByRole("link")).toHaveCount(3)
     await expect(page.getByRole("heading", { name: "Dostępne od ręki" })).toBeVisible()

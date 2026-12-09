@@ -316,7 +316,7 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
               className="inline-block font-bold rounded-lg py-3 px-6 text-[15px] text-white transition-colors hover:bg-white/10"
               style={{ border: "2px solid rgba(255,255,255,0.55)" }}
             >
-              Wyceń finansowanie
+              Zapytaj o finansowanie
             </Link>
             <ul className="flex flex-wrap gap-x-5 gap-y-1.5 list-none m-0 p-0 text-[13px]" style={{ color: "rgba(255,255,255,0.88)" }}>
               {["Także dla nowych firm", "Cały proces w jednym miejscu"].map((t) => (

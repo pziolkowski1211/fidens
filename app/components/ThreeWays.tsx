@@ -12,11 +12,11 @@ const WAYS = [
     icon: "M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z",
   },
   {
-    tag: "Wycena",
+    tag: "Zapytanie",
     title: "Masz już wybrany sprzęt?",
     text: "Pojazdy, maszyny, pawilony, sprzęt i wyposażenie. Opisz, co chcesz kupić, a przygotujemy propozycję finansowania.",
     href: "/kontakt",
-    cta: "Wyceń finansowanie",
+    cta: "Zapytaj o finansowanie",
     icon: "M4 6h16M4 12h10M4 18h16",
   },
   {
