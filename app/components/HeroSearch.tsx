@@ -297,7 +297,7 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
                         tabIndex={active ? 0 : -1}
                         draggable={false}
                         className="inline-block font-bold rounded-lg py-3 px-6 text-[15px] transition-opacity hover:opacity-90"
-                        style={{ backgroundColor: GOLD, color: NAVY }}
+                        style={{ backgroundColor: "#ffffff", color: NAVY }}
                       >
                         {s.ctaLabel} &rarr;
                       </Link>
@@ -313,8 +313,8 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
             <Link
               href="/kontakt"
               draggable={false}
-              className="inline-block font-bold rounded-lg py-3 px-6 text-[15px] text-white transition-colors hover:bg-white/10"
-              style={{ border: "2px solid rgba(255,255,255,0.55)" }}
+              className="inline-block font-bold rounded-lg py-3 px-6 text-[15px] transition-transform hover:-translate-y-0.5"
+              style={{ backgroundColor: GOLD, color: NAVY }}
             >
               Zapytaj o finansowanie
             </Link>
@@ -442,7 +442,7 @@ export default function HeroSearch({ slides, listings }: HeroSearchProps) {
           <Link
             href={searchHref}
             className="block text-center font-bold rounded-xl py-3.5 text-[15px] transition-opacity hover:opacity-90"
-            style={{ backgroundColor: GOLD, color: NAVY }}
+            style={{ backgroundColor: NAVY, color: "#ffffff" }}
           >
             Pokaż oferty
           </Link>
