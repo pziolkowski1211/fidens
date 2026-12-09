@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import Navbar from "../components/Navbar";
+import { LEASING_PAGES, LEASING_LINK_LABELS } from "@/lib/content/leasing-pages";
 
 export const metadata = {
   title: "Leasing dla firm | Fidens.pl",
@@ -81,6 +82,24 @@ export default function LeasingPage() {
         <p className="text-gray-700 mt-6">
           Dobierzemy dla Ciebie odpowiedni wariant finansowania — dopasowany do przedmiotu i Twoich potrzeb.
         </p>
+      </section>
+
+      <section className="max-w-3xl mx-auto px-4 pb-16">
+        <h2 className="text-2xl font-bold mb-6" style={{ color: "#1B2A4A" }}>
+          Co możesz sfinansować
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {LEASING_PAGES.map((p) => (
+            <Link
+              key={p.slug}
+              href={"/leasing/" + p.slug}
+              className="rounded-xl p-4 bg-white font-semibold transition-colors hover:border-[#F0A500]"
+              style={{ border: "1px solid #e8eaed", color: "#1B2A4A" }}
+            >
+              {LEASING_LINK_LABELS[p.slug]}
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="max-w-3xl mx-auto px-4 pb-16">

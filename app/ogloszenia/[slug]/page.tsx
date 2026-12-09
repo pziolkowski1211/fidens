@@ -88,6 +88,60 @@ function renderDescription(text: string): ReactNode {
   return <div className="text-[15px] leading-relaxed" style={{ color: "#555" }}>{blocks}</div>
 }
 
+const FINANCING_LINKS: Record<string, { href: string; label: string }[]> = {
+  osobowe_dostawcze: [
+    { href: "/leasing/samochody-osobowe", label: "Leasing samochodów osobowych" },
+    { href: "/leasing/samochody-dostawcze", label: "Leasing samochodów dostawczych" },
+  ],
+  ciezki_transport: [{ href: "/leasing/samochody-ciezarowe", label: "Leasing samochodów ciężarowych i naczep" }],
+  maszyna: [{ href: "/leasing/maszyny-budowlane", label: "Leasing maszyn budowlanych" }],
+  maszyna_przemyslowa: [{ href: "/leasing/maszyny-przemyslowe", label: "Leasing maszyn przemysłowych" }],
+}
+
+// Unikalny blok o finansowaniu: tresc zalezy od danych oferty (VAT-marza, stan), nie z importu
+function FinancingBlock({ listing, isMachine, isMarza }: { listing: Listing; isMachine: boolean; isMarza: boolean }) {
+  const noun = isMachine ? "tej maszyny" : "tego pojazdu"
+  const links = (listing.vehicle_type && FINANCING_LINKS[listing.vehicle_type]) || []
+  return (
+    <div className="rounded-2xl p-6 shadow-sm" style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}>
+      <h2 className="text-xl font-bold mb-3" style={{ color: "#1B2A4A" }}>Finansowanie {noun}</h2>
+      <div className="text-[15px] leading-relaxed flex flex-col gap-3" style={{ color: "#555" }}>
+        {isMarza ? (
+          <p>
+            Ta oferta jest rozliczana w procedurze VAT-marża, dlatego finansowanie ma zwykle formę pożyczki leasingowej, a nie klasycznego
+            leasingu operacyjnego. Szczegółowe zasady, w tym kwestie własności, wynikają z umowy.
+          </p>
+        ) : (
+          <p>
+            Dla {isMachine ? "tej maszyny" : "tego pojazdu"} możesz rozważyć leasing operacyjny z możliwością wykupu na koniec umowy. Rata zależy od
+            wartości przedmiotu, wpłaty własnej, okresu i wykupu – ustawisz je w kalkulatorze obok.
+          </p>
+        )}
+        {listing.vehicle_condition === "uzywany" && (
+          <p>
+            Przy przedmiocie używanym instytucja finansująca bierze pod uwagę m.in. jego wiek, stan i wartość, dlatego warunki oceniane są indywidualnie.
+          </p>
+        )}
+        <p>Ostateczne warunki zależą od indywidualnej oceny instytucji finansującej. Wyślij zapytanie, a sprawdzimy możliwości dla Twojej firmy.</p>
+      </div>
+      {links.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="rounded-full px-4 py-2 text-[13px] font-medium transition-colors hover:border-[#F0A500]"
+              style={{ backgroundColor: "#ffffff", color: "#1B2A4A", border: "1px solid #e8eaed" }}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 interface PageProps {
   params: Promise<{ slug: string }>
 }
@@ -154,13 +208,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const cover = images.find((i) => i.is_cover)?.url || images[0]?.url
 
   const priceText = listing.price_pln ? `${listing.price_pln.toLocaleString("pl-PL")} zł` : ""
-  const description = listing.description
-    ? listing.description.slice(0, 155)
-    : `${listing.brand ?? ""} ${listing.model ?? ""} ${listing.year ?? ""} — ${priceText}. Sprawdź ofertę leasingu i finansowania na Fidens.pl.`.trim()
+  // Opis meta budujemy z danych oferty (nie z opisu importowanego, ktory moze powtarzac inne serwisy)
+  const metaFacts = [
+    listing.vehicle_condition === "nowy" ? "nowy" : listing.vehicle_condition ? "używany" : null,
+    listing.year ? `rok ${listing.year}` : null,
+    listing.mileage_km ? `${listing.mileage_km.toLocaleString("pl-PL")} km` : null,
+    listing.mileage_hours ? `${listing.mileage_hours.toLocaleString("pl-PL")} mth` : null,
+    priceText || null,
+  ].filter(Boolean)
+  const description = `${listing.title}${metaFacts.length ? " – " + metaFacts.join(", ") : ""}. Sprawdź ratę leasingu i zapytaj o finansowanie.`
 
   return {
-    title: `${listing.title} — Fidens`,
+    title: `${listing.title} – na sprzedaż i w leasingu | Fidens`,
     description,
+    alternates: { canonical: `https://fidens.pl/ogloszenia/${listing.slug}` },
     openGraph: {
       title: listing.title,
       description,
@@ -323,8 +384,10 @@ export default async function OgloszenieDetailPage({ params }: PageProps) {
               </div>
             )}
 
+            <FinancingBlock listing={listing} isMachine={isMachine} isMarza={isMarza} />
+
             {listing.description && (
-              <div className="rounded-2xl p-6 shadow-sm" style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}>
+              <div className="mt-6 rounded-2xl p-6 shadow-sm" style={{ backgroundColor: "#ffffff", border: "1px solid #e8eaed" }}>
                 <h2 className="text-xl font-bold mb-3" style={{ color: "#1B2A4A" }}>Opis</h2>
                 {renderDescription(listing.description)}
               </div>
