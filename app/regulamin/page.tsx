@@ -33,7 +33,7 @@ export default function RegulaminPage() {
               REGON: 386664407, wpisana do Krajowego Rejestru Sądowego pod numerem KRS:{" "}
               0000852868 (dalej: &quot;Fidens&quot; lub &quot;Usługodawca&quot;).
             </li>
-            <li>Kontakt z Usługodawcą możliwy jest pod adresem e-mail: kontakt@fidens.pl.</li>
+            <li>Kontakt z Usługodawcą możliwy jest pod adresem e-mail: biuro@fidens.pl.</li>
           </ol>
 
           <h2 className="text-xl font-bold mt-8 mb-3" style={{ color: "#1B2A4A" }}>§2 Definicje</h2>
@@ -70,7 +70,7 @@ export default function RegulaminPage() {
 
           <h2 className="text-xl font-bold mt-8 mb-3" style={{ color: "#1B2A4A" }}>§6 Reklamacje</h2>
           <ol className="list-decimal pl-5 space-y-2">
-            <li>Reklamacje dotyczące funkcjonowania Serwisu można zgłaszać na adres e-mail: kontakt@fidens.pl.</li>
+            <li>Reklamacje dotyczące funkcjonowania Serwisu można zgłaszać na adres e-mail: biuro@fidens.pl.</li>
             <li>Usługodawca rozpatruje reklamację w terminie 14 dni od jej otrzymania.</li>
           </ol>
 

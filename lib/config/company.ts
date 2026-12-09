@@ -5,7 +5,7 @@ export const COMPANY = {
   legalName: "CAPITAL LEASE sp. z o.o.", // Fidens jest marka tej spolki
   nip: "5252830790",
   address: "ul. Rumiankowa 11A/2, 05-077 Warszawa", // siedziba spolki
-  email: "", // np. kontakt@fidens.pl - wpisz dopiero gdy skrzynka istnieje
+  email: "biuro@fidens.pl", // skrzynka musi istniec przed startem produkcyjnym
   registry: "KRS 0000852868", // sad rejestrowy / numer KRS; REGON 386664407 jest tylko w regulaminie
 }
 
