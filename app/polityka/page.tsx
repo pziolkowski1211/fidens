@@ -72,12 +72,18 @@ export default function PolitykaPage() {
           <h2 className="text-xl font-bold mt-8 mb-3" style={{ color: "#1B2A4A" }}>§7 Pliki cookies</h2>
           <p>
             Serwis wykorzystuje wyłącznie pliki cookies niezbędne do jego prawidłowego działania (np. utrzymanie sesji
-            w panelu administracyjnym). Serwis <strong>nie wykorzystuje obecnie</strong> narzędzi analitycznych ani reklamowych.
+            w panelu administracyjnym). Serwis <strong>nie wykorzystuje</strong> plików cookies analitycznych ani reklamowych.
+          </p>
+          <p>
+            Do zliczania odwiedzin Serwis korzysta z narzędzia Vercel Web Analytics, które działa bez plików cookies
+            i bez zapisywania identyfikatorów na urządzeniu Użytkownika. Narzędzie dostarcza zbiorcze statystyki
+            (np. liczba odsłon, odwiedzane podstrony, kraj, rodzaj przeglądarki i urządzenia, strona, z której
+            Użytkownik przechodzi do Serwisu) i nie służy do identyfikowania poszczególnych osób ani do reklamy.
           </p>
           <p className="italic">
-            W przypadku wdrożenia takich narzędzi w przyszłości (np. Google Analytics, Meta Pixel), niniejsza Polityka
-            zostanie zaktualizowana, a zgoda Użytkownika zostanie pobrana przed uruchomieniem tych narzędzi, zgodnie
-            z obowiązującymi przepisami.
+            W przypadku wdrożenia w przyszłości narzędzi wykorzystujących pliki cookies lub podobne technologie
+            (np. Google Analytics, Meta Pixel), niniejsza Polityka zostanie zaktualizowana, a zgoda Użytkownika
+            zostanie pobrana przed uruchomieniem tych narzędzi, zgodnie z obowiązującymi przepisami.
           </p>
 
           <h2 className="text-xl font-bold mt-8 mb-3" style={{ color: "#1B2A4A" }}>§8 Zgoda marketingowa</h2>

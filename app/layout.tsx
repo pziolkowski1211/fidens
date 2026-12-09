@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ALLOW_INDEXING } from "@/lib/config/site";
+import AnalyticsClient from "./components/AnalyticsClient";
 const geist = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin", "latin-ext"],
@@ -73,6 +74,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         {children}
+        <AnalyticsClient />
       </body>
     </html>
   );
