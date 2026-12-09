@@ -79,7 +79,7 @@ export default function Navbar() {
 
         {/* DESKTOP: Menu prawa strona */}
         <div className="hidden lg:flex items-center gap-6 shrink-0">
-          <Link href="/o-nas" className="nav-link" aria-current={onAbout ? "page" : undefined}>Poznaj Fidens</Link>
+          <Link href="/o-nas" className="nav-link" aria-current={onAbout ? "page" : undefined}>O nas</Link>
           <a href="/kontakt" className="nav-link" aria-current={onContact ? "page" : undefined}>Kontakt</a>
           {CONTACT_PHONE && (
             <a href={phoneHref()} className="nav-link hidden xl:inline-flex items-center gap-1.5 font-bold" aria-label={"Zadzwoń: " + CONTACT_PHONE}>
@@ -102,7 +102,7 @@ export default function Navbar() {
               className="nav-cta"
               style={{ backgroundColor: "#F0A500", color: "#1B2A4A", padding: "8px 20px", borderRadius: "6px", fontWeight: "600", fontSize: "14px" }}
             >
-              Zamów bezpłatną kalkulację
+              Sprawdź finansowanie
             </a>
           </div>
         </div>
@@ -210,7 +210,7 @@ export default function Navbar() {
                 onClick={() => setIsMenuOpen(false)}
                 className="text-white/80 hover:text-white hover:bg-white/10 rounded-lg px-4 py-3 text-base transition-colors"
               >
-                Poznaj Fidens
+                O nas
               </Link>
               <a
                 href="/kontakt"
@@ -237,7 +237,7 @@ export default function Navbar() {
                 className="block w-full text-center font-bold rounded-lg py-3.5 text-sm transition-opacity hover:opacity-90"
                 style={{ backgroundColor: "#F0A500", color: "#1B2A4A" }}
               >
-                Zamów bezpłatną kalkulację
+                Sprawdź finansowanie
               </a>
             </div>
           </div>

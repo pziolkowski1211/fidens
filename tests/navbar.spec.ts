@@ -7,9 +7,9 @@ test.describe("Navbar", () => {
     const nav = page.locator("nav").first();
     await expect(nav.getByRole("link", { name: "Wszystkie ogłoszenia", exact: true })).toBeVisible();
     await expect(nav.getByRole("link", { name: "Pawilony", exact: true })).toHaveCount(0);
-    await expect(nav.getByRole("link", { name: "Poznaj Fidens", exact: true })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "O nas", exact: true })).toBeVisible();
     await expect(nav.getByRole("link", { name: "Kontakt", exact: true })).toBeVisible();
-    await expect(nav.getByRole("link", { name: "Zamów bezpłatną kalkulację" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Sprawdź finansowanie" })).toBeVisible();
   });
 
   test("desktop - kliknięcie w Ogłoszenia przenosi do /ogloszenia", async ({ page }, testInfo) => {
@@ -42,7 +42,7 @@ test.describe("Navbar", () => {
     await expect(menu.getByRole("link", { name: "Strona główna", exact: true })).toBeVisible();
     await expect(menu.getByRole("link", { name: "Wszystkie ogłoszenia", exact: true })).toBeVisible();
     await expect(menu.getByRole("link", { name: "Pawilony", exact: true })).toHaveCount(0);
-    await expect(menu.getByRole("link", { name: "Poznaj Fidens", exact: true })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "O nas", exact: true })).toBeVisible();
     await expect(menu.getByRole("link", { name: "Kontakt", exact: true })).toBeVisible();
   });
 });

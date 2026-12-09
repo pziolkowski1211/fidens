@@ -15,26 +15,38 @@ type Props = {
   className?: string
 }
 
-// Wspolny naglowek sekcji: zlota kreska (+ maly napis), naglowek i opis.
+// Wspolny naglowek sekcji.
+// Do lewej: zlota pionowa belka z lewej strony (maly opis, naglowek, opis).
+// Wysrodkowany: maly opis w zlotej "tabletce" nad naglowkiem.
 export default function SectionHeading({ title, eyebrow, subtitle, id, center, onDark, size = "lg", right, className = "" }: Props) {
   const titleColor = onDark ? "#ffffff" : NAVY
-  const eyebrowColor = onDark ? GOLD : "#8a6a00"
   const subColor = onDark ? "rgba(255,255,255,0.75)" : "#5f6b7a"
-  const titleSize = size === "lg" ? "text-2xl sm:text-3xl font-extrabold tracking-tight" : "text-2xl font-bold"
+  const eyebrowColor = onDark ? GOLD : "#8a6a00"
+  const titleSize = size === "lg" ? "text-2xl sm:text-3xl font-bold" : "text-2xl font-bold"
+
+  const eyebrowEl = eyebrow ? (
+    center ? (
+      <span
+        className="mb-3 inline-block rounded-full px-3 py-1 text-xs font-semibold"
+        style={{
+          color: eyebrowColor,
+          backgroundColor: onDark ? "rgba(240,165,0,0.14)" : "rgba(240,165,0,0.16)",
+          border: "1px solid rgba(240,165,0,0.45)",
+        }}
+      >
+        {eyebrow}
+      </span>
+    ) : (
+      <div className="mb-1 text-sm font-semibold" style={{ color: eyebrowColor }}>{eyebrow}</div>
+    )
+  ) : null
 
   const head = (
-    <div className={center ? "text-center" : ""}>
-      <div className={"flex items-center gap-3 " + (eyebrow ? "mb-3" : "mb-2") + (center ? " justify-center" : "")}>
-        <span className="h-[3px] w-10 rounded-full" style={{ backgroundColor: GOLD }} aria-hidden="true" />
-        {eyebrow && (
-          <span className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: eyebrowColor }}>
-            {eyebrow}
-          </span>
-        )}
-      </div>
+    <div className={center ? "text-center" : "border-l-4 pl-4"} style={center ? undefined : { borderColor: GOLD }}>
+      {eyebrowEl}
       <h2 id={id} className={titleSize} style={{ color: titleColor }}>{title}</h2>
       {subtitle && (
-        <p className={"mt-2 text-sm sm:text-base " + (center ? "mx-auto " : "") + "max-w-[600px]"} style={{ color: subColor }}>
+        <p className={"mt-2 text-sm sm:text-base max-w-[600px] " + (center ? "mx-auto" : "")} style={{ color: subColor }}>
           {subtitle}
         </p>
       )}

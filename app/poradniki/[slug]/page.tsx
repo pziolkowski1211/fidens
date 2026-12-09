@@ -89,10 +89,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <span aria-hidden="true"> / </span>
             <Link href="/poradniki" className="hover:underline">Poradniki</Link>
           </nav>
-          <div className="flex items-center gap-3 mb-4">
-            <span className="h-[3px] w-10 rounded-full" style={{ backgroundColor: GOLD }} aria-hidden="true" />
-            <span className="text-[12px] font-bold uppercase tracking-widest" style={{ color: GOLD }}>Poradnik</span>
-          </div>
           <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight">{g.title}</h1>
           <p className="mt-4 text-base sm:text-lg leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>{g.lead}</p>
           <p className="mt-4 text-[13px]" style={{ color: "rgba(255,255,255,0.6)" }}>Ostatnia aktualizacja: {dateLabel}</p>
@@ -135,7 +131,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 className="rounded-full px-4 py-2 text-[13px] font-bold"
                 style={{ backgroundColor: GOLD, color: NAVY }}
               >
-                Zapytaj o finansowanie
+                Sprawdź finansowanie
               </Link>
             </div>
           </div>

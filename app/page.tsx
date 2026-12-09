@@ -299,7 +299,7 @@ export default async function Home() {
       {/* DLACZEGO FIDENS */}
       <WhyFidens />
 
-      {/* JAK TO DZIALA */}
+      {/* OD ZAPYTANIA DO ODBIORU */}
       <section className="relative overflow-hidden px-4 sm:px-6 py-14 sm:py-20" style={{ backgroundColor: "#1B2A4A" }}>
         <div
           className="pointer-events-none absolute -top-32 left-1/2 h-80 w-[600px] -translate-x-1/2 rounded-full"
@@ -308,11 +308,11 @@ export default async function Home() {
         />
         <div className="relative max-w-[1100px] mx-auto">
           <Reveal>
-            <SectionHeading center onDark eyebrow="Proces" title="Jak to działa?" subtitle="Sześć prostych kroków od zapytania do odbioru sprzętu." className="mb-14 sm:mb-16" />
+            <SectionHeading center onDark eyebrow="Proces" title="Od zapytania do odbioru" subtitle="Pięć kroków, które przechodzimy razem z Tobą." className="mb-14 sm:mb-16" />
           </Reveal>
-          <ol className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-x-4 gap-y-12 lg:gap-x-3">
+          <ol className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-12 lg:gap-x-4">
             <div
-              className="pointer-events-none absolute left-[8%] right-[8%] top-0 hidden lg:block"
+              className="pointer-events-none absolute left-[10%] right-[10%] top-0 hidden lg:block"
               style={{ borderTop: "2px dashed rgba(240,165,0,0.35)" }}
               aria-hidden="true"
             />
@@ -321,8 +321,7 @@ export default async function Home() {
               { nr: "2", tekst: "Przygotowujemy propozycję finansowania", icon: "M5 3h14a1 1 0 011 1v16a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1zM8 7h8M8 11h8M8 15h3" },
               { nr: "3", tekst: "Podpisz umowę", icon: "M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" },
               { nr: "4", tekst: "Wpłać opłatę wstępną", icon: "M3 6h18v12H3zM3 10h18M7 15h3" },
-              { nr: "5", tekst: "Rejestrujemy i ubezpieczamy", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" },
-              { nr: "6", tekst: "Pojazd gotowy do drogi", icon: "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" },
+              { nr: "5", tekst: "Rejestrujemy, ubezpieczamy i wydajemy pojazd", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" },
             ].map((krok, i) => (
               <li key={krok.nr} className="relative">
                 <Reveal delay={i * 80} className="h-full">
@@ -337,8 +336,13 @@ export default async function Home() {
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d={krok.icon} />
                       </svg>
+                      <span
+                        className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold"
+                        style={{ backgroundColor: "#1B2A4A", color: "#F0A500", border: "1px solid rgba(240,165,0,0.6)" }}
+                      >
+                        {krok.nr}
+                      </span>
                     </div>
-                    <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: "#F0A500" }}>Krok {krok.nr}</div>
                     <p className="text-[14px] font-semibold leading-snug text-white">{krok.tekst}</p>
                   </div>
                 </Reveal>

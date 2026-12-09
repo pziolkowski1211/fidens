@@ -8,7 +8,7 @@ export default function CtaBand() {
         style={{ backgroundColor: "#1B2A4A" }}
       >
         <div className="text-center md:text-left">
-          <div className="text-xl sm:text-2xl font-bold text-white">Nie widzisz tego, czego szukasz?</div>
+          <div className="text-xl sm:text-2xl font-bold text-white">Potrzebujesz czegoś innego?</div>
           <p className="mt-2 text-[15px]" style={{ color: "rgba(255,255,255,0.8)" }}>
             Opisz sprzęt, a pomożemy go znaleźć i sfinansować.
           </p>

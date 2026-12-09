@@ -98,10 +98,6 @@ export default async function LeasingKategoriaPage({ params }: { params: Promise
             <span aria-hidden="true"> / </span>
             <span style={{ color: "#ffffff" }}>{page.eyebrow}</span>
           </nav>
-          <div className="flex items-center gap-3 mb-4">
-            <span className="h-[3px] w-10 rounded-full" style={{ backgroundColor: GOLD }} aria-hidden="true" />
-            <span className="text-[12px] font-bold uppercase tracking-widest" style={{ color: GOLD }}>{page.eyebrow}</span>
-          </div>
           <h1 className="text-3xl sm:text-5xl font-bold text-white max-w-[760px] leading-tight">{page.h1}</h1>
           <p className="mt-5 text-base sm:text-lg leading-relaxed max-w-[640px]" style={{ color: "rgba(255,255,255,0.85)" }}>
             {page.lead}

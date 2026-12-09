@@ -69,7 +69,7 @@ export const LEASING_PAGES: LeasingPage[] = [
     faqIds: ["finansowanie-pawilonu", "pawilon-od-wybranego-producenta", "jakie-dokumenty"],
     catalog: { href: "/pawilony", label: "Zobacz pawilony i domy modułowe" },
     related: ["dla-nowych-firm", "maszyny-budowlane", "zwrotny"],
-    cta: "Zapytaj o finansowanie pawilonu",
+    cta: "Sprawdź finansowanie pawilonu",
   },
   {
     slug: "maszyny-budowlane",
@@ -110,7 +110,7 @@ export const LEASING_PAGES: LeasingPage[] = [
     faqIds: ["sprzet-uzywany", "od-czego-zalezy-rata", "wykup-i-oplata-koncowa"],
     catalog: { href: "/ogloszenia/maszyny-budowlane", label: "Zobacz maszyny budowlane w ofercie" },
     related: ["maszyny-przemyslowe", "samochody-ciezarowe", "dla-nowych-firm"],
-    cta: "Zapytaj o finansowanie maszyny",
+    cta: "Sprawdź finansowanie maszyny",
   },
   {
     slug: "samochody-osobowe",
@@ -150,7 +150,7 @@ export const LEASING_PAGES: LeasingPage[] = [
     faqIds: ["leasing-a-kredyt", "czy-rata-jest-ostateczna", "ubezpieczenie-i-rejestracja"],
     catalog: { href: "/ogloszenia/osobowe-i-dostawcze", label: "Zobacz samochody w ofercie" },
     related: ["samochody-dostawcze", "dla-nowych-firm", "zwrotny"],
-    cta: "Zapytaj o finansowanie samochodu",
+    cta: "Sprawdź finansowanie samochodu",
   },
   {
     slug: "samochody-dostawcze",
@@ -188,7 +188,7 @@ export const LEASING_PAGES: LeasingPage[] = [
     faqIds: ["jakie-pojazdy", "od-czego-zalezy-rata", "sprzet-spoza-ogloszen"],
     catalog: { href: "/ogloszenia/osobowe-i-dostawcze", label: "Zobacz samochody dostawcze w ofercie" },
     related: ["samochody-osobowe", "samochody-ciezarowe", "dla-nowych-firm"],
-    cta: "Zapytaj o finansowanie busa",
+    cta: "Sprawdź finansowanie busa",
   },
   {
     slug: "samochody-ciezarowe",
@@ -225,7 +225,7 @@ export const LEASING_PAGES: LeasingPage[] = [
     faqIds: ["jakie-pojazdy", "wplata-wlasna", "wlasnosc-przedmiotu"],
     catalog: { href: "/ogloszenia/transport-ciezki", label: "Zobacz transport ciężki w ofercie" },
     related: ["samochody-dostawcze", "maszyny-budowlane", "dla-nowych-firm"],
-    cta: "Zapytaj o finansowanie pojazdu",
+    cta: "Sprawdź finansowanie pojazdu",
   },
   {
     slug: "maszyny-przemyslowe",
@@ -262,7 +262,7 @@ export const LEASING_PAGES: LeasingPage[] = [
     faqIds: ["maszyny-urzadzenia-wyposazenie", "sprzet-spoza-ogloszen", "jakie-dokumenty"],
     catalog: { href: "/ogloszenia/maszyny-przemyslowe", label: "Zobacz maszyny przemysłowe w ofercie" },
     related: ["maszyny-budowlane", "dla-nowych-firm", "zwrotny"],
-    cta: "Zapytaj o finansowanie maszyny",
+    cta: "Sprawdź finansowanie maszyny",
   },
   {
     slug: "dla-nowych-firm",
@@ -300,7 +300,7 @@ export const LEASING_PAGES: LeasingPage[] = [
     ],
     faqIds: ["finansowanie-dla-nowej-firmy", "jakie-dokumenty", "wplata-wlasna"],
     related: ["samochody-osobowe", "maszyny-budowlane", "pawilony"],
-    cta: "Zapytaj o finansowanie dla nowej firmy",
+    cta: "Sprawdź finansowanie dla nowej firmy",
   },
   {
     slug: "zwrotny",

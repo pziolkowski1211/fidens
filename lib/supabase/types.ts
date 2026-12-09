@@ -95,6 +95,8 @@ export type ContactRequest = {
   is_read: boolean
   notes: string | null
   ip_address: string | null
+  heard_from: string | null
+  utm: string | null
 }
 
 export type ContactRequestInsert = Omit<ContactRequest, 'id' | 'created_at' | 'is_read' | 'notes'>

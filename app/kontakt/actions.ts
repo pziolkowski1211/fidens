@@ -5,6 +5,7 @@ import { validateContactForm } from "@/lib/kontakt/validate"
 import { getNettoPrice } from "@/lib/leasing/calculator"
 import { PAWILONY } from "@/lib/pawilony/catalog"
 import { headers } from "next/headers"
+import { isHeardFrom } from "@/lib/config/heard-from"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -40,6 +41,10 @@ export async function submitContactForm(formData: FormData) {
   const typ = formData.get("typ") as string
   const rata = formData.get("rata") as string
   const marketingConsent = formData.get("marketingConsent") === "on"
+  const heardRaw = String(formData.get("heardFrom") || "")
+  const heardFrom = isHeardFrom(heardRaw) ? heardRaw : null
+  // UTM tylko z adresu /kontakt (bez zapisu w przegladarce); czyscimy do prostych znakow
+  const utm = String(formData.get("utm") || "").replace(/[^\w\s./:+-]/g, "").trim().slice(0, 150) || null
 
   const nipRequired = Boolean(slug)
   const validation = validateContactForm({ name, phone, email, nip, message, nipRequired })
@@ -98,6 +103,8 @@ export async function submitContactForm(formData: FormData) {
     leasing_residual_pct: wykup ? Number(wykup) : null,
     marketing_consent: marketingConsent,
     ip_address: ipAddress,
+    heard_from: heardFrom,
+    utm,
   })
 
   if (error) {
@@ -167,6 +174,8 @@ Telefon: ${phone}
 Email: ${email}
 NIP: ${nip || "brak"}
 Wiadomosc: ${message || "brak"}
+Skad wie o Fidens: ${heardFrom || "brak odpowiedzi"}
+Zrodlo kampanii (UTM): ${utm || "brak"}
 
 ${listingInfo}
 

@@ -37,7 +37,8 @@ export default function PolitykaPage() {
             <li>imię i nazwisko,</li>
             <li>NIP,</li>
             <li>numer telefonu,</li>
-            <li>adres e-mail.</li>
+            <li>adres e-mail,</li>
+            <li>dobrowolną informację, skąd Użytkownik dowiedział się o Fidens (lista wyboru), oraz — jeśli Użytkownik wszedł do formularza z linku kampanijnego — nazwę źródła i kampanii zawartą w adresie tej strony (parametry utm). Fidens nie zapisuje tych parametrów na urządzeniu Użytkownika.</li>
           </ul>
           <p>
             Fidens <strong>nie zbiera</strong> danych wrażliwych (np. numeru PESEL, numeru dowodu osobistego, danych
@@ -49,7 +50,8 @@ export default function PolitykaPage() {
           <p>Dane przetwarzane są w celu:</p>
           <ul className="list-disc pl-5 space-y-1">
             <li>udzielenia odpowiedzi na Zapytanie i przedstawienia informacji o możliwościach finansowania — podstawa prawna: art. 6 ust. 1 lit.b RODO (działania podejmowane przed zawarciem umowy, na żądanie osoby, której dane dotyczą),</li>
-            <li>kontaktu zwrotnego oraz obsługi zgłoszenia — podstawa prawna: art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes administratora).</li>
+            <li>kontaktu zwrotnego oraz obsługi zgłoszenia — podstawa prawna: art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes administratora),</li>
+            <li>oceny, które kanały komunikacji docierają do klientów (informacja, skąd Użytkownik dowiedział się o Fidens) — podstawa prawna: art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes administratora).</li>
           </ul>
 
           <h2 className="text-xl font-bold mt-8 mb-3" style={{ color: "#1B2A4A" }}>§4 Odbiorcy danych</h2>
@@ -134,7 +136,7 @@ export default function PolitykaPage() {
         <div className="max-w-[1100px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
           <div className="text-xl font-bold tracking-widest" style={{ color: "#F0A500" }}>FIDENS</div>
           <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
-            <a href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Poznaj Fidens</a>
+            <a href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>O nas</a>
             <a href="/leasing" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Leasing</a>
             <a href="/kontakt" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Kontakt</a>
             <a href="/regulamin" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Regulamin</a>

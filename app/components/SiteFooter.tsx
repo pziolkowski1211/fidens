@@ -3,7 +3,7 @@ import NotifyForm from "@/app/components/NotifyForm"
 import { CONTACT_PHONE, phoneHref } from "@/lib/config/contact"
 
 const LINKS = [
-  { href: "/o-nas", label: "Poznaj Fidens" },
+  { href: "/o-nas", label: "O nas" },
   { href: "/leasing", label: "Leasing" },
   { href: "/pomoc", label: "Pomoc" },
   { href: "/kontakt", label: "Kontakt" },

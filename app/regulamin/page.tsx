@@ -90,7 +90,7 @@ export default function RegulaminPage() {
         <div className="max-w-[1100px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
           <div className="text-xl font-bold tracking-widest" style={{ color: "#F0A500" }}>FIDENS</div>
           <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
-            <a href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Poznaj Fidens</a>
+            <a href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>O nas</a>
             <a href="/leasing" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Leasing</a>
             <a href="/kontakt" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Kontakt</a>
             <a href="/regulamin" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Regulamin</a>

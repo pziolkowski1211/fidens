@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   robots: ALLOW_INDEXING ? undefined : { index: false, follow: false },
   title: "Fidens — Finansowanie dla firm: pojazdy, maszyny i sprzęt",
   description:
-    "Leasing, kredyt i wynajem pojazdów osobowych, ciężarowych, maszyn budowlanych i sprzętu dla firm i przedsiębiorców. Szybka decyzja kredytowa, bezpłatna kalkulacja.",
-  keywords: "leasing dla firm, kredyt samochodowy, maszyny budowlane, finansowanie floty, broker finansowy",
+    "Leasing i finansowanie pojazdów osobowych, ciężarowych, maszyn budowlanych i sprzętu dla firm i przedsiębiorców. Bezpłatna kalkulacja.",
+  keywords: "leasing dla firm, leasing pojazdów, maszyny budowlane, finansowanie floty",
   openGraph: {
     title: "Fidens — Finansowanie dla firm: pojazdy, maszyny i sprzęt",
-    description: "Leasing, kredyt i wynajem dla firm. Szybka decyzja kredytowa, bezpłatna kalkulacja.",
+    description: "Leasing i finansowanie dla firm. Bezpłatna kalkulacja.",
     url: "https://fidens.pl",
     siteName: "Fidens",
     locale: "pl_PL",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Fidens — Finansowanie dla firm: pojazdy, maszyny i sprzęt",
-    description: "Leasing, kredyt i wynajem dla firm. Szybka decyzja kredytowa, bezpłatna kalkulacja.",
+    description: "Leasing i finansowanie dla firm. Bezpłatna kalkulacja.",
     images: ["https://fidens.pl/og-image.png"],
   },
 };

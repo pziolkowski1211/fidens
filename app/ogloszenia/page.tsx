@@ -789,7 +789,7 @@ function KategorieEkran() {
           </div>
 
           <p className="text-center text-sm mt-10" style={{ color: "#666" }}>
-            {"Nie widzisz tego, czego szukasz? Sprowadzimy sprz\u0119t na zam\u00f3wienie. "}
+            {"Potrzebujesz czegoś innego? Sprowadzimy sprz\u0119t na zam\u00f3wienie. "}
             <Link href="/kontakt" className="font-bold underline" style={{ color: "#1B2A4A" }}>
               {"Napisz do nas"}
             </Link>
@@ -907,7 +907,7 @@ function ZamowienieBand() {
       style={{ backgroundColor: "#1B2A4A" }}
     >
       <div className="text-center sm:text-left">
-        <div className="text-lg font-bold text-white mb-1">{"Nie widzisz tego, czego szukasz?"}</div>
+        <div className="text-lg font-bold text-white mb-1">{"Potrzebujesz czegoś innego?"}</div>
         <p className="text-sm" style={{ color: "rgba(255,255,255,0.75)" }}>
           {"Sprowadzimy sprz\u0119t na zam\u00f3wienie. Napisz, czego potrzebujesz, a wr\u00f3cimy z propozycj\u0105 finansowania."}
         </p>

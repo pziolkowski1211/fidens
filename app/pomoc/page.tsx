@@ -82,7 +82,7 @@ export default function PomocPage() {
         <div className="max-w-[1100px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
           <div className="text-xl font-bold tracking-widest" style={{ color: "#F0A500" }}>FIDENS</div>
           <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
-            <Link href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Poznaj Fidens</Link>
+            <Link href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>O nas</Link>
             <Link href="/leasing" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Leasing</Link>
             <Link href="/pomoc" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Pomoc</Link>
             <Link href="/kontakt" className="text-[13px]" style={{ color: "rgba(255,255,255,0.5)" }}>Kontakt</Link>

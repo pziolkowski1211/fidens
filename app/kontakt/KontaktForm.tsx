@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation"
 import Navbar from "../components/Navbar"
 import { submitContactForm } from "./actions"
 import ContactLine from "../components/ContactLine"
+import { HEARD_FROM_OPTIONS } from "@/lib/config/heard-from"
 
 type FormField = "name" | "phone" | "email" | "nip" | "message"
 
@@ -21,6 +22,10 @@ export default function KontaktForm() {
   const [message, setMessage] = useState("")
   const [marketingConsent, setMarketingConsent] = useState(false)
 
+  const utm = ["utm_source", "utm_medium", "utm_campaign"]
+    .map((k) => searchParams.get(k) || "")
+    .filter(Boolean)
+    .join(" / ")
   const marka = searchParams.get("marka")
   const model = searchParams.get("model")
   const typ = searchParams.get("typ")
@@ -87,7 +92,7 @@ export default function KontaktForm() {
           <div className="max-w-[1100px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
             <div className="text-xl font-bold tracking-widest" style={{ color: "#F0A500" }}>FIDENS</div>
             <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
-              <a href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Poznaj Fidens</a>
+              <a href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>O nas</a>
               <a href="/leasing" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Leasing</a>
               <a href="/kontakt" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Kontakt</a>
               <a href="/regulamin" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Regulamin</a>
@@ -168,6 +173,17 @@ export default function KontaktForm() {
               </p>
             </div>
 
+            <div>
+              <label htmlFor="heardFrom" className={labelClass} style={{ color: "#1B2A4A" }}>Skąd wiesz o Fidens? (opcjonalnie)</label>
+              <select id="heardFrom" name="heardFrom" defaultValue="" className={inputClass} style={borderStyle("message")}>
+                <option value="">Wybierz</option>
+                {HEARD_FROM_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
+              </select>
+            </div>
+            <input type="hidden" name="utm" value={utm} />
+
             <label
               className="flex items-start gap-3 p-3 rounded-lg cursor-pointer"
               style={{ backgroundColor: "#FFF8E8", border: "1px solid #F0A500" }}
@@ -209,7 +225,7 @@ export default function KontaktForm() {
         <div className="max-w-[1100px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
           <div className="text-xl font-bold tracking-widest" style={{ color: "#F0A500" }}>FIDENS</div>
           <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
-            <a href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Poznaj Fidens</a>
+            <a href="/o-nas" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>O nas</a>
             <a href="/leasing" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Leasing</a>
             <a href="/kontakt" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Kontakt</a>
             <a href="/regulamin" className="text-[13px]" style={{ color: "rgba(255,255,255,0.7)" }}>Regulamin</a>

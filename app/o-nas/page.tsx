@@ -14,7 +14,7 @@ import SectionHeading from "../components/SectionHeading"
 export const metadata: Metadata = {
   title: "Leasing dla firm – poznaj Fidens | Fidens.pl",
   description:
-    "Leasing i finansowanie dla firm: pojazdy, maszyny, pawilony, sprzęt i wyposażenie. Poznaj Fidens, sprawdź, jak pracujemy i co możesz sfinansować.",
+    "Leasing i finansowanie dla firm: pojazdy, maszyny, pawilony, sprzęt i wyposażenie. Sprawdź, jak pracujemy i co możesz sfinansować.",
   alternates: { canonical: "/o-nas" },
   openGraph: {
     title: "Leasing dla firm – poznaj Fidens",
@@ -131,10 +131,6 @@ export default function ONasPage() {
         />
         <div className="relative max-w-[1100px] mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-28 sm:pb-32">
           <Reveal>
-            <div className="flex items-center gap-3 mb-4">
-              <span className="h-[3px] w-10 rounded-full" style={{ backgroundColor: GOLD }} aria-hidden="true" />
-              <span className="text-[12px] font-bold uppercase tracking-widest" style={{ color: GOLD }}>O Fidens</span>
-            </div>
             <h1 className="text-3xl sm:text-5xl font-bold text-white max-w-[720px] leading-tight">
               Leasing dla firm – poznaj Fidens
             </h1>
@@ -148,7 +144,7 @@ export default function ONasPage() {
                 className="rounded-lg px-6 py-3 text-[15px] font-bold transition-transform hover:-translate-y-0.5"
                 style={{ backgroundColor: GOLD, color: NAVY }}
               >
-                Zapytaj o finansowanie
+                Sprawdź finansowanie
               </Link>
               <Link
                 href="/ogloszenia"
@@ -244,18 +240,13 @@ export default function ONasPage() {
         />
         <div className="relative max-w-[1100px] mx-auto">
           <Reveal>
-            <div className="mb-3 flex items-center gap-3">
-              <span className="h-[3px] w-10 rounded-full" style={{ backgroundColor: GOLD }} aria-hidden="true" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: "#8a6a00" }}>
-                Zakres finansowania
-              </span>
-            </div>
-            <h2 id="co-h" className="text-3xl sm:text-4xl font-extrabold mb-2 tracking-tight" style={{ color: NAVY }}>
-              Co możesz sfinansować
-            </h2>
-            <p className="text-sm sm:text-base mb-10 max-w-[560px]" style={{ color: "#5f6b7a" }}>
-              Zakres jest szeroki. Poniżej najczęstsze kategorie, a jeśli Twojej tu nie ma, napisz do nas.
-            </p>
+            <SectionHeading
+              id="co-h"
+              eyebrow="Zakres finansowania"
+              title="Co możesz sfinansować"
+              subtitle="Zakres jest szeroki. Poniżej najczęstsze kategorie, a jeśli Twojej tu nie ma, napisz do nas."
+              className="mb-10"
+            />
           </Reveal>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {WHAT.map((item, i) => (

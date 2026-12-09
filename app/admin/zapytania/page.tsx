@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { heardFromLabel } from "@/lib/config/heard-from";
 
 type ContactRequest = {
   id: string;
@@ -18,6 +19,8 @@ type ContactRequest = {
   is_read: boolean;
   notes: string | null;
   marketing_consent: boolean;
+  heard_from: string | null;
+  utm: string | null;
 };
 
 export default function AdminZapytaniaPage() {
@@ -152,6 +155,8 @@ export default function AdminZapytaniaPage() {
               <p>Telefon: {req.phone}</p>
               {req.email && <p>Email: {req.email}</p>}
               {req.nip && <p>NIP: {req.nip}</p>}
+              {req.heard_from && <p>Skąd wie: {heardFromLabel(req.heard_from) || req.heard_from}</p>}
+              {req.utm && <p>Kampania: {req.utm}</p>}
               {req.leasing_months && (
                 <p>
                   Leasing: {req.leasing_initial_pct}% / {req.leasing_months} msc /{" "}

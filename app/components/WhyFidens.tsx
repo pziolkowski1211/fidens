@@ -28,10 +28,10 @@ const POINTS = [
 
 export default function WhyFidens() {
   return (
-    <section aria-label="Dlaczego Fidens" className="px-4 sm:px-6 py-12 sm:py-16" style={{ backgroundColor: "#ffffff" }}>
+    <section aria-label="Co zyskujesz z Fidens" className="px-4 sm:px-6 py-12 sm:py-16" style={{ backgroundColor: "#ffffff" }}>
       <div className="max-w-[1100px] mx-auto">
         <Reveal>
-          <SectionHeading eyebrow="Nasze podejście" title="Dlaczego Fidens?" subtitle="Finansowanie dla firm bez zbędnej biurokracji po Twojej stronie." className="mb-8" />
+          <SectionHeading eyebrow="Nasze podejście" title="Co zyskujesz z Fidens" subtitle="Finansowanie dla firm bez zbędnej biurokracji po Twojej stronie." className="mb-8" />
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {POINTS.map((p, i) => (

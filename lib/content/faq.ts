@@ -41,7 +41,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
           { p: "Tak, finansujemy także firmy na starcie. Dostępność i warunki zależą od rodzaju i wartości przedmiotu, sytuacji przedsiębiorcy oraz wymagań instytucji finansującej; w niektórych przypadkach wystarczy niska wpłata własna. Przy niektórych przedmiotach (np. pawilony) obowiązują dodatkowe wymagania dotyczące stażu." },
           { p: "Każde zapytanie analizujemy indywidualnie." },
         ],
-        links: [{ label: "Zapytaj o finansowanie", href: "/kontakt" }],
+        links: [{ label: "Sprawdź finansowanie", href: "/kontakt" }],
       },
       {
         id: "sprzet-spoza-ogloszen",
@@ -165,7 +165,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         links: [
           { label: "Samochody osobowe i dostawcze", href: "/ogloszenia/osobowe-i-dostawcze" },
           { label: "Transport ciężki", href: "/ogloszenia/transport-ciezki" },
-          { label: "Zapytaj o finansowanie", href: "/kontakt" },
+          { label: "Sprawdź finansowanie", href: "/kontakt" },
         ],
       },
       {
@@ -225,7 +225,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         ],
         links: [
           { label: "Zobacz pawilony i domy modułowe", href: "/pawilony" },
-          { label: "Zapytaj o finansowanie", href: "/kontakt" },
+          { label: "Sprawdź finansowanie", href: "/kontakt" },
         ],
       },
       {
