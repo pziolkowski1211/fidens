@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation"
 import Navbar from "../components/Navbar"
 import { submitContactForm } from "./actions"
 import ContactLine from "../components/ContactLine"
+import { CONTACT_PHONE, phoneHref } from "@/lib/config/contact"
 import { HEARD_FROM_OPTIONS } from "@/lib/config/heard-from"
 
 type FormField = "name" | "phone" | "email" | "nip" | "message"
@@ -85,7 +86,21 @@ export default function KontaktForm() {
             </div>
             <h1 className="text-2xl font-bold mb-3" style={{ color: "#1B2A4A" }}>Dziękujemy!</h1>
             <p className="text-sm" style={{ color: "#666" }}>Skontaktujemy się z Tobą wkrótce.</p>
-            <ContactLine lead="Pilna sprawa? Zadzwoń:" center className="mt-4" />
+            {CONTACT_PHONE && (
+              <div className="mt-6 pt-5" style={{ borderTop: "1px solid #e8eaed" }}>
+                <p className="text-[13px] mb-3" style={{ color: "#8a94a3" }}>Masz wątpliwości? Zadzwoń, chętnie pomożemy.</p>
+                <a
+                  href={phoneHref()}
+                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
+                  style={{ color: "#1B2A4A", backgroundColor: "#f8f9fb", border: "1px solid #e8eaed" }}
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  {CONTACT_PHONE}
+                </a>
+              </div>
+            )}
           </div>
         </section>
         <footer className="px-4 sm:px-6 py-8 sm:py-10" style={{ backgroundColor: "#1B2A4A" }}>

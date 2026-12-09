@@ -92,15 +92,15 @@ export default function Navbar() {
               href="/ogloszenia"
               aria-current={onListings ? "page" : undefined}
               className={
-                "nav-shine relative overflow-hidden text-[14px] font-semibold rounded-md px-4 py-2 bg-white text-[#1B2A4A] border border-white transition-colors hover:bg-gray-100"
+                "nav-cta text-[14px] font-semibold rounded-md px-4 py-2 text-[#1B2A4A] border border-[#F0A500]"
               }
+              style={{ backgroundColor: "#F0A500" }}
             >
               Wszystkie og&#322;oszenia
             </Link>
             <a
               href="/kontakt"
-              className="nav-cta"
-              style={{ backgroundColor: "#F0A500", color: "#1B2A4A", padding: "8px 20px", borderRadius: "6px", fontWeight: "600", fontSize: "14px" }}
+              className="nav-shine relative overflow-hidden text-[14px] font-semibold rounded-md px-5 py-2 bg-white text-[#1B2A4A] border border-white transition-colors hover:bg-gray-100"
             >
               Sprawdź finansowanie
             </a>
@@ -283,7 +283,7 @@ export default function Navbar() {
           box-shadow: 0 6px 16px rgba(240, 165, 0, 0.35);
         }
 
-        /* Przycisk "Wszystkie ogloszenia": blysk co kilka sekund */
+        /* Przycisk "Sprawdz finansowanie": blysk co kilka sekund */
         @keyframes shine {
           0%,
           70% {
