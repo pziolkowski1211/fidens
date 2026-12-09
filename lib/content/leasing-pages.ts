@@ -165,12 +165,12 @@ export const LEASING_PAGES: LeasingPage[] = [
     sections: [
       {
         h2: "Co obejmuje ta kategoria",
+        p: ["W tej kategorii mieszczą się pojazdy do 3,5 t. Cięższe samochody i ciągniki siodłowe znajdziesz na osobnej stronie o leasingu transportu ciężkiego."],
         ul: [
           "vany i busy dostawcze,",
           "samochody dostawcze z zabudową lub bez,",
           "pojazdy o dopuszczalnej masie całkowitej do 3,5 t.",
         ],
-        p: ["Cięższe samochody i ciągniki siodłowe znajdziesz na osobnej stronie o leasingu transportu ciężkiego."],
       },
       {
         h2: "Od czego zależy rata",

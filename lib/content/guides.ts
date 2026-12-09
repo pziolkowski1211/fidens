@@ -46,7 +46,7 @@ export const GUIDES: Guide[] = [
       },
       {
         h2: "Jak przygotować zapytanie",
-        p: ["Przed wysłaniem zapytania warto mieć pod ręką:"],
+        p: ["Przed wysłaniem zapytania warto mieć pod ręką poniższe informacje. Pełny zakres dokumentów podpowiemy po wysłaniu zapytania."],
         ul: [
           "dane firmy lub informację o jej założeniu (forma działalności, data rozpoczęcia),",
           "dokładny opis przedmiotu: marka, model, rok, cena, sprzedawca,",
@@ -103,7 +103,6 @@ export const GUIDES: Guide[] = [
           "dane firmy i informację o stażu działalności,",
           "orientacyjną wysokość wpłaty własnej.",
         ],
-        p: ["Pełny zakres dokumentów podpowiemy po wysłaniu zapytania."],
       },
       {
         h2: "Rata i warunki",

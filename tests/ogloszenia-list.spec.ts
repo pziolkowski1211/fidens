@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 
+const LISTING_CARD =
+  'a[href^="/ogloszenia/"]:not([href="/ogloszenia/osobowe-i-dostawcze"]):not([href="/ogloszenia/transport-ciezki"]):not([href="/ogloszenia/maszyny-budowlane"]):not([href="/ogloszenia/maszyny-przemyslowe"])';
+
 const KATEGORIE = ["osobowe-i-dostawcze", "transport-ciezki", "maszyny-budowlane", "maszyny-przemyslowe"];
 
 test.describe("/ogloszenia - ekran kategorii", () => {
@@ -46,7 +49,7 @@ test.describe("/ogloszenia - lista kategorii", () => {
   for (const k of KATEGORIE) {
     test(`kategoria ${k} pokazuje karty albo komunikat braku ofert`, async ({ page }) => {
       await page.goto(`/ogloszenia/${k}`);
-      const cards = page.locator(`a[href^="/ogloszenia/"]`);
+      const cards = page.locator(LISTING_CARD);
       const cardsCount = await cards.count();
       if (cardsCount === 0) {
         await expect(page.getByText(/Brak ofert/i)).toBeVisible();
@@ -88,7 +91,7 @@ test.describe("/ogloszenia - lista kategorii", () => {
       if (msg.type() === "error") errors.push(msg.text());
     });
     await page.goto("/ogloszenia/osobowe-i-dostawcze");
-    const firstCard = page.locator(`a[href^="/ogloszenia/"]`).first();
+    const firstCard = page.locator(LISTING_CARD).first();
     if (await firstCard.count() > 0) {
       await firstCard.hover();
       await page.waitForTimeout(300);

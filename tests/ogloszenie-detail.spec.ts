@@ -1,12 +1,15 @@
 import { test, expect } from "@playwright/test";
 
+const LISTING_CARD =
+  'a[href^="/ogloszenia/"]:not([href="/ogloszenia/osobowe-i-dostawcze"]):not([href="/ogloszenia/transport-ciezki"]):not([href="/ogloszenia/maszyny-budowlane"]):not([href="/ogloszenia/maszyny-przemyslowe"])';
+
 test.describe("/ogloszenia/[slug] - strona szczegółowa + kalkulator", () => {
   async function goToFirstListing(page: import("@playwright/test").Page) {
     for (const k of ["osobowe-i-dostawcze", "transport-ciezki", "maszyny-budowlane", "maszyny-przemyslowe"]) {
       await page.goto("/ogloszenia/" + k);
-      if ((await page.locator(`a[href^="/ogloszenia/"]`).count()) > 0) break;
+      if ((await page.locator(LISTING_CARD).count()) > 0) break;
     }
-    const firstCard = page.locator(`a[href^="/ogloszenia/"]`).first();
+    const firstCard = page.locator(LISTING_CARD).first();
     const count = await firstCard.count();
     if (count === 0) return null;
     const href = await firstCard.getAttribute("href");
