@@ -7,6 +7,7 @@ import SiteFooter from "../../components/SiteFooter"
 import CtaBand from "../../components/CtaBand"
 import FaqItemView from "../../components/FaqItemView"
 import { FAQ_ALL, faqJsonLd } from "@/lib/content/faq"
+import { GUIDES } from "@/lib/content/guides"
 import { LEASING_PAGES, LEASING_LINK_LABELS, getLeasingPage } from "@/lib/content/leasing-pages"
 
 const NAVY = "#1B2A4A"
@@ -181,6 +182,16 @@ export default async function LeasingKategoriaPage({ params }: { params: Promise
                 style={{ backgroundColor: "#ffffff", color: NAVY, border: "1px solid #e8eaed" }}
               >
                 {LEASING_LINK_LABELS[slug]}
+              </Link>
+            ))}
+            {GUIDES.filter((g) => g.leasingSlug === page.slug).map((g) => (
+              <Link
+                key={g.slug}
+                href={`/poradniki/${g.slug}`}
+                className="rounded-full px-4 py-2 text-[13px] font-medium transition-colors hover:border-[#F0A500]"
+                style={{ backgroundColor: "#ffffff", color: NAVY, border: "1px solid #e8eaed" }}
+              >
+                Poradnik: {g.title}
               </Link>
             ))}
             <Link
