@@ -1,5 +1,6 @@
 "use server"
 import { createClient } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
 import { Resend } from "resend"
 import { validateContactForm } from "@/lib/kontakt/validate"
 import { getNettoPrice } from "@/lib/leasing/calculator"
@@ -27,19 +28,22 @@ export async function submitContactForm(formData: FormData) {
     return { success: true }
   }
   const supabase = await createClient()
+  // Zapis i licznik limitu idą przez klienta serwerowego (omija RLS), dzięki czemu anonim nie może pisać do bazy bezpośrednio
+  const admin = createServiceClient()
 
   const name = formData.get("name") as string
   const phone = formData.get("phone") as string
   const email = formData.get("email") as string
   const nip = formData.get("nip") as string
   const message = formData.get("message") as string
-  const slug = formData.get("slug") as string
-  const wstepna = formData.get("wstepna") as string
-  const msc = formData.get("msc") as string
-  const wykup = formData.get("wykup") as string
+  const slug = String(formData.get("slug") ?? "").slice(0, 120)
+  const short = (v: FormDataEntryValue | null) => String(v ?? "").slice(0, 30)
+  const wstepna = short(formData.get("wstepna"))
+  const msc = short(formData.get("msc"))
+  const wykup = short(formData.get("wykup"))
   const search = ((formData.get("search") as string) || "").trim().slice(0, 120)
-  const typ = formData.get("typ") as string
-  const rata = formData.get("rata") as string
+  const typ = short(formData.get("typ"))
+  const rata = short(formData.get("rata"))
   const marketingConsent = formData.get("marketingConsent") === "on"
   const heardRaw = String(formData.get("heardFrom") || "")
   const heardFrom = isHeardFrom(heardRaw) ? heardRaw : null
@@ -54,9 +58,10 @@ export async function submitContactForm(formData: FormData) {
 
   const ipAddress = await getClientIp()
 
-  if (ipAddress) {
+  // Limit dziala tylko na produkcji, zeby testy automatyczne (kilka zapytan z jednego IP) go nie blokowaly
+  if (ipAddress && process.env.NODE_ENV === "production") {
     const windowStart = new Date(Date.now() - RATE_LIMIT_WINDOW_MINUTES * 60 * 1000).toISOString()
-    const { count } = await supabase
+    const { count } = await admin
       .from("contact_requests")
       .select("id", { count: "exact", head: true })
       .eq("ip_address", ipAddress)
@@ -91,16 +96,16 @@ export async function submitContactForm(formData: FormData) {
     }
   }
 
-  const { error } = await supabase.from("contact_requests").insert({
+  const { error } = await admin.from("contact_requests").insert({
     name,
     phone,
     email,
     nip: nip || null,
     message: message || null,
     listing_id: listingId,
-    leasing_initial_pct: wstepna ? Number(wstepna) : null,
-    leasing_months: msc ? Number(msc) : null,
-    leasing_residual_pct: wykup ? Number(wykup) : null,
+    leasing_initial_pct: wstepna && Number.isFinite(Number(wstepna)) ? Number(wstepna) : null,
+    leasing_months: msc && Number.isFinite(Number(msc)) ? Number(msc) : null,
+    leasing_residual_pct: wykup && Number.isFinite(Number(wykup)) ? Number(wykup) : null,
     marketing_consent: marketingConsent,
     ip_address: ipAddress,
     heard_from: heardFrom,
@@ -108,7 +113,8 @@ export async function submitContactForm(formData: FormData) {
   })
 
   if (error) {
-    return { success: false, error: error.message }
+    console.error("Blad zapisu zapytania:", error)
+    return { success: false, error: "Nie udalo sie wyslac zapytania. Sprobuj ponownie lub zadzwon." }
   }
 
   if (marketingConsent && email) {

@@ -21,6 +21,13 @@ export async function importOtomotoPhotos(
   slug: string,
   otomotoUrl: string
 ): Promise<ImportOtomotoPhotosResult> {
+  // Tylko dla zalogowanego admina (server action jest publicznym endpointem POST)
+  const authClient = await createClient()
+  const {
+    data: { user },
+  } = await authClient.auth.getUser()
+  if (!user) return { success: false, error: "Brak uprawnien" }
+
   if (!otomotoUrl || !isValidOtomotoUrl(otomotoUrl)) {
     return { success: false, error: "Brak poprawnego linku OtoMoto dla tego ogloszenia" }
   }
@@ -57,6 +64,10 @@ export async function importOtomotoPhotos(
   let failed = 0
   for (let i = 0; i < imageUrls.length; i++) {
     try {
+      if (!/^https:\/\//i.test(imageUrls[i])) {
+        failed++
+        continue
+      }
       const imgRes = await fetch(imageUrls[i])
       if (!imgRes.ok) {
         failed++
