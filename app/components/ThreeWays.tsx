@@ -42,7 +42,7 @@ export default function ThreeWays() {
                 className="group h-full flex flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                 style={{ border: "1px solid #e8eaed", backgroundColor: "#ffffff" }}
               >
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:rotate-6" style={{ backgroundColor: "#1B2A4A" }} aria-hidden="true">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style={{ backgroundColor: "#1B2A4A" }} aria-hidden="true">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F0A500" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d={w.icon} />
                   </svg>

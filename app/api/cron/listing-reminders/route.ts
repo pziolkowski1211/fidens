@@ -11,7 +11,7 @@ export const maxDuration = 30
 
 const REMINDER_DAYS = 30
 const SITE_URL = "https://fidens.pl"
-const MAIL_TO = "p.ziolkowski1211@gmail.com"
+const MAIL_TO = "biuro@fidens.pl"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 

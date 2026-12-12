@@ -171,7 +171,9 @@ export async function submitContactForm(formData: FormData) {
   try {
     await resend.emails.send({
       from: "Fidens <kontakt@fidens.pl>",
-      to: "p.ziolkowski1211@gmail.com",
+      to: "biuro@fidens.pl",
+      // Odpowiedz na te wiadomosc trafia od razu do klienta (a nie do kontakt@fidens.pl)
+      replyTo: email,
       subject: `Nowe zapytanie: ${name}`,
       text: `Nowe zapytanie ofertowe.
 
