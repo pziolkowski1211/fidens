@@ -888,3 +888,27 @@ Zrobione: /pomoc + FAQ na stronie glownej (lib/content/faq.ts), banery kategorii
 - DNS (do zrobienia): rekordy weryfikacji/MX/SPF/DKIM z Zoho w panelu DNS Hostido; jeden wspolny rekord SPF (Zoho + Resend); rekordy DKIM Resend; A/CNAME strony na Vercel; DMARC; test dostarczalnosci do Gmaila i Outlooka.
 - Testy po zmianach: wszystko przechodzi (npm run build + npx playwright test).
 - Do zrobienia: prawdziwy numer telefonu (`lib/config/contact.ts`), skrzynka biuro@fidens.pl, plan Vercel Pro przed startem/reklamami, `[DATA]` w regulaminie/polityce, `ALLOW_INDEXING = true`, Search Console, Google Business Profile, /realizacje, poradniki, FAQ (maszyny rolnicze/sprzet medyczny), prawnik na koniec (m.in. czy analityka bez cookies nie wymaga banera).
+
+## Sesja 11-12.12.2026 (noc) - bezpieczenstwo i poczta Zoho
+
+### Bezpieczenstwo (zrobione)
+- Supabase: wylaczone "Allow new users to sign up" (admin = kazdy zalogowany, polityki `auth.role()='authenticated'`, wiec rejestracja musi zostac wylaczona).
+- RLS: usunieta polityka publicznego INSERT na `contact_requests`; zapis i licznik rate limitu w `app/kontakt/actions.ts` ida przez `createServiceClient()` (wczesniej anon nie mial SELECT, wiec limit zawsze liczyl 0).
+- Rate limit 3 zapytania / 10 min / IP dziala tylko gdy `NODE_ENV === "production"` (testy Playwright nie trafiaja w limit).
+- Formularz: limity dlugosci pol, `Number.isFinite`, ogolny komunikat bledu (szczegoly w console.error).
+- `app/admin/ogloszenia/otomoto-actions.ts` i `otomoto-photos-actions.ts`: sprawdzenie zalogowanego usera; URL zdjec tylko https.
+- Cron: `if (!process.env.CRON_SECRET || authHeader !== ...)` - bez sekretu brak dostepu.
+- `next.config.ts`: naglowki X-Content-Type-Options, X-Frame-Options SAMEORIGIN, Referrer-Policy, Permissions-Policy (bez CSP).
+- Powiadomienie o zapytaniu ma `replyTo: email klienta`.
+- Niezdecydowane: MFA (TOTP) w panelu admina, Cloudflare Turnstile na formularzach, Vercel Pro (WAF) przed startem, Supabase Pro po pierwszych klientach.
+
+### Poczta Zoho Mail (zrobione)
+- Zoho Mail Lite (10 GB, 1 uzytkownik), centrum danych EU (`zoho.eu`). Skrzynka glowna `biuro@fidens.pl`, alias `kontakt@fidens.pl`.
+- DNS w Hostido: MX `10 mx.zoho.eu.`, `20 mx2.zoho.eu.`, `50 mx3.zoho.eu.` (WAZNE: wartosc z kropka na koncu, inaczej Hostido dokleja domene); SPF `v=spf1 include:zohomail.eu ~all`; DKIM `zmail._domainkey`; TXT weryfikacji Zoho.
+- Resend dziala osobno na subdomenie `send` (MX + SPF + `resend._domainkey`) - nie ruszac. DMARC `p=quarantine; adkim=s; aspf=s`.
+- Test: DKIM PASS, DMARC PASS; SPF u Gmaila pokazal FAIL zaraz po zmianie (cache starego rekordu); pierwszy test wpadl do spamu (nowa domena, krotka tresc). Do ponowienia po godzinach.
+- Powiadomienia z formularza i cron `listing-reminders` ida teraz na `biuro@fidens.pl` (wczesniej Gmail).
+- Do zrobienia w Zoho: nazwa nadawcy ("Piotr Z" -> Piotr Ziolkowski | Fidens, alias: Fidens), podpis, IMAP + aplikacje (Android, PC, MacBook, pozniej iPhone), ukladu odpowiedzi (Ustawienia -> Poczta -> Tworzenie). Opcjonalnie: stary rekord `mail A 185.110.51.6` i `x._domainkey` (stary klucz Hostido) usunac pozniej; `rua=` w DMARC; SPF `~all` -> `-all` po tygodniu.
+
+### Do zrobienia przed startem (styczen 2027)
+- Prawdziwy numer telefonu w `lib/config/contact.ts` (nadal `+48 000 000 000`), `[DATA]` w regulaminie/polityce, `ALLOW_INDEXING = true`, Search Console + sitemap, Google Business Profile, FAQ (maszyny rolnicze / sprzet medyczny), `/realizacje`, wiecej poradnikow, przeglad prawnika na koncu (w tym czy analityka bez cookies wymaga banera), decyzja Vercel Pro / Supabase Pro.
