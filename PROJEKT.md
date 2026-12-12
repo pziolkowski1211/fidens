@@ -912,3 +912,10 @@ Zrobione: /pomoc + FAQ na stronie glownej (lib/content/faq.ts), banery kategorii
 
 ### Do zrobienia przed startem (styczen 2027)
 - Prawdziwy numer telefonu w `lib/config/contact.ts` (nadal `+48 000 000 000`), `[DATA]` w regulaminie/polityce, `ALLOW_INDEXING = true`, Search Console + sitemap, Google Business Profile, FAQ (maszyny rolnicze / sprzet medyczny), `/realizacje`, wiecej poradnikow, przeglad prawnika na koncu (w tym czy analityka bez cookies wymaga banera), decyzja Vercel Pro / Supabase Pro.
+
+### Strategia i widocznosc (rozmowa 12.12.2026, noc)
+- Model biznesu: Piotr ma dzialajacy kanal - ok. 5 umow miesiecznie od dostawcow, ktorzy polecaja klientow, oraz portfel stalych klientow biorących leasing od lat. Strona jest zapleczem (wiarygodnosc, ogloszenia dostawcow, formularz), a nie jedynym zrodlem klientow. Nowi klienci z SEO to najwolniejszy kanal.
+- Decyzja: NIE robimy parametru `ref` per dostawca ani sekcji "Dla dostawcow" (na razie).
+- Pomysly poza kodem (do rozpisania w planie 90 dni): lista klientow z terminami konca umow, opinie Google od 3-5 stalych klientow, krotkie realizacje (za zgoda), zgody marketingowe dla mailingu do obecnych klientow (ustalic z prawnikiem), pozyskanie 2-3 nowych dostawcow.
+- Do ustalenia liczbowo: srednia prowizja z jednej umowy, ilu dostawcow daje te ~5 umow, ile godzin tygodniowo na sprzedaz.
+- Widocznosc w odpowiedziach AI (GEO): Google Business Profile + opinie, spojne dane firmy (NAP) na stronie/Google/katalogach, dane strukturalne schema (Organization/LocalBusiness, FAQ, Service) - do zrobienia w kodzie, strony odpowiadajace na konkretne pytania, wzmianki poza wlasna strona, miesieczny test ~10 zapytan (np. "posrednik leasingowy Warszawa") w ChatGPT/Claude/Gemini.
